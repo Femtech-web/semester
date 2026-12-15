@@ -12,7 +12,7 @@ Anyone can trigger a payout, so a keeper, the recipient or a friend can do it, a
 | | |
 |---|---|
 | Program | `CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v` (devnet, not audited) |
-| Instructions | `create_schedule`, `fund`, `release`, `close_schedule` (there is no cancel or refund) |
+| Instructions | `create_schedule`, `fund`, `release`, `close_schedule` (a confirmed period is committed: no instruction returns it to its funder) |
 | Limits | 1–26 periods, each lasting 1 minute to 31 days. SPL Token or Token-2022 mints. |
 
 ## Use

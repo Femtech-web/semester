@@ -105,7 +105,7 @@
         title(c.svg, 'How Semester works', 'Different people prepay different weeks; each week reaches the student on its own.');
         box(c, 40, 150, 290, 160, 'Aunt · cousin · uncle', ['each holds a different', 'token: USDC, ANT, SOL'], { titleSize: 26 });
         box(c, 560, 150, 290, 160, 'Contribution check', ['CoinGecko value vs', 'Jupiter sell quote', 'accept · reduce · refuse'], { fill: AMBER, titleSize: 26 });
-        box(c, 1080, 150, 290, 160, 'Allot schedule', ['a week can be bought once', 'no cancel, no refund'], { fill: AMBER, titleSize: 27 });
+        box(c, 1080, 150, 290, 160, 'Allot schedule', ['a week can be bought once', 'confirmed weeks are committed'], { fill: AMBER, titleSize: 27 });
         box(c, 1080, 440, 290, 150, 'Tolu, the student', ['holds 0 SOL', 'paid every week'], { fill: AMBER });
         box(c, 560, 440, 290, 150, 'Anyone, a keeper', ['triggers the release', 'can only pay Tolu']);
         arrow(c, 334, 230, 554, 230, '1  any token');
@@ -128,7 +128,7 @@
         box(c, 70, 610, 230, 140, 'CoinGecko API', ['price, reserves,', 'last trade, NGN'], { titleSize: 24 });
         box(c, 340, 610, 230, 140, 'Jupiter', ['executable quote', 'guaranteed minimum'], { titleSize: 24 });
         box(c, 70, 790, 500, 100, 'Anyone', ['/proof · read-schedule example · explorer'], { dashed: true });
-        box(c, 790, 190, 540, 200, 'Allot program', ['create_schedule · fund · release · close', 'no cancel, no refund', 'pays only the recipient'], { fill: AMBER, titleSize: 28 });
+        box(c, 790, 190, 540, 200, 'Allot program', ['create_schedule · fund · release · close', 'confirmed weeks are committed', 'pays only the recipient'], { fill: AMBER, titleSize: 28 });
         box(c, 790, 470, 250, 160, 'Schedule PDA', ['weeks funded / paid', 'who funded each', 'plan hash'], { titleSize: 24 });
         box(c, 1080, 470, 250, 160, 'Vault', ['USDC, owned by', 'the schedule'], { fill: AMBER, titleSize: 26 });
         box(c, 1080, 710, 250, 150, "Student's account", ['the only place', 'a payout can go'], { fill: AMBER, titleSize: 24 });
