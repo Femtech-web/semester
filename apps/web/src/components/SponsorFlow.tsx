@@ -79,7 +79,7 @@ export function SponsorFlow({ schedule, plan, meta, p, startWeek, onClose, onDon
             <CheckCircle2 size={44} className="mx-auto text-green" />
             <h3 className="mt-3 font-display text-[30px] font-semibold">Thank you.</h3>
             <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-muted">
-              Week{receipt.settled.weeks > 1 ? `s ${receipt.settled.firstPeriod + 1}–${receipt.settled.firstPeriod + receipt.settled.weeks}` : ` ${receipt.settled.firstPeriod + 1}`} of {meta.name}&apos;s semester {receipt.settled.weeks > 1 ? "are" : "is"} prepaid. Nobody can take {receipt.settled.weeks > 1 ? "them" : "it"} back, and only {meta.name} can be paid.
+              Week{receipt.settled.weeks > 1 ? `s ${receipt.settled.firstPeriod + 1}–${receipt.settled.firstPeriod + receipt.settled.weeks}` : ` ${receipt.settled.firstPeriod + 1}`} of {meta.name}&apos;s semester {receipt.settled.weeks > 1 ? "are" : "is"} prepaid. {receipt.settled.weeks > 1 ? "They are" : "It is"} committed to {meta.name}, who is the only one the escrow can pay.
             </p>
             <dl className="mx-auto mt-6 max-w-sm space-y-2 rounded-2xl border border-line bg-card p-4 text-left text-[14px]">
               <div className="flex justify-between"><dt className="text-muted">Settled</dt><dd className="font-semibold tabular">{usdc(receipt.settled.amount).toFixed(2)} test USDC</dd></div>

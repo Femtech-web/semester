@@ -3,7 +3,7 @@
 TypeScript client for **Allot**, a Solana program for prepaid, collectively funded payout schedules. Semester is the first app built on it.
 
 A schedule pays a fixed amount to one recipient at the start of each period. Anyone can prepay any unfunded period. Once a period is funded:
-- its funder can't take it back;
+- once confirmed, it is committed: its funder can't withdraw it;
 - nobody else can fund it again;
 - it can only ever be paid to the recipient.
 

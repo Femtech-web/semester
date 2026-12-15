@@ -136,7 +136,7 @@ export default function PlanPage({ params }: { params: Promise<{ schedule: strin
             </Card>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              {[[Lock, "Can't be taken back", "There is no cancel or refund in the escrow program."], [UserCheck, "Only paid to the student", "The program rejects any other destination."], [Bot, "Arrives on its own", "A keeper releases each week; anyone can, too."]].map(([Icon, t, d]) => {
+              {[[Lock, "Committed once confirmed", "A confirmed week is held for the student. No sponsor can withdraw it."], [UserCheck, "Only paid to the student", "The program rejects any other destination."], [Bot, "Arrives on its own", "A keeper releases each week; anyone can, too."]].map(([Icon, t, d]) => {
                 const I = Icon as typeof Lock;
                 return <div key={t as string} className="rounded-2xl border border-line bg-card p-4"><I size={18} className="text-forest" /><p className="mt-2 text-[14px] font-semibold">{t as string}</p><p className="mt-1 text-[12.5px] leading-snug text-muted">{d as string}</p></div>;
               })}
@@ -153,6 +153,14 @@ export default function PlanPage({ params }: { params: Promise<{ schedule: strin
             <Disclosure title="How contributions are checked">
               <p>Before a token is accepted, the server reads its live price, reserves and last trade from CoinGecko (onchain data for tokens without a coin page), and asks Jupiter what selling the exact amount would return on mainnet. If more than 2% would be lost, it offers fewer weeks or refuses. Weeks are counted from the quote&apos;s guaranteed minimum.</p>
               <div className="mt-3 flex flex-wrap gap-1.5"><Source kind="coingecko" /><Source kind="jupiter" /><Source kind="devnet" /></div>
+            </Disclosure>
+            <Disclosure title="What's committed, and when">
+              <ul className="space-y-2">
+                <li><b className="text-ink">A preview you close</b> moves nothing. Nothing is signed until you confirm.</li>
+                <li><b className="text-ink">A transaction that fails</b> moves nothing. Solana applies all of it or none of it, and Semester only reports success after checking the plan on chain.</li>
+                <li><b className="text-ink">A confirmed sponsorship</b> is committed: the escrow holds it for {meta?.name ?? "the student"} and pays it out week by week. The sponsor can&apos;t withdraw it, and the program pays nobody else.</li>
+                <li><b className="text-ink">Exceptional cases:</b> this devnet program can still be upgraded by one key, and a student who loses their wallet can&apos;t redirect unpaid weeks yet. Both are disclosed in <a className="text-forest underline" href="https://github.com/Femtech-web/semester/blob/main/SECURITY.md" target="_blank" rel="noreferrer">SECURITY.md</a>.</li>
+              </ul>
             </Disclosure>
             <Disclosure title="Check it yourself on Solana">
               <ul className="space-y-2">

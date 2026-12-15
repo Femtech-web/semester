@@ -16,7 +16,7 @@ const steps = [
   { icon: CalendarCheck, title: "Plan the semester", text: "Your weekly need and how many weeks. Held in USDC, shown in your currency." },
   { icon: Link2, title: "Share one link", text: "Send it to the family group. Each person sees which weeks are still open." },
   { icon: Coins, title: "Anyone prepays a week", text: "With USDC, SOL or a long-tail token, checked against the live market first." },
-  { icon: BadgeCheck, title: "Paid every week", text: "Each prepaid week arrives on its own. Nobody can take it back." },
+  { icon: BadgeCheck, title: "Paid every week", text: "Each prepaid week arrives on its own, committed to the student from the moment it's confirmed." },
 ];
 
 export default async function Home() {
@@ -47,14 +47,14 @@ export default async function Home() {
               A semester,<br /><span className="text-forest">funded together.</span>
             </h1>
             <p className="mt-6 max-w-xl text-[18px] leading-relaxed text-muted">
-              Family and friends each prepay a week of a student&apos;s allowance with the crypto they already hold. Every week arrives on its own, and nobody can take it back.
+              Family and friends each prepay a week of a student&apos;s allowance with the crypto they already hold. Each confirmed week is committed to the student and arrives on its own.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href="/new">Start a semester <ArrowRight size={17} /></Button>
               {demo ? <Button kind="quiet" href={demo}>Sponsor Tolu&apos;s semester</Button> : null}
             </div>
             <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4">
-              {[["0 SOL", "needed by the student"], ["2%", "max market cost"], ["0", "ways to take a week back"]].map(([n, l]) => (
+              {[["0 SOL", "needed by the student"], ["2%", "max market cost"], ["≈ $0.02", "network cost to prepay a week"]].map(([n, l]) => (
                 <div key={l}><dt className="font-display text-[26px] font-semibold text-forest">{n}</dt><dd className="text-[13px] leading-snug text-muted">{l}</dd></div>
               ))}
             </dl>
