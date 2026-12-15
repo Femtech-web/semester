@@ -1,7 +1,8 @@
 import { Transaction } from "@solana/web3.js";
 import { ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID } from "@solana/spl-token";
 import { ALLOT_PROGRAM_ID, decodeAllotError } from "semester-escrow";
-import { connection, json, relayer } from "@/lib/server";
+import { json, relayer, submit } from "@/lib/server";
+import { TxExpired, TxFailed } from "@/lib/send";
 import { Refusal, fail, rateLimit } from "@/lib/guard";
 
 const ALLOWED = new Set([ALLOT_PROGRAM_ID, TOKEN_PROGRAM_ID, ASSOCIATED_TOKEN_PROGRAM_ID].map((p) => p.toBase58()));
@@ -19,14 +20,12 @@ export async function POST(req: Request) {
     if (!tx.feePayer?.equals(r)) throw new Refusal(403, "Not a Semester transaction");
     if (!tx.instructions.every((ix) => ALLOWED.has(ix.programId.toBase58()))) throw new Refusal(403, "Not a Semester transaction");
     if (!tx.verifySignatures(true)) throw new Refusal(400, "The transaction isn't fully signed");
-    const sig = await connection.sendRawTransaction(raw, { skipPreflight: false, maxRetries: 5 });
-    const bh = await connection.getLatestBlockhash();
-    const conf = await connection.confirmTransaction({ signature: sig, ...bh }, "confirmed");
-    if (conf.value.err) throw new Refusal(400, "The transaction failed on chain");
-    return json({ sig });
+    return json({ sig: await submit(b.tx) });
   } catch (e) {
-    const known = decodeAllotError(e);
+    if (e instanceof TxExpired) return json({ error: "That took too long and expired. Nothing was charged; please try again." }, 409);
+    const known = decodeAllotError(e instanceof TxFailed ? JSON.stringify(e.err) : e);
     if (known) return json({ error: known.message, code: known.code }, 409);
+    if (e instanceof TxFailed) return json({ error: "The transaction failed on chain. Nothing moved." }, 409);
     const f = fail(e);
     return json(f.body, f.status === 500 ? 400 : f.status);
   }

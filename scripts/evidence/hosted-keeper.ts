@@ -21,7 +21,7 @@ const scheduleId = BigInt(Date.now());
 const schedule = findSchedulePda(student.publicKey, scheduleId);
 const studentAta = getAssociatedTokenAddressSync(usdc, student.publicKey).toBase58();
 const out: any = { at: new Date().toISOString(), app: APP, schedule: schedule.toBase58(), student: student.publicKey.toBase58(), relayer: relayer.publicKey.toBase58(), weeklyUsdc: String(weekly), weekSecs: WEEK, weeks: WEEKS, start, setup: [], releases: [], duplicate: null, runs: [] };
-const save = () => fs.writeFileSync(`${ROOT}/docs/results/hosted-keeper.json`, JSON.stringify(out, null, 2));
+const save = () => fs.writeFileSync(`${ROOT}/docs/results/${process.env.OUT ?? "hosted-keeper.json"}`, JSON.stringify(out, null, 2));
 
 let r = await send([createScheduleIx({ payer: relayer.publicKey, recipient: student.publicKey, mint: usdc, scheduleId, amountPerPeriod: weekly, startTs: start, periodSecs: WEEK, periods: WEEKS, planHash: createHash("sha256").update(JSON.stringify(meta)).digest() })], relayer, [student]);
 out.setup.push({ step: "create", sig: r.sig, ok: r.ok });
