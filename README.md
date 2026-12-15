@@ -4,7 +4,7 @@
 
 Students who depend on family run short mid-semester because help arrives in lumps, from several people, at unpredictable times. With Semester, a student creates one plan and shares one link. Relatives each prepay different weeks with the tokens they already hold. CoinGecko and Jupiter decide, live, how many weeks a token can safely fund. The money waits in an on-chain escrow and is released to the student as each week starts, with no app open. The student can then cash out to a Nigerian bank account.
 
-Built for the CoinGecko × Superteam **Long Tail** hackathon (Consumer Apps). It runs on Solana devnet with test USDC; market data is live from CoinGecko and Jupiter on mainnet. Underneath is **Semester Escrow**, a standalone program and [SDK](packages/escrow-sdk) any app can use.
+Built from 1 Dec 2026 for the CoinGecko × Superteam **Long Tail** hackathon (Consumer Apps); it's a new project, and everything in this repository was written for it. It runs on Solana devnet with test USDC; market data is live from CoinGecko and Jupiter on mainnet. Underneath is **Semester Escrow**, a standalone program and [SDK](packages/escrow-sdk) any app can use.
 
 | | |
 |---|---|
@@ -15,13 +15,17 @@ Built for the CoinGecko × Superteam **Long Tail** hackathon (Consumer Apps). It
 | **Video** | _link added at submission_ |
 | **Escrow program** | [`CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v`](https://explorer.solana.com/address/CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v?cluster=devnet) on devnet; its bytes hash to `dd65d869…f55c`, the same as this repository's build |
 
-| Home | A semester | Live check | Tampered link |
+| Home | A semester | Live CoinGecko check | Cash-out (Pulse test environment) |
 |---|---|---|---|
-| ![Home](docs/media/screen-home.png) | ![Tolu's semester](docs/media/screen-plan.png) | ![A live contribution check](docs/media/screen-check.png) | ![A tampered link is blocked](docs/media/screen-tampered.png) |
+| ![Home](docs/media/screen-home.png) | ![Tolu's semester](docs/media/screen-plan.png) | ![A live contribution check](docs/media/screen-check.png) | ![Pulse receipt after a signed cash-out](docs/media/screen-cashout-receipt.png) |
 
-| Cash-out quote (Pulse test environment) | Cash-out receipt | Proof page |
+<details><summary>More screenshots: tampered link, cash-out quote, proof page</summary>
+
+| Tampered link | Cash-out quote | Proof page |
 |---|---|---|
-| ![A naira quote next to CoinGecko's rate](docs/media/screen-cashout-quote.png) | ![Pulse receipt after a signed cash-out](docs/media/screen-cashout-receipt.png) | ![Live proof](docs/media/screen-proof.png) |
+| ![A tampered link is blocked](docs/media/screen-tampered.png) | ![A naira quote next to CoinGecko's rate](docs/media/screen-cashout-quote.png) | ![Live proof](docs/media/screen-proof.png) |
+
+</details>
 
 ## What it does, shown on devnet
 
@@ -33,7 +37,7 @@ Built for the CoinGecko × Superteam **Long Tail** hackathon (Consumer Apps). It
 
 **Tests:** 12 adversarial program tests (LiteSVM, real 7-day weeks), 7 decision-engine tests and 8 transaction-confirmation tests. Run `make test`.
 
-Data by [CoinGecko](https://www.coingecko.com/en/api). Disclosures are in [Limits](#limits-said-plainly) and [SECURITY.md](SECURITY.md).
+[Data provided by CoinGecko](https://www.coingecko.com?utm_source=semester&utm_medium=referral). Disclosures are in [Limits](#limits-said-plainly) and [SECURITY.md](SECURITY.md).
 
 ## How CoinGecko decides each contribution
 
@@ -203,8 +207,23 @@ A sponsorship adds no account. A plan's rent (schedule plus vault) is returned w
 
 ## Run it
 
+**Setup** (Node 22+; the Solana CLI only to make devnet keypairs). The app runs against the deployed escrow program on devnet with your own relayer and test-dollar mint:
+
 ```bash
-make install
+make install && make test                      # no keys needed
+cp apps/web/.env.example .env                  # add COINGECKO_API_KEY; PULSE_API_KEY (a Pulse test key) is optional
+mkdir -p .secrets && for k in deployer relayer mintauth student sponsorA sponsorB sponsorC; do
+  solana-keygen new --no-bip39-passphrase -s -o .secrets/$k.json; done
+solana airdrop 5 $(solana-keygen pubkey .secrets/deployer.json) -u devnet   # or https://faucet.solana.com
+make bootstrap                                 # creates your test-dollar mint and funds the relayer
+make dev                                       # writes apps/web/.env.local and serves http://localhost:3210
+```
+
+`.env`, `.secrets/` and `apps/web/.env.local` are git-ignored. Variable names are in [`apps/web/.env.example`](apps/web/.env.example), and the hosted setup is in [`deployments/VERCEL.md`](deployments/VERCEL.md).
+
+**Everything else:**
+
+```bash
 make test            # program (LiteSVM) + decision engine
 make checks          # live CoinGecko + Jupiter checks (COINGECKO_API_KEY in .env)
 make lifecycle       # a complete semester on devnet (needs the app running for the tampered-link step)

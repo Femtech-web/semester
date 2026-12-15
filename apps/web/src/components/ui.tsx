@@ -52,14 +52,19 @@ export function Pill({ tone, children }: { tone: "green" | "amber" | "ink" | "fa
 }
 
 /** Labels where a number came from, so live data, quotes and test settlement are never confused. */
+export const COINGECKO = "https://www.coingecko.com?utm_source=semester&utm_medium=referral";
+
 export function Source({ kind }: { kind: "coingecko" | "jupiter" | "devnet" | "simulated" }) {
   const s = {
-    coingecko: { icon: <Activity size={12} />, text: "Live CoinGecko data", cls: "bg-mint-2 text-forest border-mint" },
+    coingecko: { icon: <Activity size={12} />, text: "Price data by CoinGecko (live)", cls: "bg-mint-2 text-forest border-mint" },
     jupiter: { icon: <Radio size={12} />, text: "Live Jupiter quote · mainnet · not executed", cls: "bg-paper text-ink border-line" },
     devnet: { icon: <FlaskConical size={12} />, text: "Settles on devnet in test USDC", cls: "bg-amber-soft text-amber border-amber/20" },
     simulated: { icon: <FlaskConical size={12} />, text: "Mainnet simulation only", cls: "bg-paper text-muted border-line" },
   }[kind];
-  return <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${s.cls}`}>{s.icon}{s.text}</span>;
+  const c = `inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${s.cls}`;
+  // CoinGecko attribution guide: linked, next to the data it describes
+  if (kind === "coingecko") return <a href={COINGECKO} target="_blank" rel="noreferrer" className={`${c} hover:underline`}>{s.icon}{s.text}</a>;
+  return <span className={c}>{s.icon}{s.text}</span>;
 }
 
 export function WalletChoice({ purpose }: { purpose: string }) {
@@ -87,7 +92,7 @@ export function Footer() {
     <footer className="mx-auto mt-auto w-full max-w-6xl px-4 pb-10 pt-16 sm:px-6">
       <div className="flex flex-col gap-3 border-t border-line pt-6 text-[12.5px] text-muted sm:flex-row sm:items-center sm:justify-between">
         <span className="flex items-center gap-2"><ShieldCheck size={15} className="text-forest" />Solana devnet with test USDC · Escrow not audited · <Link href="/proof" className="underline">Verify everything</Link></span>
-        <span>Market data by <a className="underline" href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">CoinGecko</a> · Quotes by Jupiter</span>
+        <span><a className="underline" href={COINGECKO} target="_blank" rel="noreferrer">Data provided by CoinGecko</a> · Quotes by Jupiter</span>
       </div>
     </footer>
   );
