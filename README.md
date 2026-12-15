@@ -19,6 +19,10 @@ Built for the CoinGecko × Superteam **Long Tail** hackathon (Consumer Apps). It
 |---|---|---|---|
 | ![Home](docs/media/screen-home.png) | ![Tolu's semester](docs/media/screen-plan.png) | ![A live contribution check](docs/media/screen-check.png) | ![A tampered link is blocked](docs/media/screen-tampered.png) |
 
+| Cash-out quote (Pulse test environment) | Cash-out receipt | Proof page |
+|---|---|---|
+| ![A naira quote next to CoinGecko's rate](docs/media/screen-cashout-quote.png) | ![Pulse receipt after a signed cash-out](docs/media/screen-cashout-receipt.png) | ![Live proof](docs/media/screen-proof.png) |
+
 ## What it does, shown on devnet
 
 - **A whole semester, start to finish.** Three sponsors with no SOL, four live market checks, five refusals (four enforced by the program), automatic payouts with no browser open, a missed week caught up, then the plan closed and its rent returned. [Steps and transactions](#evidence).
