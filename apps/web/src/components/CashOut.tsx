@@ -31,10 +31,8 @@ export function CashOut({ schedule, coingeckoRate, currency }: { schedule: strin
   const [error, setError] = useState("");
   const [now, setNow] = useState(() => Date.now());
 
-  useEffect(() => {
-    if (currency !== "ngn") return;
-    api<{ banks: Bank[] }>("/api/cashout").then((d) => setBanks(d.banks)).catch((e) => setUnavailable((e as Error).message));
-  }, [currency]);
+  const loadBanks = () => api<{ banks: Bank[] }>("/api/cashout").then((d) => { setBanks(d.banks); setUnavailable(""); }).catch((e) => setUnavailable((e as Error).message));
+  useEffect(() => { if (currency === "ngn") loadBanks(); }, [currency]);
   useEffect(() => {
     if (!wallet || currency !== "ngn") return;
     api<{ usdc: number }>("/api/cashout", { action: "balance", schedule, wallet }).then((d) => { setBalance(d.usdc); setAmount((a) => a || String(Math.floor(d.usdc * 100) / 100)); }).catch(() => {});
@@ -61,7 +59,12 @@ export function CashOut({ schedule, coingeckoRate, currency }: { schedule: strin
     <div className="mt-3 flex flex-wrap gap-2">{HANDOFF.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full border border-line bg-card px-3 py-1.5 text-[13px] font-medium hover:border-forest">{n}<ExternalLink size={12} /></a>)}</div>
   );
   if (currency !== "ngn" || unavailable) {
-    return <div><p>Your allowance arrives as USDC in this wallet. To spend it locally, send it to an off-ramp. The rate you get is set by the off-ramp and can differ from CoinGecko&apos;s.</p>{handoff}</div>;
+    return (
+      <div>
+        {unavailable && currency === "ngn" ? <p className="mb-3 rounded-xl bg-amber-soft px-3 py-2 text-[13px] text-amber">Pulse&apos;s test service isn&apos;t responding right now. <button onClick={loadBanks} className="font-semibold underline underline-offset-4">Try again</button></p> : null}
+        <p>Your allowance arrives as USDC in this wallet. To spend it locally, send it to an off-ramp. The rate you get is set by the off-ramp and can differ from CoinGecko&apos;s.</p>{handoff}
+      </div>
+    );
   }
 
   const secsLeft = quoted ? Math.max(0, Math.floor((Date.parse(quoted.quote.expires_at) - now) / 1000)) : 0;
