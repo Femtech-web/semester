@@ -5,8 +5,10 @@ cd "$(dirname "$0")/../.."
 out=apps/web/.env.local
 mint=$(python3 -I -c 'import json;print(json.load(open("deployments/devnet.json"))["testUsdcMint"])')
 cg=$(grep -E '^COINGECKO_API_KEY=' .env | head -1)
+pulse=$(grep -E '^PULSE_API_KEY=' .env | head -1 || true)
 {
   echo "$cg"
+  [ -n "$pulse" ] && echo "$pulse"
   echo "RELAYER_SECRET_KEY=$(tr -d '\n ' < .secrets/relayer.json)"
   echo "TEST_USDC_MINT_AUTHORITY=$(tr -d '\n ' < .secrets/mintauth.json)"
   echo "TEST_USDC_MINT=$mint"

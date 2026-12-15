@@ -5,6 +5,7 @@ import { Clock3, ShieldCheck, Lock, UserCheck, Share2, ShieldAlert, ChevronDown,
 import { Button, Card, Footer, Header, Pill, Source } from "@/components/ui";
 import { Avatar, WeekGrid, untilText, useNow } from "@/components/WeekGrid";
 import { SponsorFlow } from "@/components/SponsorFlow";
+import { CashOut } from "@/components/CashOut";
 import { api, explorer, short, useSigner } from "@/lib/client";
 import { decodeMeta, money, planHash, usdc } from "@/lib/plan";
 import type { PlanData } from "@/lib/planData";
@@ -112,7 +113,7 @@ export default function PlanPage({ params }: { params: Promise<{ schedule: strin
                 <p className="text-[13px] text-muted">Or tap any open week in the calendar.</p>
               </div>
             ) : null}
-            {!isStudent && firstOpen === null && !blocked ? <p className="mt-6 rounded-2xl bg-mint-2 p-4 text-[14px] text-forest">Every remaining week is prepaid. Thank you to everyone who helped.</p> : null}
+            {!isStudent && firstOpen === null && !blocked ? <p className="mt-6 rounded-2xl bg-mint-2 p-4 text-[14px] text-forest">Every remaining week is prepaid. Thank you to everyone who helped. <a href="/demo" className="font-semibold underline underline-offset-4">Try sponsoring a demo semester with open weeks</a></p> : null}
 
             {sponsors.length ? (
               <div className="mt-7">
@@ -173,9 +174,8 @@ export default function PlanPage({ params }: { params: Promise<{ schedule: strin
             </Disclosure>
             {isStudent ? (
               <div id="cash-out">
-                <Disclosure title="Cash out to naira" open>
-                  <p>Your allowance arrives as USDC in this wallet. To spend it as naira, send it to an off-ramp that pays Nigerian bank accounts, such as PAJ Cash (Solana-native) or Busha, Yellow Card and Quidax. Semester doesn&apos;t move your money off chain; the rate you get is set by the off-ramp and can differ from CoinGecko&apos;s.</p>
-                  <div className="mt-3 flex flex-wrap gap-2">{[["PAJ Cash", "https://paj.cash"], ["Busha", "https://busha.co"], ["Yellow Card", "https://yellowcard.io"], ["Quidax", "https://quidax.com"]].map(([n, u]) => <a key={n} href={u} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full border border-line bg-card px-3 py-1.5 text-[13px] font-medium hover:border-forest">{n}<ExternalLink size={12} /></a>)}</div>
+                <Disclosure title={cur === "ngn" ? "Cash out to naira" : "Cash out"} open>
+                  <CashOut schedule={schedule} coingeckoRate={plan.rate?.rate ?? null} currency={cur} />
                 </Disclosure>
               </div>
             ) : null}
