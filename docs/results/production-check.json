@@ -1,0 +1,83 @@
+{
+ "at": "2026-12-15T22:12Z",
+ "app": "https://semester-eta.vercel.app",
+ "commit": "393b6e2",
+ "studentJourney": {
+  "at": "2026-12-15T22:04:24.375Z",
+  "wallet": "61e4JjpxQAdigJAeS511mvNqaQxHzrJkQoRc6y5HuzVf",
+  "steps": [
+   {
+    "step": "plan built",
+    "status": 200,
+    "schedule": "CaDKBMDhTkvbLWcSukyZpecKeCZy9tXGz1WztDG1Q6ti",
+    "weeklyUsdc": "18269112"
+   },
+   {
+    "step": "create submitted",
+    "status": 200,
+    "sig": "3AYG7RHqvNCNyAWh1Zndk8XHXFge9X1fAGRNVqLyzyNWQPnrZNJ2ZBnYtPoVuJgBkwHwKp76xtbyA2orTNruq17F",
+    "ms": 1541
+   },
+   {
+    "step": "same create submitted again",
+    "status": 200,
+    "sig": "3AYG7RHqvNCNyAWh1Zndk8XHXFge9X1fAGRNVqLyzyNWQPnrZNJ2ZBnYtPoVuJgBkwHwKp76xtbyA2orTNruq17F",
+    "sameSig": true,
+    "ms": 297
+   },
+   {
+    "step": "sponsor week 1 built",
+    "status": 200,
+    "settled": {
+     "firstPeriod": 0,
+     "weeks": 1,
+     "amount": "18269112",
+     "verdict": "accept",
+     "guaranteedUsdc": "18269112",
+     "marketCostPct": 0,
+     "route": null,
+     "slot": null
+    }
+   },
+   {
+    "step": "fund submitted",
+    "status": 200,
+    "sig": "4LbwfosJ9WgHi3eDjp23Nd6NUzpz2ryGyxXwWw2NGKWF3oQaYaMnJdW2DKzHQmTedK2Tv8N4rDMLqJ65wEUAyaXg",
+    "ms": 1446
+   },
+   {
+    "step": "sponsor week 1 again",
+    "status": 409,
+    "error": "That week was just taken or has already started. Pick another."
+   },
+   {
+    "step": "release before week 1 starts",
+    "status": 409,
+    "error": "Nothing is due yet."
+   }
+  ],
+  "link": "https://semester-eta.vercel.app/s/CaDKBMDhTkvbLWcSukyZpecKeCZy9tXGz1WztDG1Q6ti?p=eyJ2IjoxLCJuYW1lIjoiQWRhIiwiY3VycmVuY3kiOiJuZ24iLCJ3ZWVrbHlMb2NhbCI6MjUwMDAsInJhdGUiOjEzNjguNDMsIndlZWtzIjo0LCJzdGFydCI6MTc5NzM3MjMyNSwid2Vla1NlY3MiOjEyMH0"
+ },
+ "hostedKeeper": {
+  "run": "https://github.com/Femtech-web/semester/actions/runs/49659123042",
+  "event": "workflow_dispatch",
+  "response": {
+   "plansDue": 2,
+   "attempted": 2,
+   "succeeded": 2,
+   "failed": 0,
+   "remaining": 0
+  },
+  "releases": {
+   "CaDKBMDhTkvbLWcSukyZpecKeCZy9tXGz1WztDG1Q6ti": "4JJAueiZfnEWh3siRTmnMN72zvshGkPXYJC2rzNY1oUvGzhvjwygRByBepwn2PwGB5orZdd6vobLDAsBZXASbebT",
+   "J952LrA8sBfubjdbVN4Qa48tPncYonv6HSYmPcU8zjec": "5TLE2SYqDFNsRijgosoRhzVqrjQodkCHpwXcVEHQoDLvyWDMxs7FLp3pxabQWjMFiwZ8Tucf9k3q1fERCD8BRrgB"
+  },
+  "studentBalanceAfter": "18.269112 test USDC, released by a transaction signed only by the relayer",
+  "note": "GitHub's */5 schedule had not fired by this time; runs so far were started with workflow_dispatch. Each run calls the deployed /api/keeper."
+ },
+ "proof": {
+  "verified": 23,
+  "total": 23
+ },
+ "apiAdversarial": "17 of 17 attacks failed against production; see api-adversarial.json"
+}
