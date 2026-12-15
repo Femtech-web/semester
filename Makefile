@@ -6,13 +6,16 @@ install:
 build-program:
 	cd contracts/solana && anchor build
 
-test: test-program test-engine
+test: test-program test-engine test-web
 
 test-program:
 	node --import tsx --test contracts/solana/tests/*.test.ts
 
 test-engine:
 	node --import tsx --test packages/semester-engine/test/*.test.ts
+
+test-web:
+	node --import tsx --test apps/web/test/*.test.ts
 
 deploy-devnet:
 	solana program deploy contracts/solana/target/deploy/allot.so --program-id .secrets/allot-program.json -k .secrets/deployer.json --fee-payer .secrets/deployer.json --upgrade-authority .secrets/deployer.json -u devnet
