@@ -1,0 +1,297 @@
+{
+  "at": "2026-12-15T19:40:05.972Z",
+  "weeklyUsdc": 18.268177,
+  "wanted": 6,
+  "found": [
+    {
+      "name": "PEARL / SOL",
+      "mint": "ZEZr9GMaP65S7a4mYMmVgxJaQGtkdpxEW4hp3UQpump",
+      "coinId": null,
+      "reserveUsd": 16323,
+      "verdict": "reduce",
+      "weeks": 3,
+      "wanted": 6,
+      "marketCostPct": 2,
+      "reasons": [
+        "Selling enough for 6 weeks would lose 2.4% of its value to a thin market.",
+        "3 week(s) cost 2.00%. The other 3 can be covered with another asset."
+      ]
+    }
+  ],
+  "tried": [
+    {
+      "name": "PUMP / USDC",
+      "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      "coinId": "pump-fun",
+      "reserveUsd": 13867447,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": 0.27,
+      "reasons": [
+        "Selling it returns $110.27 against a CoinGecko value of $110.57: a 0.27% market cost."
+      ]
+    },
+    {
+      "name": "ZEC / USDC",
+      "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+      "coinId": "omnibridge-bridged-zcash-solana",
+      "reserveUsd": 5322613,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": -0.05,
+      "reasons": [
+        "Selling it returns $110.43 against a CoinGecko value of $110.38: a -0.05% market cost."
+      ]
+    },
+    {
+      "name": "cbBTC / SOL",
+      "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+      "coinId": "coinbase-wrapped-btc",
+      "reserveUsd": 8879449,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": 0.14,
+      "reasons": [
+        "Selling it returns $110.22 against a CoinGecko value of $110.38: a 0.14% market cost."
+      ]
+    },
+    {
+      "name": "PUMP / USDC",
+      "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      "coinId": "pump-fun",
+      "reserveUsd": 13867447,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": 0.27,
+      "reasons": [
+        "Selling it returns $110.27 against a CoinGecko value of $110.57: a 0.27% market cost."
+      ]
+    },
+    {
+      "name": "AMC / USDC",
+      "mint": "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc",
+      "coinId": "amc-entertainment-backpack-securities",
+      "reserveUsd": 239382,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": 0.23,
+      "reasons": [
+        "Selling it returns $110.27 against a CoinGecko value of $110.52: a 0.23% market cost."
+      ]
+    },
+    {
+      "name": "STRK / USDC",
+      "mint": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
+      "coinId": "starknet",
+      "reserveUsd": 192393,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": 0.41,
+      "reasons": [
+        "Selling it returns $110.26 against a CoinGecko value of $110.71: a 0.41% market cost."
+      ]
+    },
+    {
+      "name": "wXMR / SOL",
+      "mint": "WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp",
+      "coinId": null,
+      "reserveUsd": 589739,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": 0.21,
+      "reasons": [
+        "Selling it returns $110.28 against a CoinGecko value of $110.51: a 0.21% market cost."
+      ]
+    },
+    {
+      "name": "PEARL / SOL",
+      "mint": "ZEZr9GMaP65S7a4mYMmVgxJaQGtkdpxEW4hp3UQpump",
+      "coinId": null,
+      "reserveUsd": 16323,
+      "verdict": "reduce",
+      "weeks": 3,
+      "wanted": 6,
+      "marketCostPct": 2,
+      "reasons": [
+        "Selling enough for 6 weeks would lose 2.4% of its value to a thin market.",
+        "3 week(s) cost 2.00%. The other 3 can be covered with another asset."
+      ]
+    },
+    {
+      "name": "WBTC / SOL",
+      "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+      "coinId": "wrapped-btc-wormhole",
+      "reserveUsd": 4840298,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": -0.01,
+      "reasons": [
+        "Selling it returns $110.39 against a CoinGecko value of $110.38: a -0.01% market cost."
+      ]
+    },
+    {
+      "name": "cbBTC / SOL",
+      "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+      "coinId": "coinbase-wrapped-btc",
+      "reserveUsd": 8879449,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": -0.12,
+      "reasons": [
+        "Selling it returns $110.51 against a CoinGecko value of $110.38: a -0.12% market cost."
+      ]
+    },
+    {
+      "name": "cbBTC / USDC",
+      "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+      "coinId": "coinbase-wrapped-btc",
+      "reserveUsd": 8879449,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": -0.11,
+      "reasons": [
+        "Selling it returns $110.50 against a CoinGecko value of $110.38: a -0.11% market cost."
+      ]
+    },
+    {
+      "name": "ONYC / USDC",
+      "mint": "5Y8NV33Vv7WbnLfq3zBcKSdYPrk7g2KoiQoe7M2tcxp5",
+      "coinId": "onyc",
+      "reserveUsd": 802844,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": -0.03,
+      "reasons": [
+        "Selling it returns $110.40 against a CoinGecko value of $110.38: a -0.03% market cost."
+      ]
+    },
+    {
+      "name": "WBTC / USDC",
+      "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+      "coinId": "wrapped-btc-wormhole",
+      "reserveUsd": 4840298,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": 0.16,
+      "reasons": [
+        "Selling it returns $110.20 against a CoinGecko value of $110.38: a 0.16% market cost."
+      ]
+    },
+    {
+      "name": "MU / USDC",
+      "mint": "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1",
+      "coinId": "micron-technology-backpack-securities",
+      "reserveUsd": 2791820,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": 0.59,
+      "reasons": [
+        "Selling it returns $110.27 against a CoinGecko value of $110.92: a 0.59% market cost."
+      ]
+    },
+    {
+      "name": "JLP / USDC",
+      "mint": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+      "coinId": "jupiter-perpetuals-liquidity-provider-token",
+      "reserveUsd": 2617457,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": 0.06,
+      "reasons": [
+        "Selling it returns $110.31 against a CoinGecko value of $110.38: a 0.06% market cost."
+      ]
+    },
+    {
+      "name": "USDT / USDC",
+      "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "coinId": "tether",
+      "reserveUsd": 92199857,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": 0.27,
+      "reasons": [
+        "Selling it returns $110.27 against a CoinGecko value of $110.56: a 0.27% market cost."
+      ]
+    },
+    {
+      "name": "STONK / USDC",
+      "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "coinId": "stonk-3",
+      "reserveUsd": 2591488,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": -0.66,
+      "reasons": [
+        "Selling it returns $111.11 against a CoinGecko value of $110.38: a -0.66% market cost."
+      ]
+    },
+    {
+      "name": "PENGU / USDC",
+      "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+      "coinId": "pudgy-penguins",
+      "reserveUsd": 2125439,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": -0.11,
+      "reasons": [
+        "Selling it returns $110.50 against a CoinGecko value of $110.38: a -0.11% market cost."
+      ]
+    },
+    {
+      "name": "VJRA / USDT",
+      "mint": "6eAecVV5kkahx9RLrMWW2RPuRdWqBJkHePAaX8iQHCya",
+      "coinId": null,
+      "reserveUsd": 6958,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": 0.28,
+      "reasons": [
+        "Selling it returns $110.27 against a CoinGecko value of $110.58: a 0.28% market cost."
+      ]
+    },
+    {
+      "name": "TTWO / USDC",
+      "mint": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo",
+      "coinId": "take-two-interactive-software-backpack-securities",
+      "reserveUsd": 1306380,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": -0.25,
+      "reasons": [
+        "Selling it returns $110.65 against a CoinGecko value of $110.38: a -0.25% market cost."
+      ]
+    },
+    {
+      "name": "Punch / SOL",
+      "mint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+      "coinId": "punch-2",
+      "reserveUsd": 255521,
+      "verdict": "accept",
+      "weeks": 6,
+      "wanted": 6,
+      "marketCostPct": 0.39,
+      "reasons": [
+        "Selling it returns $110.27 against a CoinGecko value of $110.70: a 0.39% market cost."
+      ]
+    }
+  ]
+}

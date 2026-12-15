@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { createAssociatedTokenAccountIdempotentInstruction, createMintToInstruction, getAssociatedTokenAddressSync } from "@solana/spl-token";
-import { createScheduleIx, findSchedulePda, fundIx } from "../../packages/allot-sdk/src/index.ts";
+import { createScheduleIx, findSchedulePda, fundIx } from "../../packages/escrow-sdk/src/index.ts";
 import { CoinGecko, checkContribution, jupiterQuoter, weeklyUsdcFor, USDC_MINT, SOL_MINT } from "../../packages/semester-engine/src/index.ts";
 import { deployments, explorer, key, send, pk } from "../lib.ts";
 

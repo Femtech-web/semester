@@ -1,0 +1,26 @@
+# Background keeper: every 5 minutes, release every due week of every Semester plan on devnet.
+# GitHub may delay scheduled runs; the program refuses duplicates, so overlapping keepers are harmless.
+name: keeper
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - name: Keeper pass
+        env:
+          RELAYER_SECRET_KEY: ${{ secrets.RELAYER_SECRET_KEY }}
+          DEVNET_RPC: ${{ secrets.DEVNET_RPC }}
+        run: |
+          mkdir -p .secrets
+          printf '%s' "$RELAYER_SECRET_KEY" > .secrets/relayer.json
+          node --import tsx scripts/keeper/keeper.ts --once
+          rm -f .secrets/relayer.json

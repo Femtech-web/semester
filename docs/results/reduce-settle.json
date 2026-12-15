@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-15T19:46:18.036Z",
+  "schedule": "EgAMaVR4HVoL3Xitht8j4dNpgFuc1Po34EuF3vPH94Ht",
+  "mint": "ZEZr9GMaP65S7a4mYMmVgxJaQGtkdpxEW4hp3UQpump",
+  "symbol": "PEARL",
+  "coinId": null,
+  "wanted": 5,
+  "verdict": "reduce",
+  "weeks": 2,
+  "firstWeek": 10,
+  "marketCostPct": 1.944,
+  "referenceUsd": 37.2,
+  "expectedUsdc": 36.477269,
+  "guaranteedUsdc": 36.294883,
+  "reserveUsd": 16231.894251413996,
+  "route": "Pump.fun Amm > BisonFi",
+  "slot": 481928376,
+  "reasons": [
+    "Selling enough for 5 weeks would lose 2.4% of its value to a thin market.",
+    "2 week(s) cost 1.94%. The other 3 can be covered with another asset."
+  ],
+  "settledUsdc": 36.263418,
+  "sig": "2fufySSBr9a62bwqQFyQPvpVntXFeaRwZD2X7nCxx39N8WidoQWbxhhdwr5QXaG2q3i1EFc5gqBrn6kBEB8TN7Xb"
+}

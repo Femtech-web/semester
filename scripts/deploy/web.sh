@@ -5,7 +5,7 @@
 set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
 OUT="$(mktemp -d)/semester"
-rsync -a --exclude '.secrets' --exclude '.env*' --exclude 'node_modules' --exclude '.next' --exclude '.git' \
+rsync -a --exclude '.secrets' --exclude '.env*' --exclude 'node_modules' --exclude '.next' --exclude '.git' --exclude 'marketing' \
   --exclude 'contracts/solana/target' --exclude 'test-ledger' --exclude '.vercel' --exclude '*.tsbuildinfo' "$ROOT/" "$OUT/"
 cp "$ROOT/apps/web/.env.example" "$OUT/apps/web/.env.example"
 node -e '
@@ -25,4 +25,4 @@ node -e '
 mkdir -p "$OUT/.vercel"
 [ -f "$ROOT/.vercel/project.json" ] && cp "$ROOT/.vercel/project.json" "$OUT/.vercel/project.json"
 cd "$OUT"
-"${VERCEL_BIN:-npx --yes vercel@latest}" deploy --yes "$@"
+if [ -n "${VERCEL_BIN:-}" ]; then "$VERCEL_BIN" deploy --yes "$@"; else npx --yes vercel@latest deploy --yes "$@"; fi

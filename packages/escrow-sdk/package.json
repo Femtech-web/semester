@@ -1,7 +1,7 @@
 {
-  "name": "allot-sdk",
+  "name": "semester-escrow",
   "version": "0.1.0",
-  "description": "TypeScript client for Allot: prepaid, collectively funded payout schedules on Solana",
+  "description": "TypeScript client for Semester Escrow: prepaid, collectively funded payout schedules on Solana",
   "license": "MIT",
   "type": "module",
   "main": "src/index.ts",

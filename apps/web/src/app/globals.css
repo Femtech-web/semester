@@ -1,26 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #faf7f2;
+  --color-cream: #f5f0e6;
+  --color-paper: #fbf8f2;
   --color-card: #ffffff;
-  --color-line: #e9e2d6;
-  --color-ink: #1b1a17;
-  --color-muted: #6f6a62;
-  --color-faint: #a39d93;
-  --color-green: #0d6e59;
-  --color-green-soft: #e4f1ec;
-  --color-amber: #a8530a;
-  --color-amber-soft: #fbf0e1;
-  --color-red: #b42318;
-  --color-red-soft: #fdecea;
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --color-line: #e6dfd2;
+  --color-ink: #10211a;
+  --color-muted: #59665e;
+  --color-faint: #8f978f;
+  --color-forest: #0f3d2e;
+  --color-forest-2: #17543f;
+  --color-green: #1d7352;
+  --color-mint: #dcefe4;
+  --color-mint-2: #eef7f1;
+  --color-amber: #a65f17;
+  --color-amber-soft: #f7ead6;
+  --color-red: #b0341d;
+  --color-red-soft: #f8e1da;
+  --color-gold: #d9a441;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
 }
 
 html, body { background: var(--color-paper); color: var(--color-ink); }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-mint); }
 
-.wallet-adapter-button-trigger { background: var(--color-ink) !important; border-radius: 9999px !important; height: 44px !important; font-family: var(--font-sans) !important; font-size: 15px !important; }
+.wallet-adapter-button-trigger { background: var(--color-forest) !important; border-radius: 9999px !important; height: 48px !important; font-family: var(--font-sans) !important; font-size: 15px !important; font-weight: 600 !important; }
 
-@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.rise { animation: rise 0.35s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(217,164,65,.55); } 100% { box-shadow: 0 0 0 10px rgba(217,164,65,0); } }
+.next-ring { animation: pulse-ring 1.8s ease-out infinite; }
+.tabular { font-variant-numeric: tabular-nums; }

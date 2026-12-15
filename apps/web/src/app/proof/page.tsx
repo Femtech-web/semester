@@ -1,56 +1,99 @@
-import { Card, Footer, Header, Pill } from "@/components/ui";
+"use client";
+import { useEffect, useState } from "react";
+import { CheckCircle2, XCircle, HelpCircle, ExternalLink, RefreshCw, Ban, ShieldCheck, Scissors } from "lucide-react";
+import { Card, Footer, Header, Pill, Source } from "@/components/ui";
 import checks from "@/data/contribution-checks.json";
-import run from "@/data/devnet-run.json";
+import lifecycle from "@/data/lifecycle.json";
 
-type Row = { token: string; mint: string; coinGeckoCoinId: string | null; verdict: string; weeksFunded: number; wanted: number; marketCostPct: number; referenceUsd: number; expectedUsdc: number; reserveUsd: number | null; volume24hUsd: number | null; lastTradeMinutesAgo: number | null; route: string | null; quoteSlot: number | null; reasons: string[] };
-type Step = { title: string; detail: string; sig?: string; ok: boolean; expectedFailure?: boolean; kind: "real" | "refusal" | "check" };
+type Result = { group: string; label: string; status: "verified" | "failed" | "unverified"; detail: string; link?: string };
 
-const tx = (s: string) => `https://explorer.solana.com/tx/${s}?cluster=devnet`;
-const usd0 = (n: number | null) => (n === null ? "–" : `$${Math.round(n).toLocaleString("en-US")}`);
+const ICON = {
+  verified: <CheckCircle2 size={18} className="shrink-0 text-green" />,
+  failed: <XCircle size={18} className="shrink-0 text-red" />,
+  unverified: <HelpCircle size={18} className="shrink-0 text-faint" />,
+};
 
 export default function Proof() {
-  const rows = checks.rows as unknown as Row[];
-  const steps = (run.steps ?? []) as Step[];
+  const [results, setResults] = useState<Result[] | null>(null);
+  const [at, setAt] = useState("");
+  const [busy, setBusy] = useState(false);
+  const run = () => { setBusy(true); fetch("/api/verify").then((r) => r.json()).then((d) => { setResults(d.results); setAt(d.at ?? ""); }).finally(() => setBusy(false)); };
+  useEffect(run, []);
+  const groups = results ? [...new Set(results.map((r) => r.group))] : [];
+  const count = (s: Result["status"]) => results?.filter((r) => r.status === s).length ?? 0;
+  const L = lifecycle as unknown as { at: string; schedule: string; steps: { id: string; title: string; kind: string; data?: any }[] };
+  const liveChecks = L.steps.filter((s) => s.kind === "check");
+  const rows = checks.rows as unknown as { token: string; verdict: string; marketCostPct: number; coinGeckoCoinId: string | null; reasons: string[]; reserveUsd: number | null }[];
+
   return (
     <>
-      <Header right={<a href="/" className="hover:text-ink">Home</a>} />
-      <h1 className="font-display text-[32px] font-semibold leading-tight">Proof</h1>
-      <p className="mt-2 text-[15px] leading-relaxed text-muted">Everything below can be checked without a wallet. Transactions are real devnet transactions. Market checks use live mainnet data from CoinGecko and live Jupiter quotes; no mainnet funds moved.</p>
+      <Header />
+      <main className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+        <section className="rise">
+          <Pill tone="green"><ShieldCheck size={12} />No wallet needed</Pill>
+          <h1 className="mt-4 font-display text-[40px] font-semibold leading-[1.02] tracking-tight sm:text-[54px]">Don&apos;t trust us. Check.</h1>
+          <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">This page reads the program, the plans and every evidence transaction from Solana devnet right now, and checks each claim itself. Market checks were live when they ran; no mainnet funds ever moved.</p>
+        </section>
 
-      <section className="mt-8">
-        <h2 className="font-display text-[22px] font-semibold">One semester, start to finish</h2>
-        {steps.length ? (
-          <ol className="mt-3 space-y-3">
-            {steps.map((s, i) => (
-              <li key={i} className="rounded-2xl border border-line bg-card p-4">
+        <Card className="mt-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-2">
+              <Pill tone="green"><CheckCircle2 size={12} />{count("verified")} verified</Pill>
+              <Pill tone="red"><XCircle size={12} />{count("failed")} failed</Pill>
+              <Pill tone="faint"><HelpCircle size={12} />{count("unverified")} couldn&apos;t check</Pill>
+            </div>
+            <button onClick={run} disabled={busy} className="inline-flex items-center gap-1.5 text-[13px] font-medium text-forest"><RefreshCw size={14} className={busy ? "animate-spin" : ""} />{busy ? "Checking Solana…" : `Checked ${at ? new Date(at).toLocaleTimeString() : ""}`}</button>
+          </div>
+          {!results ? <p className="mt-6 text-[14px] text-muted">Reading devnet…</p> : groups.map((g) => (
+            <div key={g} className="mt-6">
+              <h2 className="text-[13px] font-semibold uppercase tracking-wider text-faint">{g}</h2>
+              <ul className="mt-2 divide-y divide-line">
+                {results.filter((r) => r.group === g).map((r, i) => (
+                  <li key={i} className="flex gap-3 py-3">
+                    {ICON[r.status]}
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[14.5px] font-medium">{r.label}</p>
+                      <p className="mt-0.5 break-words text-[13px] leading-relaxed text-muted">{r.detail}</p>
+                    </div>
+                    {r.link ? <a href={r.link} target="_blank" rel="noreferrer" aria-label="Open in explorer" className="shrink-0 text-forest"><ExternalLink size={15} /></a> : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </Card>
+
+        <section className="mt-10">
+          <h2 className="font-display text-[28px] font-semibold">The market checks in that semester</h2>
+          <p className="mt-2 text-[14.5px] text-muted">Recorded when the semester ran ({new Date(L.at).toUTCString()}). Markets move, so these are snapshots; the app re-checks live every time.</p>
+          <div className="mt-2 flex flex-wrap gap-1.5"><Source kind="coingecko" /><Source kind="jupiter" /><Source kind="devnet" /></div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {liveChecks.map((s) => (
+              <Card key={s.id} className="p-5">
                 <div className="flex items-start justify-between gap-3">
-                  <p className="text-[15px] font-medium">{s.title}</p>
-                  {s.kind === "refusal" ? <Pill tone="red">Refused</Pill> : s.kind === "check" ? <Pill tone="amber">Live check</Pill> : <Pill tone="green">Done</Pill>}
+                  <p className="text-[15px] font-semibold">{s.title}</p>
+                  {s.data?.verdict === "refuse" ? <Pill tone="red"><Ban size={12} />Refused</Pill> : s.data?.verdict === "reduce" ? <Pill tone="amber"><Scissors size={12} />Reduced</Pill> : <Pill tone="green">Accepted</Pill>}
                 </div>
-                <p className="mt-1 text-[13px] leading-relaxed text-muted">{s.detail}</p>
-                {s.sig ? <a className="mt-2 inline-block font-mono text-[12px] underline" href={tx(s.sig)} target="_blank" rel="noreferrer">{s.sig.slice(0, 20)}…</a> : null}
+                <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{s.data?.reason}</p>
+                {s.data?.route ? <p className="mt-2 text-[12px] text-faint">CoinGecko value ${s.data.referenceUsd} · Jupiter returns ${s.data.expectedUsdc} · {s.data.coinId ? `coin page: ${s.data.coinId}` : "no CoinGecko coin page (onchain price)"} · slot {s.data.slot}</p> : null}
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="font-display text-[28px] font-semibold">More live checks</h2>
+          <p className="mt-2 text-[14.5px] text-muted">Two weeks of ₦{checks.plan.weeklyNgn.toLocaleString()} each, checked {new Date(checks.at).toUTCString()}.</p>
+          <ul className="mt-4 divide-y divide-line rounded-3xl border border-line bg-card px-5">
+            {rows.map((r) => (
+              <li key={r.token} className="flex items-center justify-between gap-3 py-3.5">
+                <div className="min-w-0"><p className="text-[15px] font-semibold">{r.token} <span className="text-[12px] font-normal text-muted">{r.coinGeckoCoinId ? "" : "no coin page"}</span></p><p className="truncate text-[12.5px] text-muted">{r.reasons[0]}</p></div>
+                {r.verdict === "refuse" ? <Pill tone="red">Refused</Pill> : r.verdict === "reduce" ? <Pill tone="amber">Reduced</Pill> : <Pill tone="green">{Math.max(0, r.marketCostPct).toFixed(2)}%</Pill>}
               </li>
             ))}
-          </ol>
-        ) : <p className="mt-2 text-[14px] text-muted">The recorded run appears here after `make evidence`.</p>}
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-display text-[22px] font-semibold">Live contribution checks</h2>
-        <p className="mt-1 text-[14px] text-muted">Two weeks of ₦{checks.plan.weeklyNgn.toLocaleString()} ({checks.plan.weeklyUsdc.toFixed(2)} USDC each) at ₦{checks.plan.usdcInNgn} per USDC, checked {new Date(checks.at).toUTCString()}. Limit: {checks.rule.maxMarketCostPct}% market cost, a trade in the last {checks.rule.maxTradeAgeHours} hours.</p>
-        <div className="mt-3 space-y-2">
-          {rows.map((r) => (
-            <Card key={r.mint} className="p-4">
-              <div className="flex items-center justify-between">
-                <span className="text-[15px] font-semibold">{r.token}{r.coinGeckoCoinId ? "" : <span className="ml-2 text-[12px] font-normal text-muted">no CoinGecko coin page</span>}</span>
-                <Pill tone={r.verdict === "refuse" ? "red" : r.verdict === "reduce" ? "amber" : "green"}>{r.verdict === "refuse" ? "Refused" : r.verdict === "reduce" ? "Reduced" : "Accepted"}</Pill>
-              </div>
-              <p className="mt-1 text-[13px] leading-relaxed text-muted">{r.reasons[0]}</p>
-              {r.token !== "USDC" ? <p className="mt-1 text-[12px] text-faint">Reserves {usd0(r.reserveUsd)} · 24h volume {usd0(r.volume24hUsd)} · last trade {r.lastTradeMinutesAgo ?? "–"} min ago{r.route ? ` · ${r.route}` : ""}</p> : null}
-            </Card>
-          ))}
-        </div>
-      </section>
+          </ul>
+        </section>
+      </main>
       <Footer />
     </>
   );

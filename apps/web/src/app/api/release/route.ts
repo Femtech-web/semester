@@ -1,19 +1,21 @@
 import { PublicKey } from "@solana/web3.js";
-import { decodeAllotError, decodeSchedule, releaseIx } from "allot-sdk";
-import { connection, json, prepare, submit } from "@/lib/server";
+import { releaseIx, periodViews } from "semester-escrow";
+import { json, prepare, submit } from "@/lib/server";
+import { loadSchedule } from "@/lib/check";
+import { Refusal, fail, pubkey, rateLimit, relayerFloor } from "@/lib/guard";
 
-// Anyone may trigger a release; the program only ever pays the plan's student.
+// The permissionless fallback: anyone can ask for due weeks to be released; the program only ever pays the student.
 export async function POST(req: Request) {
-  const { schedule } = await req.json();
   try {
-    const address = new PublicKey(schedule);
-    const info = await connection.getAccountInfo(address);
-    if (!info) return json({ error: "Plan not found" }, 404);
-    const s = decodeSchedule(info.data);
-    const sig = await submit(await prepare([releaseIx({ schedule: address, mint: s.mint, recipient: s.recipient })]));
-    return json({ sig });
+    rateLimit(req, "release");
+    await relayerFloor();
+    const b = await req.json().catch(() => ({}));
+    const address: PublicKey = pubkey(b.schedule, "schedule");
+    const s = await loadSchedule(address);
+    if (!periodViews(s, Math.floor(Date.now() / 1000)).some((v) => v.state === "ready")) throw new Refusal(409, "Nothing is due yet.");
+    return json({ sig: await submit(await prepare([releaseIx({ schedule: address, mint: s.mint, recipient: s.recipient })])) });
   } catch (e) {
-    const known = decodeAllotError(e);
-    return json({ error: known?.message ?? (e as Error).message.slice(0, 200), code: known?.code }, known?.code === 6006 ? 409 : 400);
+    const f = fail(e);
+    return json(f.body, f.status);
   }
 }

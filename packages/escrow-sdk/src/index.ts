@@ -323,3 +323,16 @@ export async function composeFundTransaction(
   const { blockhash } = await connection.getLatestBlockhash();
   return new VersionedTransaction(new TransactionMessage({ payerKey: p.payer, recentBlockhash: blockhash, instructions: ixs }).compileToV0Message(alts));
 }
+
+/**
+ * Every schedule for `mint` with at least one funded, started, unpaid period.
+ * A keeper releases these; the program rejects anything not yet due, so a duplicate or racing keeper costs nothing but a failed simulation.
+ */
+export async function dueSchedules(connection: Connection, mint: PublicKey, now = Math.floor(Date.now() / 1000), programId = ALLOT_PROGRAM_ID): Promise<Schedule[]> {
+  const accounts = await connection.getProgramAccounts(programId, {
+    filters: [{ dataSize: SCHEDULE_SIZE }, { memcmp: { offset: 83, bytes: mint.toBase58() } }],
+  });
+  return accounts
+    .map((a) => decodeSchedule(a.account.data, a.pubkey))
+    .filter((s) => periodViews(s, now).some((v) => v.state === "ready"));
+}

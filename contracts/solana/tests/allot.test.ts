@@ -25,7 +25,7 @@ import {
   releaseIx,
   summary,
   vaultAddress,
-} from "../../../packages/allot-sdk/src/index.ts";
+} from "../../../packages/escrow-sdk/src/index.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SO = process.env.ALLOT_SO ?? path.join(here, "../target/deploy/allot.so");

@@ -6,3 +6,4 @@ target/
 .next/
 *.log
 test-ledger/
+marketing/

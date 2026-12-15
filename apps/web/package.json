@@ -8,25 +8,28 @@
     "start": "next start -p 3210"
   },
   "dependencies": {
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "next": "15.5.29",
-    "@solana/web3.js": "^1.98.4",
     "@solana/spl-token": "^0.4.14",
     "@solana/wallet-adapter-base": "^0.9.27",
     "@solana/wallet-adapter-react": "^0.15.39",
     "@solana/wallet-adapter-react-ui": "^0.9.39",
-    "allot-sdk": "*",
+    "@solana/web3.js": "^1.98.4",
+    "lucide-react": "^0.468.0",
+    "next": "15.5.29",
+    "qrcode": "^1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "semester-engine": "*",
-    "qrcode": "^1.5.4"
+    "semester-escrow": "*",
+    "@fontsource-variable/fraunces": "5.2.8",
+    "@fontsource-variable/inter": "5.2.8"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/qrcode": "^1.5.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@tailwindcss/postcss": "^4",
     "tailwindcss": "^4",
-    "@types/qrcode": "^1.5.5"
+    "typescript": "^5"
   }
 }
