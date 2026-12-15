@@ -63,10 +63,22 @@ export function useSigner() {
     throw new Error("Connect a wallet or use a test wallet first.");
   }, [wallet, mode, test]);
 
+  /** Signs plain text with the wallet; used to authorize a cash-out. Returns base64. */
+  const signMessage = useCallback(async (text: string) => {
+    const bytes = new TextEncoder().encode(text);
+    if (wallet.connected && wallet.signMessage) return Buffer.from(await wallet.signMessage(bytes)).toString("base64");
+    if (mode === "test" && test) {
+      const pkcs8 = new Uint8Array([...Buffer.from("302e020100300506032b657004220420", "hex"), ...test.secretKey.slice(0, 32)]);
+      const k = await crypto.subtle.importKey("pkcs8", pkcs8, { name: "Ed25519" }, false, ["sign"]);
+      return Buffer.from(await crypto.subtle.sign("Ed25519", k, bytes)).toString("base64");
+    }
+    throw new Error("This wallet can't sign messages. Try a different wallet.");
+  }, [wallet, mode, test]);
+
   /** Server builds, this signs, the server submits and pays the fee. */
   const run = useCallback(async (built: { tx: string }) => api<{ sig: string }>("/api/submit", { tx: await sign(built.tx) }), [sign]);
 
-  return { publicKey, mode, setMode, isTest: !wallet.connected && mode === "test", run, wallet };
+  return { publicKey, mode, setMode, isTest: !wallet.connected && mode === "test", run, signMessage, wallet };
 }
 
 export const short = (a: string | PublicKey | null | undefined) => {

@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 // Public demo limits. Per-instance memory: on serverless each warm instance keeps its own counters,
 // so the relayer floor below is the backstop that can't be exceeded.
 export const LIMITS = {
-  perIpPerHour: { plan: 6, sponsor: 20, check: 60, release: 30, submit: 40, demo: 3 },
+  perIpPerHour: { plan: 6, sponsor: 20, check: 60, release: 30, submit: 40, demo: 3, cashout: 60 },
   globalPerHour: { plan: 60, sponsor: 200, demo: 10 },
   maxWeeksPerSponsorship: 8,
   maxWeeklyUsdc: 500,
