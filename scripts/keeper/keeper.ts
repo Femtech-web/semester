@@ -8,12 +8,13 @@ const relayer = key("relayer");
 const mint = pk(deployments().testUsdcMint);
 const interval = Number(process.env.KEEPER_INTERVAL ?? 10) * 1000;
 const once = process.argv.includes("--once");
+const only = process.env.KEEPER_ONLY ? new Set(process.env.KEEPER_ONLY.split(",")) : null;
 const log = (o: object) => console.log(JSON.stringify({ t: Math.floor(Date.now() / 1000), ...o }));
 
 async function pass() {
   let due;
   try { due = await dueSchedules(conn, mint); } catch (e) { log({ event: "scan_failed", error: String(e).slice(0, 120) }); return; }
-  for (const s of due) {
+  for (const s of due.filter((x) => !only || only.has(x.address!.toBase58()))) {
     try {
       const r = await send([releaseIx({ schedule: s.address!, mint: s.mint, recipient: s.recipient })], relayer);
       log({ event: r.ok ? "released" : "release_failed", schedule: s.address!.toBase58(), sig: r.sig, error: r.error });

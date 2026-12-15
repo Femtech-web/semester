@@ -202,6 +202,190 @@
         "code": 6014,
         "name": "UnsupportedMint"
       }
+    },
+    {
+      "id": "missed",
+      "title": "Weeks 1 and 2 have started; nothing has been paid",
+      "detail": "Ada holds 418.686454 USDC. Now a separate keeper process starts; this script never releases anything.",
+      "kind": "state"
+    },
+    {
+      "id": "keeper-0",
+      "title": "The keeper pays weeks 1 and 2 in one release (catch-up)",
+      "detail": "Released at 20:53:04 UTC by the keeper process. No browser was open.",
+      "kind": "keeper",
+      "sig": "4xKMj84V25En2AR2gXV1zyXoqeNGShmCsHHHpeKhADmvgtio1wYST1WPRcHv3QzBNZdvh3WcGKr7FbdK5B1PLPqy",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "id": "keeper-1",
+      "title": "The keeper pays the next week on its own",
+      "detail": "Released at 20:54:04 UTC by the keeper process. No browser was open.",
+      "kind": "keeper",
+      "sig": "5EARJJiGRKHDfp5uNjytXMeP5ircHJc7rTyuQWXxCZPFH88S4tZvioPoCvQnS4SsAEhoBhmxv2nnASyiXJAd4jaC",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "id": "keeper-2",
+      "title": "The keeper pays the next week on its own",
+      "detail": "Released at 20:55:00 UTC by the keeper process. No browser was open.",
+      "kind": "keeper",
+      "sig": "39ac7xtVf5rEAfsKpnkpPPYxnjs5FhjWeUVqJvfXnzXeaX67J9ySyVUxeju5dYNGzmn55rz2bQMsFPh5veTmN9yv",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "id": "all-paid",
+      "title": "Every funded week reached Ada",
+      "detail": "Ada holds 510.036551 USDC = 4 × 18.270046. Ada never held SOL.",
+      "kind": "state",
+      "data": {
+        "balances": [
+          {
+            "t": 1797367981,
+            "usdc": 418.686454
+          },
+          {
+            "t": 1797367987,
+            "usdc": 455.226546
+          },
+          {
+            "t": 1797367994,
+            "usdc": 455.226546
+          },
+          {
+            "t": 1797368000,
+            "usdc": 455.226546
+          },
+          {
+            "t": 1797368007,
+            "usdc": 455.226546
+          },
+          {
+            "t": 1797368013,
+            "usdc": 455.226546
+          },
+          {
+            "t": 1797368020,
+            "usdc": 455.226546
+          },
+          {
+            "t": 1797368026,
+            "usdc": 455.226546
+          },
+          {
+            "t": 1797368033,
+            "usdc": 455.226546
+          },
+          {
+            "t": 1797368039,
+            "usdc": 455.226546
+          },
+          {
+            "t": 1797368046,
+            "usdc": 473.496592
+          },
+          {
+            "t": 1797368052,
+            "usdc": 473.496592
+          },
+          {
+            "t": 1797368058,
+            "usdc": 473.496592
+          },
+          {
+            "t": 1797368065,
+            "usdc": 473.496592
+          },
+          {
+            "t": 1797368071,
+            "usdc": 473.496592
+          },
+          {
+            "t": 1797368078,
+            "usdc": 491.766505
+          },
+          {
+            "t": 1797368084,
+            "usdc": 491.766505
+          },
+          {
+            "t": 1797368091,
+            "usdc": 491.766505
+          },
+          {
+            "t": 1797368097,
+            "usdc": 491.766505
+          },
+          {
+            "t": 1797368103,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368110,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368116,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368123,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368129,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368136,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368142,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368149,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368155,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368161,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368168,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368174,
+            "usdc": 510.036551
+          }
+        ]
+      }
+    },
+    {
+      "id": "close",
+      "title": "The semester ends and closes; rent goes back",
+      "detail": "Anyone can close a finished plan; the relayer did. 0.003811 SOL of rent went back to the relayer that paid it (+0.003806 after the fee).",
+      "kind": "tx",
+      "sig": "63WvcQQsKiXQLfwQLaxBqUnxtMzqnhtALMCGtPuD6dkmRUcVkUP7HDKga2sadpmrPYKM34j8D2wbpVUj7aJ89tS",
+      "expect": {
+        "ok": true
+      },
+      "data": {
+        "rentLamports": 3811000,
+        "relayerDelta": 3806000
+      }
     }
   ]
 }

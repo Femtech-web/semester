@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-15T19:52:37.949Z",
+  "at": "2026-12-15T20:56:23.792Z",
   "program": "CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v",
-  "schedule": "GCDn7D5NP4PKen9DsZRNZW6UGXxFtFjQnTVKxPhcu4Ua",
+  "schedule": "7Ps1npHMLMwbQKJFLfSKpv43Ajp9hkybYsFucZAwaaXj",
   "student": "FJucKx11Um57GvnSmWnBK99oxJU5gUMbdCMHEviGHKYx",
   "studentToken": "C8YKGGDBpcY5iFUNyEsagUpd1e9ijVGF6dLSrv4zYJK9",
-  "vault": "FzNBY6CsX1KM3sZwt1X2WQ8ZtNUo4otoU3gVjKAQp1JP",
+  "vault": "4PtwogjYqjSAbut5w9GGGW4Ea5dagyidYPfGtrPdKL5p",
   "relayer": "8Bzy8cLkhjT74GFoSEJEEGC6FtvKZohjN2bvmx2MzzKz",
   "mint": "DygebBdGQXxqkorLRXNtQrAQtM8w1LA6YR44EBM91bqs",
-  "weeklyUsdc": "18268978",
+  "weeklyUsdc": "18270046",
   "weeks": 4,
   "weekSecs": 60,
   "plan": {
@@ -15,19 +15,19 @@
     "name": "Ada",
     "currency": "ngn",
     "weeklyLocal": 25000,
-    "rate": 1368.44,
+    "rate": 1368.36,
     "weeks": 4,
-    "start": 1797364088,
+    "start": 1797367916,
     "weekSecs": 60
   },
-  "p": "eyJ2IjoxLCJuYW1lIjoiQWRhIiwiY3VycmVuY3kiOiJuZ24iLCJ3ZWVrbHlMb2NhbCI6MjUwMDAsInJhdGUiOjEzNjguNDQsIndlZWtzIjo0LCJzdGFydCI6MTc5NzM2NDA4OCwid2Vla1NlY3MiOjYwfQ",
+  "p": "eyJ2IjoxLCJuYW1lIjoiQWRhIiwiY3VycmVuY3kiOiJuZ24iLCJ3ZWVrbHlMb2NhbCI6MjUwMDAsInJhdGUiOjEzNjguMzYsIndlZWtzIjo0LCJzdGFydCI6MTc5NzM2NzkxNiwid2Vla1NlY3MiOjYwfQ",
   "steps": [
     {
       "id": "create",
       "title": "Ada creates a 4-week semester",
-      "detail": "₦25,000 a week = 18.268978 USDC at ₦1368.44 (CoinGecko). Ada signs; the relayer pays. Ada holds 0 SOL.",
+      "detail": "₦25,000 a week = 18.270046 USDC at ₦1368.36 (CoinGecko). Ada signs; the relayer pays. Ada holds 0 SOL.",
       "kind": "tx",
-      "sig": "21XDR3LQzBof3V12cNF5MDErY7s6xwzuyEyeuzNYuLcj3xcswjR5US56vpQW9yYmu13WVuuUfDpGfJJjjnrnU1hJ",
+      "sig": "4v7b8ywKXSFSJKE8x3u2xUMWomH1Sd6N4iLCf1KWas9CDDMRFBXJU9qraTrjsnvtd4TuHf2wF6kM86ihPaz1CQUM",
       "expect": {
         "ok": true
       }
@@ -43,8 +43,8 @@
         "wanted": 1,
         "marketCostPct": 0,
         "referenceUsd": 18.27,
-        "expectedUsdc": 18.268978,
-        "guaranteedUsdc": 18.268978,
+        "expectedUsdc": 18.270046,
+        "guaranteedUsdc": 18.270046,
         "route": null,
         "slot": null,
         "coinId": null,
@@ -56,9 +56,9 @@
     {
       "id": "fund-a",
       "title": "Mum prepays week 1",
-      "detail": "Settled in test USDC: exactly 18.268978, what the live USDC check approved. Mum holds 0 SOL.",
+      "detail": "Settled in test USDC: exactly 18.270046, what the live USDC check approved. Mum holds 0 SOL.",
       "kind": "tx",
-      "sig": "wySCr9j3zHuT34grZ2ZJzhaEQguDxLX46q8HiPJ9t1rNKep2smFecUSxVLrkNiRsEKLTuXN6ByMjWqRhKqMaCey",
+      "sig": "3esZzLQyN9yhAkEFsqebXSQydH94A1txAJW3S4nCxerY8kg3gxeZf4HkjkRN7GMcC92ZfjZ9WC7tZP2VaWVUXsZa",
       "expect": {
         "ok": true
       },
@@ -66,36 +66,36 @@
         "funder": "6xjEtjHeNstcZcF74iJvHpNaYW61TRNxEVmxD8GiMxML",
         "first": 0,
         "weeks": 1,
-        "amount": "18268978"
+        "amount": "18270046"
       }
     },
     {
       "id": "fund-b-check",
       "title": "Cousin: live check of 2 week(s) in ANT (no CoinGecko coin page)",
-      "detail": "Selling it returns $36.84 against a CoinGecko value of $36.79: a -0.12% market cost.",
+      "detail": "Selling it returns $36.74 against a CoinGecko value of $36.80: a 0.16% market cost.",
       "kind": "check",
       "data": {
         "verdict": "accept",
         "weeks": 2,
         "wanted": 2,
-        "marketCostPct": -0.124,
-        "referenceUsd": 36.79,
-        "expectedUsdc": 36.839445,
-        "guaranteedUsdc": 36.655248,
-        "route": "GoonFi V2",
-        "slot": 481928361,
+        "marketCostPct": 0.16,
+        "referenceUsd": 36.8,
+        "expectedUsdc": 36.736895,
+        "guaranteedUsdc": 36.553211,
+        "route": "Meteora DLMM",
+        "slot": 481945929,
         "coinId": null,
-        "reserveUsd": 2180370.281009543,
-        "lastTradeAt": 1797363807,
-        "reason": "Selling it returns $36.84 against a CoinGecko value of $36.79: a -0.12% market cost."
+        "reserveUsd": 2207736.2742813686,
+        "lastTradeAt": 1797367670,
+        "reason": "Selling it returns $36.74 against a CoinGecko value of $36.80: a 0.16% market cost."
       }
     },
     {
       "id": "fund-b",
       "title": "Cousin prepays weeks 2–3",
-      "detail": "Settled in test USDC: exactly 36.537956, what the live ANT (no CoinGecko coin page) check approved. Cousin holds 0 SOL.",
+      "detail": "Settled in test USDC: exactly 36.540092, what the live ANT (no CoinGecko coin page) check approved. Cousin holds 0 SOL.",
       "kind": "tx",
-      "sig": "3vswgYWDwCxyn8YkPoGEBfst7CowYAaR5tbfkDWnoe8TTE5Ezybu4rbAvYBpZWddHSwmEwxudigZjNuBLvZi44NQ",
+      "sig": "4y57fuxUb1zSceWggH87gyAfpevUKfzhSNoYdDc9eJtZtaduJXjiJosNUsvdXqy9twtb9RPeDStTbdt3Nh1L4QWR",
       "expect": {
         "ok": true
       },
@@ -103,7 +103,7 @@
         "funder": "2R5ZUBHhrovhoWHrNfnMx8LhGzzTsWJKVNsUvCaAx6Um",
         "first": 1,
         "weeks": 2,
-        "amount": "36537956"
+        "amount": "36540092"
       }
     },
     {
@@ -115,45 +115,45 @@
         "verdict": "refuse",
         "weeks": 0,
         "wanted": 1,
-        "marketCostPct": 8.032,
-        "referenceUsd": 19.98,
-        "expectedUsdc": 18.375367,
-        "guaranteedUsdc": 18.283491,
+        "marketCostPct": 7.964,
+        "referenceUsd": 19.97,
+        "expectedUsdc": 18.376473,
+        "guaranteedUsdc": 18.284591,
         "route": "Meteora",
-        "slot": 481928373,
+        "slot": 481945940,
         "coinId": "8-bit-coin",
-        "reserveUsd": 67064.13669703546,
-        "lastTradeAt": 1797363756,
+        "reserveUsd": 67064.53279306726,
+        "lastTradeAt": 1797367656,
         "reason": "Even one week ($18.27) would sell at a 8.0% loss against CoinGecko's price. The market is too thin to turn this token into a reliable allowance."
       }
     },
     {
       "id": "fund-c-check",
       "title": "Uncle: live check of 1 week(s) in SOL",
-      "detail": "Selling it returns $18.55 against a CoinGecko value of $18.40: a -0.84% market cost.",
+      "detail": "Selling it returns $18.38 against a CoinGecko value of $18.45: a 0.34% market cost.",
       "kind": "check",
       "data": {
         "verdict": "accept",
         "weeks": 1,
         "wanted": 1,
-        "marketCostPct": -0.844,
-        "referenceUsd": 18.4,
-        "expectedUsdc": 18.552179,
-        "guaranteedUsdc": 18.459419,
-        "route": "BisonFi > Deriverse",
-        "slot": 481928375,
+        "marketCostPct": 0.338,
+        "referenceUsd": 18.45,
+        "expectedUsdc": 18.384021,
+        "guaranteedUsdc": 18.292101,
+        "route": "BisonFi",
+        "slot": 481945946,
         "coinId": "wrapped-solana",
-        "reserveUsd": 15636620440.184954,
-        "lastTradeAt": 1797361683,
-        "reason": "Selling it returns $18.55 against a CoinGecko value of $18.40: a -0.84% market cost."
+        "reserveUsd": 15637958507.10215,
+        "lastTradeAt": 1797365734,
+        "reason": "Selling it returns $18.38 against a CoinGecko value of $18.45: a 0.34% market cost."
       }
     },
     {
       "id": "fund-c",
       "title": "Uncle prepays week 4",
-      "detail": "Settled in test USDC: exactly 18.268978, what the live SOL check approved. Uncle holds 0 SOL.",
+      "detail": "Settled in test USDC: exactly 18.270046, what the live SOL check approved. Uncle holds 0 SOL.",
       "kind": "tx",
-      "sig": "5YS4wQym2tiP39MgweURfV5d6oUE2A7qLgzUJDmk9vvUqnzGLPqY2zHQrDYRKHqcCDCADurW4PE34YNCLbuq8MWA",
+      "sig": "41SthsUEgyHC3YmZhXPjDEroaemzJqySJbhJSMaYAq2cBiiZt67k5EURVd7R3By4ZxAVoKLNVs97hWvUwUK77JUo",
       "expect": {
         "ok": true
       },
@@ -161,7 +161,7 @@
         "funder": "8MPqRc6s7a5CbZaWepWaGGLrNdRrkLk5WPAZtp4eiYdr",
         "first": 3,
         "weeks": 1,
-        "amount": "18268978"
+        "amount": "18270046"
       }
     },
     {
@@ -174,7 +174,7 @@
         "body": {
           "error": "This link's details don't match the plan stored on Solana. Sponsorship is blocked."
         },
-        "tamperedP": "eyJ2IjoxLCJuYW1lIjoiQWRhIiwiY3VycmVuY3kiOiJuZ24iLCJ3ZWVrbHlMb2NhbCI6MjUwMDAwLCJyYXRlIjoxMzY4LjQ0LCJ3ZWVrcyI6NCwic3RhcnQiOjE3OTczNjQwODgsIndlZWtTZWNzIjo2MH0"
+        "tamperedP": "eyJ2IjoxLCJuYW1lIjoiQWRhIiwiY3VycmVuY3kiOiJuZ24iLCJ3ZWVrbHlMb2NhbCI6MjUwMDAwLCJyYXRlIjoxMzY4LjM2LCJ3ZWVrcyI6NCwic3RhcnQiOjE3OTczNjc5MTYsIndlZWtTZWNzIjo2MH0"
       }
     },
     {
@@ -182,7 +182,7 @@
       "title": "Week 3 is bought a second time",
       "detail": "Refused by the program: AlreadyFunded. Nothing moved.",
       "kind": "refusal",
-      "sig": "4KgdxqvnwKqDxjWS3txHbjdG2ziP6AGttAF9e1ZWzMmQsMpritQRvm3VMyrUcgmsFeRUHApagFB8Vp5gZn9Qtyx6",
+      "sig": "38pBdbBhsSDACJHauF2sfuqWGPJna1RuEr8KhPuojSCvCkhJVqEKd92W7hJHJXz8ssWvy5vqF8ywAkYK1pf5MbQi",
       "expect": {
         "ok": false,
         "code": 6005,
@@ -194,7 +194,7 @@
       "title": "A payout before the semester starts",
       "detail": "Refused: NothingDue.",
       "kind": "refusal",
-      "sig": "3eo3r6aCPAMuBeWX4m2WZXQpCxpJnNL3xBGLkdxW96MtJeVTFc4vNsStws4Q5XEXiyyrVNH8mKftzDTay6KqGD7c",
+      "sig": "34kP3M6V6o5iHheTfqiHsjYgqfC9fUkvfq7LS3qgzqikETryKhVFuhRHy3x1bVANA2yLRWArFSp5TnVpAyUEFNfN",
       "expect": {
         "ok": false,
         "code": 6006,
@@ -206,7 +206,7 @@
       "title": "A payout sent to a sponsor's account instead",
       "detail": "Refused: WrongRecipientAccount. Target BnoJjs3C….",
       "kind": "refusal",
-      "sig": "35fAW1SbZGnDd5i4AF48gNpRAfYR8jZmiwWYucMDZHd1LiJcds4NV3vpydLHujExU9j6AoLGDBZGsB8so3hbMtAN",
+      "sig": "3zRqu6CaBdCD4Vvs5gj4WjKox5wm7gsAHdTStRrjXghmPmYtnhz7fgdmcTVt725fLDv64VckXfNF7hd8KkGrYHWm",
       "expect": {
         "ok": false,
         "code": 6012,
@@ -214,17 +214,29 @@
       }
     },
     {
+      "id": "token2022",
+      "title": "A plan in a Token-2022 mint",
+      "detail": "Refused by the program: UnsupportedMint. Only classic SPL Token mints, whose transfers can't be altered by extensions, are accepted.",
+      "kind": "refusal",
+      "sig": "EavfGHeeocPT9qtRuc9RoGzrAaedgh8oHoy417ZZBz5QrFxwG3BvwciPpshs8xytMuUbYdNvxWn615po9jBMgaB",
+      "expect": {
+        "ok": false,
+        "code": 6014,
+        "name": "UnsupportedMint"
+      }
+    },
+    {
       "id": "missed",
       "title": "Weeks 1 and 2 have started; nothing has been paid",
-      "detail": "Ada holds 345.610542 USDC. Now a separate keeper process starts; this script never releases anything.",
+      "detail": "Ada holds 418.686454 USDC. Now a separate keeper process starts; this script never releases anything.",
       "kind": "state"
     },
     {
       "id": "keeper-0",
       "title": "The keeper pays weeks 1 and 2 in one release (catch-up)",
-      "detail": "Released at 19:49:17 UTC by the keeper process. No browser was open.",
+      "detail": "Released at 20:53:04 UTC by the keeper process. No browser was open.",
       "kind": "keeper",
-      "sig": "3a3fkPKmsr9xDLdSUTYHwx5pHPeatciSMySq2Wqjj4teDvGHMHPQPZ9S1Gg6QkbHDXkvyms6S9KAQhytXJLXXUer",
+      "sig": "4xKMj84V25En2AR2gXV1zyXoqeNGShmCsHHHpeKhADmvgtio1wYST1WPRcHv3QzBNZdvh3WcGKr7FbdK5B1PLPqy",
       "expect": {
         "ok": true
       }
@@ -232,9 +244,9 @@
     {
       "id": "keeper-1",
       "title": "The keeper pays the next week on its own",
-      "detail": "Released at 19:50:10 UTC by the keeper process. No browser was open.",
+      "detail": "Released at 20:54:04 UTC by the keeper process. No browser was open.",
       "kind": "keeper",
-      "sig": "62KwQNGnpLUBdreYvdAhD7pKGWj9k4pCKCzMpGbqCTwZRFQL9KT9b2NYR6qhY6WUmDQyR311dDmC59To3Z22GMmr",
+      "sig": "5EARJJiGRKHDfp5uNjytXMeP5ircHJc7rTyuQWXxCZPFH88S4tZvioPoCvQnS4SsAEhoBhmxv2nnASyiXJAd4jaC",
       "expect": {
         "ok": true
       }
@@ -242,9 +254,9 @@
     {
       "id": "keeper-2",
       "title": "The keeper pays the next week on its own",
-      "detail": "Released at 19:51:11 UTC by the keeper process. No browser was open.",
+      "detail": "Released at 20:55:00 UTC by the keeper process. No browser was open.",
       "kind": "keeper",
-      "sig": "2qHiZQXAXhzQq8c4YHAgt1g5fEhaWC91qXj8j9AWeh3gYkqRmpFgZVjzVAs48NewWyxVKDGczSAM1hMm47G2gPnp",
+      "sig": "39ac7xtVf5rEAfsKpnkpPPYxnjs5FhjWeUVqJvfXnzXeaX67J9ySyVUxeju5dYNGzmn55rz2bQMsFPh5veTmN9yv",
       "expect": {
         "ok": true
       }
@@ -252,133 +264,133 @@
     {
       "id": "all-paid",
       "title": "Every funded week reached Ada",
-      "detail": "Ada holds 418.686454 USDC = 4 × 18.268978. Ada never held SOL.",
+      "detail": "Ada holds 510.036551 USDC = 4 × 18.270046. Ada never held SOL.",
       "kind": "state",
       "data": {
         "balances": [
           {
-            "t": 1797364154,
-            "usdc": 345.610542
-          },
-          {
-            "t": 1797364160,
-            "usdc": 382.148498
-          },
-          {
-            "t": 1797364167,
-            "usdc": 382.148498
-          },
-          {
-            "t": 1797364174,
-            "usdc": 382.148498
-          },
-          {
-            "t": 1797364180,
-            "usdc": 382.148498
-          },
-          {
-            "t": 1797364187,
-            "usdc": 382.148498
-          },
-          {
-            "t": 1797364193,
-            "usdc": 382.148498
-          },
-          {
-            "t": 1797364200,
-            "usdc": 382.148498
-          },
-          {
-            "t": 1797364207,
-            "usdc": 382.148498
-          },
-          {
-            "t": 1797364213,
-            "usdc": 400.417476
-          },
-          {
-            "t": 1797364219,
-            "usdc": 400.417476
-          },
-          {
-            "t": 1797364226,
-            "usdc": 400.417476
-          },
-          {
-            "t": 1797364232,
-            "usdc": 400.417476
-          },
-          {
-            "t": 1797364239,
-            "usdc": 400.417476
-          },
-          {
-            "t": 1797364245,
-            "usdc": 400.417476
-          },
-          {
-            "t": 1797364252,
-            "usdc": 400.417476
-          },
-          {
-            "t": 1797364258,
-            "usdc": 400.417476
-          },
-          {
-            "t": 1797364265,
-            "usdc": 400.417476
-          },
-          {
-            "t": 1797364271,
+            "t": 1797367981,
             "usdc": 418.686454
           },
           {
-            "t": 1797364277,
-            "usdc": 418.686454
+            "t": 1797367987,
+            "usdc": 455.226546
           },
           {
-            "t": 1797364284,
-            "usdc": 418.686454
+            "t": 1797367994,
+            "usdc": 455.226546
           },
           {
-            "t": 1797364290,
-            "usdc": 418.686454
+            "t": 1797368000,
+            "usdc": 455.226546
           },
           {
-            "t": 1797364297,
-            "usdc": 418.686454
+            "t": 1797368007,
+            "usdc": 455.226546
           },
           {
-            "t": 1797364303,
-            "usdc": 418.686454
+            "t": 1797368013,
+            "usdc": 455.226546
           },
           {
-            "t": 1797364310,
-            "usdc": 418.686454
+            "t": 1797368020,
+            "usdc": 455.226546
           },
           {
-            "t": 1797364316,
-            "usdc": 418.686454
+            "t": 1797368026,
+            "usdc": 455.226546
           },
           {
-            "t": 1797364323,
-            "usdc": 418.686454
+            "t": 1797368033,
+            "usdc": 455.226546
           },
           {
-            "t": 1797364329,
-            "usdc": 418.686454
+            "t": 1797368039,
+            "usdc": 455.226546
           },
           {
-            "t": 1797364336,
-            "usdc": 418.686454
+            "t": 1797368046,
+            "usdc": 473.496592
           },
           {
-            "t": 1797364342,
-            "usdc": 418.686454
+            "t": 1797368052,
+            "usdc": 473.496592
           },
           {
-            "t": 1797364349,
-            "usdc": 418.686454
+            "t": 1797368058,
+            "usdc": 473.496592
+          },
+          {
+            "t": 1797368065,
+            "usdc": 473.496592
+          },
+          {
+            "t": 1797368071,
+            "usdc": 473.496592
+          },
+          {
+            "t": 1797368078,
+            "usdc": 491.766505
+          },
+          {
+            "t": 1797368084,
+            "usdc": 491.766505
+          },
+          {
+            "t": 1797368091,
+            "usdc": 491.766505
+          },
+          {
+            "t": 1797368097,
+            "usdc": 491.766505
+          },
+          {
+            "t": 1797368103,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368110,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368116,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368123,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368129,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368136,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368142,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368149,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368155,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368161,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368168,
+            "usdc": 510.036551
+          },
+          {
+            "t": 1797368174,
+            "usdc": 510.036551
           }
         ]
       }
@@ -388,7 +400,7 @@
       "title": "The semester ends and closes; rent goes back",
       "detail": "Anyone can close a finished plan; the relayer did. 0.003811 SOL of rent went back to the relayer that paid it (+0.003806 after the fee).",
       "kind": "tx",
-      "sig": "5qN6oKGbQ4j44vERuMyJ91R8xASh1fFqfJxgXF2QPPeEVKeHvZ7YREgGWShMW8igY4akxEua8FT17LEgfHmTzczf",
+      "sig": "63WvcQQsKiXQLfwQLaxBqUnxtMzqnhtALMCGtPuD6dkmRUcVkUP7HDKga2sadpmrPYKM34j8D2wbpVUj7aJ89tS",
       "expect": {
         "ok": true
       },

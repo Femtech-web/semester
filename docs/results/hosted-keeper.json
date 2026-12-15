@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-15T20:53:22.019Z",
+  "app": "https://semester-eta.vercel.app",
+  "schedule": "GxzL7SLboJtCJKjQe6f6jNiAnFNPh4KNZsCEnE9sDvtC",
+  "student": "FJucKx11Um57GvnSmWnBK99oxJU5gUMbdCMHEviGHKYx",
+  "relayer": "8Bzy8cLkhjT74GFoSEJEEGC6FtvKZohjN2bvmx2MzzKz",
+  "weeklyUsdc": "18269913",
+  "weekSecs": 300,
+  "weeks": 4,
+  "start": 1797368062,
+  "setup": [
+    {
+      "step": "create",
+      "sig": "56iZmcHHDfSbrGr5HSXL6kBRw4fSsssvBDR2usp6jNXgZuL7bpeXTmAEthv68MmRJVyUEs5z5nWTjF4q7kdm12yz",
+      "ok": true
+    },
+    {
+      "step": "fund weeks 1-2",
+      "sig": "PFGREFzVciHrXWjetiGgkxJZnn33qT5bfsPg2YQ3D1SCmg7ZzPKZrbZz7aqHXYLcFz2trU9Jn9wTrkdMcLS5ngH",
+      "ok": true
+    },
+    {
+      "step": "fund weeks 3-4",
+      "sig": "3sEAoPNwLQwk4mZ9WuVydRKC71AXfmYrfwR5fmVN36Q5AJM6T8CmNovXAdHkpK5U2zmU9Bg85DTVdAvwzg3UCJ8d",
+      "ok": true
+    }
+  ],
+  "releases": [
+    {
+      "sig": "48BEkuLZLbUqYLCZtuHnjSgruaX66D77cgr1Wsmn92Picu8GcLEzghMkvtaQWLFsq5NbCoYAnupEqhfuNEXwQRms",
+      "blockTime": 1797368073,
+      "lateBySec": 11,
+      "weeks": 1,
+      "usdc": 18.269913,
+      "signers": [
+        "8Bzy8cLkhjT74GFoSEJEEGC6FtvKZohjN2bvmx2MzzKz"
+      ],
+      "studentSigned": false
+    }
+  ],
+  "duplicate": {
+    "status": 409,
+    "body": {
+      "error": "Nothing is due yet."
+    },
+    "note": "asked the hosted app to release again right after a payout"
+  },
+  "runs": []
+}

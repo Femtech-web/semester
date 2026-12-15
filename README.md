@@ -6,10 +6,21 @@
 
 Built for the CoinGecko × Superteam **Long Tail** hackathon (Consumer Apps), from 1 Dec 2026. It runs on Solana devnet with test USDC; market data comes live from CoinGecko and Jupiter on mainnet. Underneath is **Semester Escrow**, a standalone program and [SDK](packages/escrow-sdk) any app can use.
 
-- **Live app:** _added at deploy_ · **Demo video:** _added at upload_
-- **Verify everything, no wallet:** `/proof` re-checks 21 claims against devnet live (program bytes, balances, payouts, refusals, closure).
-- **Living demo semester:** `/s/EgAMaVR4HVoL3Xitht8j4dNpgFuc1Po34EuF3vPH94Ht` (14 real weeks; prepay an open one with a test wallet)
-- **Escrow program:** [`CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v`](https://explorer.solana.com/address/CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v?cluster=devnet). Its on-chain bytes match this repository's SBPF v3 build (`scripts/evidence/verify-program.sh`).
+- **Live app:** https://semester-eta.vercel.app · **Demo semester:** https://semester-eta.vercel.app/s/EgAMaVR4HVoL3Xitht8j4dNpgFuc1Po34EuF3vPH94Ht (link with details from the home page) · **Video:** _added at upload_
+- **Proof, no wallet needed:** https://semester-eta.vercel.app/proof re-checks every claim live against devnet: program bytes, every funding and payout, refusals, closure, the live plan's vault and a tampered-link request.
+- **Escrow program:** [`CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v`](https://explorer.solana.com/address/CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v?cluster=devnet) (devnet). Its deployed bytes hash to `dd65d869…f55c`, the same as this repository's SBPF v3 build (`scripts/evidence/verify-program.sh`).
+
+**Strongest evidence:**
+- A complete semester on devnet: three sponsors, four live market checks and five refusals (four enforced on chain, one by the API). Payouts came from a keeper process while no browser was open; it caught up a missed week, then the plan closed and its rent was recovered.
+- A real reduced contribution (PEARL), a real refusal (COIN) and a long-tail token priced from onchain data (ANT).
+- The public API resisted 17 attacks.
+
+**Main limits:**
+- **Devnet and test USDC only.** Swap-and-prepay in one transaction has been simulated on mainnet, never sent.
+- **Not audited, and one key can upgrade it.**
+- **A lost student wallet can't be recovered.**
+- **No built-in naira cash-out.** Bachs isn't a fit; see Limits.
+- **Not yet tested with real users.**
 
 | Home | A semester | Live check | Tampered link |
 |---|---|---|---|
@@ -103,7 +114,11 @@ Students can also press "Release due weeks now". That's the permissionless fallb
 
 **One transaction for any token (mainnet design, simulated only).** A Jupiter swap and `fund` compose into one atomic transaction (`composeFundTransaction`). Unsigned mainnet simulations for SOL, BONK, JUP and ANT at $10 and $100 fit in 601–906 bytes ([`docs/gates`](docs/gates/README.md)). No mainnet transaction was sent.
 
-**Supported tokens.** The demo settles only in its devnet test-USDC mint (SPL Token, no extensions); the server rejects plans for any other mint. The program accepts SPL Token and Token-2022 mints through `token_interface`. Its accounting assumes plain transfers, so Token-2022 mints with transfer fees, transfer hooks, permanent delegates or freezing would break the "vault = funded − paid" invariant. Integrators should use plain USDC-like mints.
+**Supported tokens, enforced on chain.**
+- **Mints:** `create_schedule` accepts only classic SPL Token mints (`UnsupportedMint`, 6014, otherwise). No Token-2022 extension, such as transfer fees, hooks or permanent delegates, can change what a transfer moves.
+- **Accounting:** `fund` and `release` re-read the vault after every transfer and fail with `AccountingMismatch` (6015) unless it moved by exactly the expected amount.
+- **Tests:** a Token-2022 plan is refused in the tests and on devnet, and a conservation test checks vault = funded − paid after every step.
+- **Freezing:** USDC's issuer can still freeze accounts. That would block payouts but can't move funds.
 
 ## Evidence
 
@@ -150,7 +165,7 @@ No secret appears in 59 pages and scripts, and the relayer's balance didn't move
 
 **Earlier evidence:** a 6-week run with three sponsors ([`devnet-run.json`](docs/results/devnet-run.json), weeks 1–3 paid, not closed) and the Streamflow and Jupiter gates ([`docs/gates`](docs/gates/README.md)).
 
-**Tests:** 10 adversarial program tests in LiteSVM with real 7-day weeks, plus 7 decision-engine tests. Run `make test`. LiteSVM 0.8 can't load SBPF v3, so the suite runs the SBPF v0 build of the same source; the deployed v3 binary is what the devnet runs exercise.
+**Tests:** 12 adversarial program tests in LiteSVM with real 7-day weeks (including Token-2022 refusal and fund conservation), plus 7 decision-engine tests. Run `make test`. LiteSVM 0.8 can't load SBPF v3, so the suite runs the SBPF v0 build of the same source; the deployed v3 binary is what the devnet runs exercise.
 
 ## Cost of a sponsorship
 
@@ -192,8 +207,13 @@ It creates a schedule, has two wallets fund it, inspects it, releases it and clo
 
 - **Devnet and test USDC.** Contributions settle in test USDC equal to what the live mainnet check approved. The one-transaction swap-and-prepay is proven by mainnet simulation, not a mainnet transaction.
 - **Not audited, and one upgrade key.** The devnet upgrade authority is a single key; see [SECURITY.md](SECURITY.md).
-- **Lost wallet, lost unpaid weeks.** Payouts are bound to the student's wallet, and there is no recovery path yet.
-- **Cash-out is a hand-off.** Students receive USDC; the app points to naira off-ramps (PAJ Cash, Busha, Yellow Card, Quidax) but doesn't integrate one. The rate a student gets can differ from CoinGecko's.
+- **Lost wallet, lost unpaid weeks.** Payouts are bound to the student's wallet, and there is no recovery path.
+  - **The safe design:** the student names a recovery key when creating the plan. That key can propose a new destination, which takes effect only after a delay during which the student's wallet can veto it. Sponsors, Semester and any admin can never redirect funds.
+  - **Why it isn't built yet:** it needs its own adversarial tests (rotation during payouts, races with release, veto timing) before we'd ship it.
+- **Cash-out is a hand-off.** Students receive USDC; the app points to naira off-ramps (PAJ Cash, Busha, Yellow Card, Quidax) but integrates none.
+  - **Bachs** was checked and doesn't fit. Its [terms](https://bachs.io/merchant-terms) say the service is "not for personal or household use" and bar transactions that aren't "a bona fide sale of goods or services", or that are processed "on behalf of any third party" without a written agreement.
+  - Its [Connect payouts](https://docs.bachs.io/connect/payouts) pay out a business's own balance, and a flow where users send USDC in and withdraw naira isn't documented. A student converting their own allowance is exactly that flow, so we didn't fake one.
+  - The rate a student gets from any off-ramp can differ from CoinGecko's.
 - **Estimates, not promises.** Local-currency amounts move with the exchange rate. Only USDC amounts are fixed.
-- **Keeper timing.** The demo's minute-level payouts come from the standalone keeper. The hosted options are best effort: GitHub Actions every ~5 minutes, Vercel Hobby daily.
+- **Keeper timing.** The hosted keeper is a GitHub Actions schedule calling the deployed `/api/keeper` every 5 minutes; GitHub can delay scheduled runs. Vercel Hobby's own cron runs daily. A payout arrives soon after its week starts, not at an exact minute.
 - **Not yet tested with users.** A usability kit for a real student and a real sponsor is in [`docs/usability-test.md`](docs/usability-test.md); there are no results yet.

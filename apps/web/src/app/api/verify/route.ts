@@ -22,7 +22,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 let cache: { at: number; key: string; results: Result[] } | null = null;
 
 async function retry<T>(fn: () => Promise<T>): Promise<T | undefined> {
-  for (let i = 0; i < 3; i++) { try { return await fn(); } catch { await wait(500 * (i + 1)); } }
+  for (let i = 0; i < 4; i++) { try { const v = await fn(); if (v !== null || i === 3) return v; } catch {} await wait(700 * (i + 1)); }
   return undefined;
 }
 async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>): Promise<R[]> {
@@ -62,7 +62,7 @@ async function semester(): Promise<Result[]> {
   const g = "A complete semester, end to end";
   const weekly = BigInt(L.weeklyUsdc);
   const withSig = (L.steps as any[]).filter((s) => s.sig && s.expect);
-  const txs = await pool(withSig, 4, (s) => getTx(s.sig));
+  const txs = await pool(withSig, 2, (s) => getTx(s.sig));
   const out: Result[] = [];
   let paidTotal = 0n, fundedTotal = 0n, releasesOk = 0, releases = 0, missing = 0;
   withSig.forEach((s, i) => {

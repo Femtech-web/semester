@@ -9,9 +9,10 @@ Semester Escrow (program `CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v`, crate `
 - `close_schedule` waits for the end and for every funded period to be paid. Rent goes back to whoever paid it.
 - The vault is owned by the schedule PDA. No signer can move tokens out of it directly.
 
-**Token support.**
-- **The demo:** it uses one devnet test-USDC mint (SPL Token, no extensions). The server rejects plans for any other mint.
-- **The program:** it accepts SPL Token and Token-2022 mints. Its accounting assumes a transfer moves exactly the stated amount and that nobody else can move vault tokens. Don't use mints with transfer fees, transfer hooks, permanent delegates, confidential transfers or default-frozen accounts.
+**Token support, enforced on chain.**
+- **Mints:** `create_schedule` accepts only classic SPL Token mints and the SPL Token program (`UnsupportedMint`, 6014). Token-2022 extensions can't apply.
+- **Accounting:** `fund` and `release` reload the vault after each transfer and require it to have moved by exactly the expected amount (`AccountingMismatch`, 6015).
+- **Freezing:** a mint's freeze authority (USDC has one) can still freeze the vault. That blocks payouts but can't move funds.
 
 **Public demo API** (`apps/web/src/lib/guard.ts`; attacked in `docs/results/api-adversarial.json`):
 - **Submission:** `/api/submit` relays only transactions the server built and the relayer signed, and only instructions for the escrow, SPL Token and associated-token programs. Anything else gets a 403.
@@ -22,6 +23,6 @@ Semester Escrow (program `CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v`, crate `
 
 **Known limits:**
 - **Upgrades:** the devnet upgrade authority is a single deployer key. Before any mainnet use, move it to a multisig with a time lock, or make the program immutable.
-- **Lost wallets:** payouts are bound to the student's wallet, and there is no recovery path.
+- **Lost wallets:** payouts are bound to the student's wallet, and there is no recovery path. The intended design is a recovery key the student names at creation, a time-delayed redirection the student's wallet can veto, and no sponsor or admin power. It isn't built until it can be tested adversarially.
 - **USDC's issuer** can freeze token accounts, including vaults.
 - **The relayer** pays fees and rent. It can't move vault funds: only the program can, and only to the student.

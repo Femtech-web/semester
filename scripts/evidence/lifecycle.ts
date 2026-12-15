@@ -83,7 +83,7 @@ await sleepUntil(start + WEEK + 5);
 add({ id: "missed", title: "Weeks 1 and 2 have started; nothing has been paid", detail: `Ada holds ${(await tokens(student.publicKey)) / 1e6} USDC. Now a separate keeper process starts; this script never releases anything.`, kind: "state" });
 const keeperLog = `${ROOT}/docs/results/keeper.log`;
 const out = fs.openSync(keeperLog, "w");
-const keeper = spawn(process.execPath, ["--import", "tsx", "scripts/keeper/keeper.ts"], { cwd: ROOT, env: { ...process.env, KEEPER_INTERVAL: "8", NODE_NO_WARNINGS: "1" }, stdio: ["ignore", out, out], detached: true });
+const keeper = spawn(process.execPath, ["--import", "tsx", "scripts/keeper/keeper.ts"], { cwd: ROOT, env: { ...process.env, KEEPER_INTERVAL: "8", NODE_NO_WARNINGS: "1", KEEPER_ONLY: schedule.toBase58() }, stdio: ["ignore", out, out], detached: true });
 const balances: { t: number; usdc: number }[] = [];
 const end = start + WEEKS * WEEK;
 while (Date.now() / 1000 < end + 25) {
