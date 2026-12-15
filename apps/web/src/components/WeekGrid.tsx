@@ -7,10 +7,17 @@ type Week = { index: number; startsAt: number; state: WeekState; funder: string 
 
 const hue = (addr: string) => [...addr].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 
+/** "You" or "Sponsor 1, 2, …" in the order sponsors first appear in the calendar, so people aren't shown as addresses. */
+export function sponsorLabels(weeks: { funder: string | null }[], you?: string) {
+  const labels = new Map<string, string>();
+  for (const w of weeks) if (w.funder && !labels.has(w.funder)) labels.set(w.funder, w.funder === you ? "You" : `Sponsor ${[...labels.values()].filter((l) => l !== "You").length + 1}`);
+  return labels;
+}
+
 export function Avatar({ addr, label, size = 22 }: { addr: string; label?: string; size?: number }) {
   return (
     <span title={label ?? addr} className="inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white" style={{ width: size, height: size, minWidth: size, minHeight: size, fontSize: size * 0.42, background: `hsl(${hue(addr)} 38% 38%)` }}>
-      {label ? label.slice(0, 1).toUpperCase() : ""}
+      {label ? (label.startsWith("Sponsor ") ? label.slice(8) : label.slice(0, 1).toUpperCase()) : ""}
     </span>
   );
 }
@@ -43,6 +50,7 @@ export function WeekGrid({ weeks, periodSecs, you, compact = false, onOpenWeek }
   const now = useNow();
   const demo = periodSecs < 3600;
   const next = weeks.find((w) => w.startsAt > now && w.funder);
+  const labels = sponsorLabels(weeks, you ?? undefined);
   const fmt = (ts: number) => new Date(ts * 1000).toLocaleString(undefined, demo ? { hour: "2-digit", minute: "2-digit" } : { day: "numeric", month: "short" });
   return (
     <div>
@@ -57,7 +65,7 @@ export function WeekGrid({ weeks, periodSecs, you, compact = false, onOpenWeek }
                 type="button"
                 disabled={!clickable}
                 onClick={() => clickable && onOpenWeek!(w.index)}
-                aria-label={`Week ${w.index + 1}: ${st.label}${w.funder ? `, prepaid by ${w.funder === you ? "you" : w.funder}` : ""}`}
+                aria-label={`Week ${w.index + 1}: ${st.label}${w.funder ? `, prepaid by ${labels.get(w.funder) ?? "a sponsor"}` : ""}`}
                 className={`relative flex w-full flex-col justify-between rounded-xl border text-left transition ${st.tile} ${compact ? "aspect-square p-2" : "aspect-[4/5] p-2.5"} ${isNext ? "next-ring ring-2 ring-gold ring-offset-2 ring-offset-paper" : ""} ${clickable ? "cursor-pointer hover:border-amber hover:bg-amber-soft" : ""}`}
               >
                 <span className="flex items-center justify-between">
@@ -69,7 +77,7 @@ export function WeekGrid({ weeks, periodSecs, you, compact = false, onOpenWeek }
                 ) : (
                   <span className="flex items-end justify-between gap-1">
                     <span className="text-[11px] leading-tight opacity-80">{fmt(w.startsAt)}</span>
-                    {w.funder ? <Avatar addr={w.funder} label={w.funder === you ? "You" : undefined} size={18} /> : null}
+                    {w.funder ? <Avatar addr={w.funder} label={labels.get(w.funder)} size={18} /> : null}
                   </span>
                 )}
               </button>

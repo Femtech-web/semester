@@ -3,7 +3,7 @@ import { use, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Clock3, ShieldCheck, Lock, UserCheck, Share2, ShieldAlert, ChevronDown, ExternalLink, Bot, Wallet, ArrowRight } from "lucide-react";
 import { Button, Card, Footer, Header, Pill, Source } from "@/components/ui";
-import { Avatar, WeekGrid, untilText, useNow } from "@/components/WeekGrid";
+import { Avatar, WeekGrid, sponsorLabels, untilText, useNow } from "@/components/WeekGrid";
 import { SponsorFlow } from "@/components/SponsorFlow";
 import { CashOut } from "@/components/CashOut";
 import { api, explorer, short, useSigner } from "@/lib/client";
@@ -51,6 +51,7 @@ export default function PlanPage({ params }: { params: Promise<{ schedule: strin
   const next = plan.weeks.find((w) => w.startsAt > now && w.funder);
   const due = plan.weeks.filter((w) => w.state === "ready").length;
   const sponsors = [...new Set(plan.weeks.map((w) => w.funder).filter(Boolean))] as string[];
+  const labels = sponsorLabels(plan.weeks, me);
   const demo = plan.schedule.periodSecs < 3600;
   const blocked = verified === false;
   const name = blocked ? "This plan" : meta?.name ?? "A student";
@@ -121,7 +122,7 @@ export default function PlanPage({ params }: { params: Promise<{ schedule: strin
                 <p className="text-[13px] font-semibold uppercase tracking-wider text-faint">Prepaid by</p>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {sponsors.map((a) => (
-                    <li key={a} className="flex items-center gap-2 rounded-full border border-line bg-card py-1 pl-1 pr-3 text-[13px]"><Avatar addr={a} label={a === me ? "You" : undefined} />{a === me ? "You" : short(a)} · {plan.weeks.filter((w) => w.funder === a).length} wk</li>
+                    <li key={a} title={a} className="flex items-center gap-2 rounded-full border border-line bg-card py-1 pl-1 pr-3 text-[13px]"><Avatar addr={a} label={labels.get(a)} /><span className="font-medium">{labels.get(a)}</span><span className="text-muted">· {plan.weeks.filter((w) => w.funder === a).length} wk</span>{a !== me ? <span className="font-mono text-[11px] text-faint">{short(a)}</span> : null}</li>
                   ))}
                 </ul>
               </div>
