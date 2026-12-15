@@ -186,7 +186,7 @@ make dev             # the app on http://localhost:3210
 PAYER_KEYPAIR=~/devnet.json node --import tsx packages/escrow-sdk/examples/lifecycle.ts
 ```
 
-It creates a schedule, has two wallets fund it, inspects it, releases it and closes it.
+It creates a schedule, has two wallets fund it, inspects it, releases it and closes it. A recorded devnet run is in [`docs/results/sdk-example.log`](docs/results/sdk-example.log): two funders, a second funding of period 1 refused, three releases paying exactly 15 tokens, then close and rent recovery.
 
 ## Limits, said plainly
 
