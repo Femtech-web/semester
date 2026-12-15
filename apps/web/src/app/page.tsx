@@ -5,6 +5,8 @@ import { PlanCard } from "@/components/PlanCard";
 import { loadPlan } from "@/lib/planData";
 import { decodeMeta } from "@/lib/plan";
 import evidence from "@/data/contribution-checks.json";
+import lifecycle from "@/data/lifecycle.json";
+import reduced from "@/data/reduce-settle.json";
 
 export const revalidate = 30;
 
@@ -22,6 +24,16 @@ export default async function Home() {
   const address = path?.split("/").pop() ?? "";
   const meta = decodeMeta(new URLSearchParams(query ?? "").get("p"));
   const plan = address ? await loadPlan(address, meta?.currency ?? "ngn").catch(() => null) : null;
+  const L = lifecycle as unknown as { steps: { id: string; data?: any }[] };
+  const ant = L.steps.find((s) => s.id === "fund-b-check")?.data;
+  const coin = L.steps.find((s) => s.id === "refuse-coin-check")?.data;
+  const R = reduced as unknown as { wanted: number; weeks: number; reasons: string[] };
+  const pearlLoss = R.reasons?.[0]?.match(/([\d.]+)%/)?.[1];
+  const baseline = [
+    ant && { token: "ANT", note: "no CoinGecko coin page", shown: `${ant.wanted} weeks`, real: `${ant.weeks} weeks, ${Math.max(0, ant.marketCostPct).toFixed(2)}% lost`, verdict: "Accepted", tone: "green" as const, why: "Deep enough: what selling returns matches the displayed value." },
+    { token: "PEARL", note: "no CoinGecko coin page", shown: `${R.wanted} weeks`, real: `${R.weeks} weeks guaranteed`, verdict: "Reduced", tone: "amber" as const, why: `Selling enough for ${R.wanted} weeks returns ${pearlLoss ?? "2.4"}% less than displayed. A price-only app would promise weeks the sale can't fully fund.` },
+    coin && { token: "COIN", note: "listed, $67k reported reserves", shown: "1 week", real: `loses ${coin.marketCostPct.toFixed(1)}%`, verdict: "Refused", tone: "red" as const, why: `Worth $${coin.referenceUsd} at the displayed price, but selling returns $${coin.expectedUsdc.toFixed(2)}. The sponsor would quietly lose ${coin.marketCostPct.toFixed(1)}% of the gift.` },
+  ].filter(Boolean) as { token: string; note: string; shown: string; real: string; verdict: string; tone: "green" | "amber" | "red"; why: string }[];
   const rows = (evidence.rows as { token: string; verdict: string; marketCostPct: number; weeksFunded: number; coinGeckoCoinId: string | null }[]).filter((r) => ["SOL", "ANT", "COIN"].includes(r.token));
 
   return (
@@ -72,28 +84,25 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="grid gap-10 border-t border-line py-16 lg:grid-cols-2">
-          <div>
-            <h2 className="font-display text-[32px] font-semibold tracking-tight sm:text-[40px]">Not every token can pay for a week.</h2>
-            <p className="mt-4 max-w-lg text-[16.5px] leading-relaxed text-muted">
-              Before a contribution is accepted, Semester compares what the tokens are worth on CoinGecko with what selling them would really return, then counts the full weeks that covers. Thin markets get fewer weeks or a clear no.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2"><Source kind="coingecko" /><Source kind="jupiter" /></div>
+        <section className="border-t border-line py-16">
+          <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+            <h2 className="font-display text-[32px] font-semibold tracking-tight sm:text-[40px]">A token&apos;s price isn&apos;t what it can pay for.</h2>
+            <p className="text-[16.5px] leading-relaxed text-muted">A wallet shows tokens at their displayed price. Semester asks a harder question: if we sold them right now, how many full weeks would that really fund? CoinGecko&apos;s onchain data and a live Jupiter quote answer it, including for tokens that have no CoinGecko coin page.</p>
           </div>
-          <div className="rounded-3xl border border-line bg-card p-2">
-            {rows.map((r) => (
-              <div key={r.token} className="flex items-center justify-between gap-3 rounded-2xl px-4 py-4 even:bg-paper">
-                <div>
-                  <p className="text-[16px] font-semibold">{r.token}</p>
-                  <p className="text-[13px] text-muted">{r.coinGeckoCoinId ? "Listed on CoinGecko" : "No CoinGecko coin page: priced from onchain pools"}</p>
-                </div>
-                <div className="text-right">
-                  {r.verdict === "refuse" ? <Pill tone="red"><Ban size={12} /> Refused</Pill> : <Pill tone="green"><ShieldCheck size={12} /> {r.weeksFunded} weeks</Pill>}
-                  <p className="mt-1 text-[13px] tabular text-muted">{r.verdict === "refuse" ? `would lose ${r.marketCostPct.toFixed(1)}%` : `${Math.max(0, r.marketCostPct).toFixed(2)}% market cost`}</p>
-                </div>
+          <div className="mt-8 overflow-hidden rounded-3xl border border-line bg-card">
+            <div className="hidden grid-cols-[1fr_1fr_1fr_2fr] gap-4 border-b border-line bg-paper px-6 py-3 text-[12px] font-semibold uppercase tracking-wider text-faint sm:grid"><span>Token</span><span>Price alone says</span><span>Semester says</span><span>Why</span></div>
+            {baseline.map((b) => (
+              <div key={b.token} className="grid gap-2 border-b border-line px-6 py-5 last:border-0 sm:grid-cols-[1fr_1fr_1fr_2fr] sm:gap-4">
+                <div><p className="text-[16px] font-semibold">{b.token}</p><p className="text-[12.5px] text-muted">{b.note}</p></div>
+                <p className="text-[15px] tabular text-muted"><span className="text-[12px] text-faint sm:hidden">Price alone: </span>{b.shown}</p>
+                <div><Pill tone={b.tone}>{b.verdict}</Pill><p className="mt-1 text-[13.5px] tabular">{b.real}</p></div>
+                <p className="text-[14px] leading-relaxed text-muted">{b.why}</p>
               </div>
             ))}
-            <Link href="/proof" className="flex items-center justify-between rounded-2xl px-4 py-4 text-[14px] font-medium text-forest hover:bg-mint-2">Verify every check and transaction on Solana <ArrowRight size={16} /></Link>
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-paper px-6 py-4">
+              <div className="flex flex-wrap gap-2"><Source kind="coingecko" /><Source kind="jupiter" /></div>
+              <Link href="/proof" className="flex items-center gap-1.5 text-[14px] font-semibold text-forest">Check these on Solana <ArrowRight size={15} /></Link>
+            </div>
           </div>
         </section>
 

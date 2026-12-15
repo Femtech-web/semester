@@ -4,6 +4,9 @@
 //! Anyone can prepay any unfunded period. A funded period can't be withdrawn by
 //! its funder, re-funded, or paid to anyone but the recipient. Once a funded
 //! period starts, anyone can trigger its release to the recipient's token account.
+//! Only classic SPL Token mints are accepted: no Token-2022 extension (transfer fees, hooks,
+//! permanent delegates) can change what a transfer moves, and every transfer is checked against
+//! the vault's balance afterwards.
 
 use anchor_lang::prelude::*;
 use anchor_spl::associated_token::AssociatedToken;
@@ -31,6 +34,8 @@ pub mod allot {
         periods: u8,
         plan_hash: [u8; 32],
     ) -> Result<()> {
+        require_keys_eq!(ctx.accounts.token_program.key(), anchor_spl::token::ID, AllotError::UnsupportedMint);
+        require_keys_eq!(*ctx.accounts.mint.to_account_info().owner, anchor_spl::token::ID, AllotError::UnsupportedMint);
         require!(periods >= 1 && periods <= MAX_PERIODS, AllotError::InvalidPeriods);
         require!(amount_per_period > 0, AllotError::InvalidAmount);
         require!(
@@ -98,6 +103,7 @@ pub mod allot {
         s.funded_mask |= mask;
         s.total_funded = s.total_funded.checked_add(amount).ok_or(AllotError::MathOverflow)?;
 
+        let before = ctx.accounts.vault.amount;
         token_interface::transfer_checked(
             CpiContext::new(
                 ctx.accounts.token_program.key(),
@@ -111,6 +117,8 @@ pub mod allot {
             amount,
             ctx.accounts.mint.decimals,
         )?;
+        ctx.accounts.vault.reload()?;
+        require!(ctx.accounts.vault.amount == before.checked_add(amount).ok_or(AllotError::MathOverflow)?, AllotError::AccountingMismatch);
 
         emit!(Funded {
             schedule: s.key(),
@@ -138,6 +146,7 @@ pub mod allot {
         let recipient = s.recipient;
         let id = s.schedule_id.to_le_bytes();
         let seeds: &[&[u8]] = &[SCHEDULE_SEED, recipient.as_ref(), &id, &[s.bump]];
+        let before = ctx.accounts.vault.amount;
         token_interface::transfer_checked(
             CpiContext::new_with_signer(
                 ctx.accounts.token_program.key(),
@@ -152,6 +161,8 @@ pub mod allot {
             amount,
             ctx.accounts.mint.decimals,
         )?;
+        ctx.accounts.vault.reload()?;
+        require!(before.checked_sub(amount) == Some(ctx.accounts.vault.amount), AllotError::AccountingMismatch);
 
         emit!(Released {
             schedule: s.key(),
@@ -407,4 +418,8 @@ pub enum AllotError {
     WrongRecipientAccount,
     #[msg("Rent goes back only to whoever paid it")]
     WrongRentPayer,
+    #[msg("Only classic SPL Token mints are supported")]
+    UnsupportedMint,
+    #[msg("A transfer didn't move exactly the expected amount")]
+    AccountingMismatch,
 }

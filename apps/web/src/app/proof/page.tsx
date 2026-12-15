@@ -5,7 +5,7 @@ import { Card, Footer, Header, Pill, Source } from "@/components/ui";
 import checks from "@/data/contribution-checks.json";
 import lifecycle from "@/data/lifecycle.json";
 
-type Result = { group: string; label: string; status: "verified" | "failed" | "unverified"; detail: string; link?: string };
+type Result = { group: string; label: string; status: "verified" | "failed" | "unverified"; detail: string; source?: string; link?: string };
 
 const ICON = {
   verified: <CheckCircle2 size={18} className="shrink-0 text-green" />,
@@ -32,7 +32,7 @@ export default function Proof() {
         <section className="rise">
           <Pill tone="green"><ShieldCheck size={12} />No wallet needed</Pill>
           <h1 className="mt-4 font-display text-[40px] font-semibold leading-[1.02] tracking-tight sm:text-[54px]">Don&apos;t trust us. Check.</h1>
-          <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">This page reads the program, the plans and every evidence transaction from Solana devnet right now, and checks each claim itself. Market checks were live when they ran; no mainnet funds ever moved.</p>
+          <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">Every check below is run now, from this server: it reads the program, the plans and each evidence transaction from Solana devnet, and calls our own API. The market-check cards further down are recorded snapshots. No mainnet funds ever moved.</p>
         </section>
 
         <Card className="mt-8">
@@ -52,7 +52,7 @@ export default function Proof() {
                   <li key={i} className="flex gap-3 py-3">
                     {ICON[r.status]}
                     <div className="min-w-0 flex-1">
-                      <p className="text-[14.5px] font-medium">{r.label}</p>
+                      <p className="text-[14.5px] font-medium">{r.label} {r.source ? <span className="ml-1 rounded-full bg-paper px-1.5 py-0.5 align-middle text-[10.5px] font-medium uppercase tracking-wide text-faint">{r.source}</span> : null}</p>
                       <p className="mt-0.5 break-words text-[13px] leading-relaxed text-muted">{r.detail}</p>
                     </div>
                     {r.link ? <a href={r.link} target="_blank" rel="noreferrer" aria-label="Open in explorer" className="shrink-0 text-forest"><ExternalLink size={15} /></a> : null}

@@ -8,6 +8,7 @@ import {
   AccountLayout,
   MINT_SIZE,
   TOKEN_PROGRAM_ID,
+  TOKEN_2022_PROGRAM_ID,
   createAssociatedTokenAccountIdempotentInstruction,
   createInitializeMint2Instruction,
   createMintToInstruction,
@@ -238,4 +239,28 @@ test("a wrong token or a fake vault is refused", () => {
   const fake = fundIx({ funder: a.publicKey, schedule, mint: env.mint, firstPeriod: 0, count: 1 });
   fake.keys[4].pubkey = getAssociatedTokenAddressSync(env.mint, env.sponsors[1].publicKey);
   refused(send(env.svm, [fake], a), 6010);
+});
+
+test("a Token-2022 mint is refused when the plan is created", () => {
+  const env = setup();
+  const m22 = Keypair.generate();
+  const rent = Number(env.svm.minimumBalanceForRentExemption(BigInt(MINT_SIZE)));
+  must(send(env.svm, [SystemProgram.createAccount({ fromPubkey: env.relayer.publicKey, newAccountPubkey: m22.publicKey, lamports: rent, space: MINT_SIZE, programId: TOKEN_2022_PROGRAM_ID }), createInitializeMint2Instruction(m22.publicKey, 6, env.relayer.publicKey, null, TOKEN_2022_PROGRAM_ID)], env.relayer, [m22]));
+  const ix = createScheduleIx({ payer: env.relayer.publicKey, recipient: env.student.publicKey, mint: m22.publicKey, scheduleId: 9, amountPerPeriod: USDC(10), startTs: Number(T0) + 100, periodSecs: WEEK, periods: 4, tokenProgram: TOKEN_2022_PROGRAM_ID });
+  refused(send(env.svm, [ix], env.relayer, [env.student]), 6014);
+});
+
+test("funds are conserved: vault = funded − paid after every step", () => {
+  const env = setup();
+  const { schedule } = createPlan(env, { periods: 3 });
+  const vault = () => tokens(env.svm, schedule, env.mint)!;
+  must(fund(env, schedule, env.sponsors[0], 0, 1));
+  must(fund(env, schedule, env.sponsors[1], 1, 2));
+  let s = read(env, schedule);
+  assert.equal(vault(), s.totalFunded - s.totalReleased);
+  setTime(env.svm, T0 + 100n + BigInt(WEEK));
+  must(release(env, schedule, env.sponsors[2]));
+  s = read(env, schedule);
+  assert.equal(vault(), s.totalFunded - s.totalReleased);
+  assert.equal(tokens(env.svm, env.student.publicKey, env.mint)! + vault(), USDC(30));
 });

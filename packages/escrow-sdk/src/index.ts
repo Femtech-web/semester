@@ -42,6 +42,8 @@ export const ALLOT_ERRORS: Record<number, { name: string; message: string }> = {
   6011: { name: "WrongMint", message: "Wrong mint for this schedule" },
   6012: { name: "WrongRecipientAccount", message: "Payouts go only to the recipient's own token account" },
   6013: { name: "WrongRentPayer", message: "Rent goes back only to whoever paid it" },
+  6014: { name: "UnsupportedMint", message: "Only classic SPL Token mints are supported" },
+  6015: { name: "AccountingMismatch", message: "A transfer didn't move exactly the expected amount" },
 };
 
 const u8 = (n: number) => Buffer.from([n]);

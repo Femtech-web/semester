@@ -499,6 +499,16 @@
       "code": 6013,
       "name": "WrongRentPayer",
       "msg": "Rent goes back only to whoever paid it"
+    },
+    {
+      "code": 6014,
+      "name": "UnsupportedMint",
+      "msg": "Only classic SPL Token mints are supported"
+    },
+    {
+      "code": 6015,
+      "name": "AccountingMismatch",
+      "msg": "A transfer didn't move exactly the expected amount"
     }
   ],
   "types": [
