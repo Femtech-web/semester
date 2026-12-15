@@ -7,7 +7,7 @@ const need = (k: string) => {
   return v;
 };
 
-export const RPC = process.env.DEVNET_RPC || "https://api.devnet.solana.com";
+export const RPC = process.env.DEVNET_RPC || process.env.DEVNET_RPC_URL || "https://api.devnet.solana.com";
 export const connection = new Connection(RPC, "confirmed");
 export const relayer = () => Keypair.fromSecretKey(Uint8Array.from(JSON.parse(need("RELAYER_SECRET_KEY"))));
 export const mintAuthority = () => Keypair.fromSecretKey(Uint8Array.from(JSON.parse(need("TEST_USDC_MINT_AUTHORITY"))));

@@ -3,7 +3,7 @@ import path from "node:path";
 import { Connection, Keypair, PublicKey, Transaction, TransactionInstruction, VersionedTransaction } from "@solana/web3.js";
 
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-export const DEVNET_RPC = process.env.DEVNET_RPC || "https://solana-devnet.api.onfinality.io/public";
+export const DEVNET_RPC = process.env.DEVNET_RPC || process.env.DEVNET_RPC_URL || "https://api.devnet.solana.com";
 export const conn = new Connection(DEVNET_RPC, "confirmed");
 export const explorer = (sig: string, kind: "tx" | "address" = "tx") => `https://explorer.solana.com/${kind}/${sig}?cluster=devnet`;
 

@@ -20,7 +20,7 @@ The app is `apps/web` in an npm workspace, and it imports `packages/allot-sdk` a
 | `RELAYER_SECRET_KEY` | devnet relayer keypair, JSON byte array (`.secrets/relayer.json`) |
 | `TEST_USDC_MINT_AUTHORITY` | devnet test-dollar mint authority, JSON byte array (`.secrets/mintauth.json`) |
 | `TEST_USDC_MINT` | `DygebBdGQXxqkorLRXNtQrAQtM8w1LA6YR44EBM91bqs` |
-| `DEVNET_RPC` | a devnet RPC URL; the public one rate-limits, so a free Helius or QuickNode devnet URL is better |
+| `DEVNET_RPC` (or `DEVNET_RPC_URL`) | a devnet RPC URL; the public one rate-limits, so a free Helius or QuickNode devnet URL is better |
 | `CRON_SECRET` | any long random string; Vercel sends it to `/api/keeper` (daily cron in `apps/web/vercel.json`) |
 | `NEXT_PUBLIC_DEMO_PLAN_URL` | `/s/EgAMaVR4HVoL3Xitht8j4dNpgFuc1Po34EuF3vPH94Ht?p=eyJ2IjoxLCJuYW1lIjoiVG9sdSIsImN1cnJlbmN5IjoibmduIiwid2Vla2x5TG9jYWwiOjI1MDAwLCJyYXRlIjoxMzc4LjgsIndlZWtzIjoxNCwic3RhcnQiOjE3OTczNjA4MTEsIndlZWtTZWNzIjo2MDQ4MDB9` (also in `deployments/demo-plan-path.txt`) |
 
