@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { ArrowRight, Clock3, Users } from "lucide-react";
 import { Avatar, WeekGrid, untilText, useNow } from "@/components/WeekGrid";
 import { money, type PlanMeta } from "@/lib/plan";
@@ -42,7 +41,7 @@ export function PlanCard({ plan, meta, href }: { plan: PlanData; meta: PlanMeta;
           <div className="mt-1 flex -space-x-1.5">{sponsors.slice(0, 6).map((s) => <span key={s} className="rounded-full ring-2 ring-paper"><Avatar addr={s} /></span>)}</div>
         </div>
       </div>
-      {href ? <Link href={href} className="mt-5 flex items-center justify-between rounded-2xl bg-forest px-5 py-4 text-[15px] font-semibold text-white hover:bg-forest-2">Prepay a week for {meta.name}<ArrowRight size={18} /></Link> : null}
+      {href ? <a href={href} className="mt-5 flex items-center justify-between rounded-2xl bg-forest px-5 py-4 text-[15px] font-semibold text-white hover:bg-forest-2">Prepay a week for {meta.name}<ArrowRight size={18} /></a> : null}
     </div>
   );
 }

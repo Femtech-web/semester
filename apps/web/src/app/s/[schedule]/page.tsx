@@ -104,6 +104,7 @@ export default function PlanPage({ params }: { params: Promise<{ schedule: strin
                   <Button kind="quiet" onClick={() => navigator.share ? navigator.share({ url: location.href, title: "My semester", text: `${open.length} weeks of my semester are still open` }) : navigator.clipboard.writeText(location.href)}><Share2 size={16} />Share my link</Button>
                   <Button kind="quiet" href="#cash-out"><Wallet size={16} />Cash out</Button>
                 </div>
+                {firstOpen !== null ? <button onClick={() => setSponsorFrom(firstOpen)} className="mt-3 text-[13.5px] font-semibold text-forest underline underline-offset-4">Prepay a week yourself</button> : null}
               </Card>
             ) : null}
 
@@ -133,7 +134,7 @@ export default function PlanPage({ params }: { params: Promise<{ schedule: strin
                 <h2 className="text-[16px] font-semibold">The semester, week by week</h2>
                 {due && !isStudent ? <Pill tone="green">{due} due</Pill> : null}
               </div>
-              <WeekGrid weeks={plan.weeks} periodSecs={plan.schedule.periodSecs} you={me} onOpenWeek={!isStudent && !blocked ? (i) => setSponsorFrom(i) : undefined} />
+              <WeekGrid weeks={plan.weeks} periodSecs={plan.schedule.periodSecs} you={me} onOpenWeek={!blocked ? (i) => setSponsorFrom(i) : undefined} />
             </Card>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-3">

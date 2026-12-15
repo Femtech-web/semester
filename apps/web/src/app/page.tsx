@@ -24,6 +24,8 @@ export default async function Home() {
   const address = path?.split("/").pop() ?? "";
   const meta = decodeMeta(new URLSearchParams(query ?? "").get("p"));
   const plan = address ? await loadPlan(address, meta?.currency ?? "ngn").catch(() => null) : null;
+  // when the featured semester is fully prepaid, send visitors to a demo semester that still has open weeks
+  const sponsorHref = plan?.weeks.some((w) => w.state === "unfunded") ? demo : "/demo";
   const L = lifecycle as unknown as { steps: { id: string; data?: any }[] };
   const ant = L.steps.find((s) => s.id === "fund-b-check")?.data;
   const coin = L.steps.find((s) => s.id === "refuse-coin-check")?.data;
@@ -51,7 +53,7 @@ export default async function Home() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href="/new">Start a semester <ArrowRight size={17} /></Button>
-              {demo ? <Button kind="quiet" href={demo}>Sponsor Tolu&apos;s semester</Button> : null}
+              <Button kind="quiet" href={sponsorHref}>Sponsor a demo semester</Button>
             </div>
             <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4">
               {[["0 SOL", "needed by the student"], ["2%", "max market cost"], ["≈ $0.02", "network cost to prepay a week"]].map(([n, l]) => (
@@ -60,7 +62,7 @@ export default async function Home() {
             </dl>
           </div>
           <div className="rise [animation-delay:120ms]">
-            {plan && meta ? <PlanCard plan={plan} meta={meta} href={demo} /> : (
+            {plan && meta ? <PlanCard plan={plan} meta={meta} href={sponsorHref} /> : (
               <div className="flex min-h-[420px] flex-col items-center justify-center rounded-[32px] border border-dashed border-line bg-card p-8 text-center">
                 <p className="text-[16px] font-semibold">The live demo semester didn&apos;t load from Solana devnet.</p>
                 <p className="mt-2 max-w-sm text-[14px] text-muted">Devnet or the demo server may be busy. Nothing here is simulated, so it shows nothing instead.</p>

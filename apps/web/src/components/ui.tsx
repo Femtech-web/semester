@@ -37,6 +37,8 @@ export function Button({ children, onClick, disabled, kind = "primary", href, ty
     ghost: "text-forest underline underline-offset-4 hover:text-forest-2",
   }[kind];
   const c = `inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-colors disabled:cursor-not-allowed ${kind === "ghost" ? "h-auto px-0" : ""} ${k} ${className}`;
+  // /demo is a route handler that may open a new plan, so it gets a plain link: no prefetch, no client routing
+  if (href === "/demo") return <a href={href} className={c}>{children}</a>;
   return href ? <Link href={href} className={c}>{children}</Link> : <button type={type ?? "button"} onClick={onClick} disabled={disabled} className={c}>{children}</button>;
 }
 
