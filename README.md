@@ -12,7 +12,7 @@ Built from 1 Dec 2026 for the CoinGecko × Superteam **Long Tail** hackathon (Co
 | **Try it now** | https://semester-eta.vercel.app/demo opens a demo semester that still has open weeks, and a fresh one when they're all prepaid |
 | **Featured demo semester** | [Tolu's semester](https://semester-eta.vercel.app/s/EgAMaVR4HVoL3Xitht8j4dNpgFuc1Po34EuF3vPH94Ht?p=eyJ2IjoxLCJuYW1lIjoiVG9sdSIsImN1cnJlbmN5IjoibmduIiwid2Vla2x5TG9jYWwiOjI1MDAwLCJyYXRlIjoxMzc4LjgsIndlZWtzIjoxNCwic3RhcnQiOjE3OTczNjA4MTEsIndlZWtTZWNzIjo2MDQ4MDB9) (the link carries the plan details that are verified on chain) |
 | **Proof, no wallet needed** | https://semester-eta.vercel.app/proof re-checks the claims below live against devnet |
-| **Video** | _link added at submission_ |
+| **Demo video (2:45)** | https://youtu.be/baQjDQRWRBw |
 | **Escrow program** | [`CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v`](https://explorer.solana.com/address/CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v?cluster=devnet) on devnet; its bytes hash to `dd65d869…f55c`, the same as this repository's build |
 
 | Home | A semester | Live CoinGecko check | Cash-out (Pulse test environment) |
