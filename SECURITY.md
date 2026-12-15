@@ -1,18 +1,27 @@
 # Security notes
 
-Allot has not been audited. It runs on devnet with test dollars only.
+Semester Escrow (program `CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v`, crate `allot`) has not been audited. It runs on devnet with test USDC only.
 
-What the program enforces, each covered by a test in `contracts/solana/tests/allot.test.ts`:
-- A funded period can't be funded again. Overlapping or racing sponsorships fail as a whole, swap included.
-- There is no cancel or refund instruction. Once a period is prepaid, its funder can't take it back.
-- `release` pays only the schedule's recipient token account. Another account fails with `WrongRecipientAccount`.
-- Nothing is paid before its period starts, and nothing is paid twice.
-- `close_schedule` waits until the schedule ends and every funded period has been paid. Rent goes back to whoever paid it.
+**What the program enforces.** Each property is covered by `contracts/solana/tests/allot.test.ts`, and the devnet lifecycle re-checks it on chain.
+- A funded period can't be funded again. Overlapping or racing sponsorships fail as a whole.
+- There is no cancel or refund instruction.
+- `release` pays only the schedule's recipient token account (`WrongRecipientAccount` otherwise). Nothing is paid before its period starts or paid twice (`NothingDue`).
+- `close_schedule` waits for the end and for every funded period to be paid. Rent goes back to whoever paid it.
 - The vault is owned by the schedule PDA. No signer can move tokens out of it directly.
 
-Known limits:
-- **Program upgrades:** the devnet upgrade authority is a single deployer key. Before any mainnet use, move it to a multisig with a time lock, or make the program immutable.
-- **Lost wallets:** payouts are bound to the student's wallet. If that wallet is lost, its unpaid weeks can't be redirected. There is no recovery path.
-- **Issuer powers:** USDC's issuer can freeze token accounts, the vault included.
-- **Relayer:** it pays fees and rent and builds transactions, and it only co-signs transactions the server built. It can't move a vault's funds.
-- **Market checks:** these run off chain. On chain, the swap's minimum output protects the amount; the 2% market-cost rule is applied by the server before it builds a transaction.
+**Token support.**
+- **The demo:** it uses one devnet test-USDC mint (SPL Token, no extensions). The server rejects plans for any other mint.
+- **The program:** it accepts SPL Token and Token-2022 mints. Its accounting assumes a transfer moves exactly the stated amount and that nobody else can move vault tokens. Don't use mints with transfer fees, transfer hooks, permanent delegates, confidential transfers or default-frozen accounts.
+
+**Public demo API** (`apps/web/src/lib/guard.ts`; attacked in `docs/results/api-adversarial.json`):
+- **Submission:** `/api/submit` relays only transactions the server built and the relayer signed, and only instructions for the escrow, SPL Token and associated-token programs. Anything else gets a 403.
+- **Rate limits:** per IP and global. They're per serverless instance, so the relayer balance floor (0.3 SOL) is the backstop: below it, nothing that costs the relayer is built.
+- **Validation:** inputs are checked; only program-owned plans for the demo mint are served; a sponsorship is at most 8 weeks; a plan is at most 500 USDC a week.
+- **Linked plan details** must hash to the value stored on chain, or sponsorship is refused (409).
+- **The keeper endpoint** `/api/keeper` requires `Authorization: Bearer $CRON_SECRET`.
+
+**Known limits:**
+- **Upgrades:** the devnet upgrade authority is a single deployer key. Before any mainnet use, move it to a multisig with a time lock, or make the program immutable.
+- **Lost wallets:** payouts are bound to the student's wallet, and there is no recovery path.
+- **USDC's issuer** can freeze token accounts, including vaults.
+- **The relayer** pays fees and rent. It can't move vault funds: only the program can, and only to the student.

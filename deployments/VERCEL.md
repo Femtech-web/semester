@@ -21,7 +21,14 @@ The app is `apps/web` in an npm workspace, and it imports `packages/allot-sdk` a
 | `TEST_USDC_MINT_AUTHORITY` | devnet test-dollar mint authority, JSON byte array (`.secrets/mintauth.json`) |
 | `TEST_USDC_MINT` | `DygebBdGQXxqkorLRXNtQrAQtM8w1LA6YR44EBM91bqs` |
 | `DEVNET_RPC` | a devnet RPC URL; the public one rate-limits, so a free Helius or QuickNode devnet URL is better |
-| `NEXT_PUBLIC_DEMO_PLAN_URL` | path of the funded demo plan, from `docs/results/devnet-run.json` (`/s/<schedule>?p=…`) |
+| `CRON_SECRET` | any long random string; Vercel sends it to `/api/keeper` (daily cron in `apps/web/vercel.json`) |
+| `NEXT_PUBLIC_DEMO_PLAN_URL` | `/s/EgAMaVR4HVoL3Xitht8j4dNpgFuc1Po34EuF3vPH94Ht?p=eyJ2IjoxLCJuYW1lIjoiVG9sdSIsImN1cnJlbmN5IjoibmduIiwid2Vla2x5TG9jYWwiOjI1MDAwLCJyYXRlIjoxMzc4LjgsIndlZWtzIjoxNCwic3RhcnQiOjE3OTczNjA4MTEsIndlZWtTZWNzIjo2MDQ4MDB9` (also in `deployments/demo-plan-path.txt`) |
+
+**Fonts:** they're bundled from npm (`@fontsource-variable/*`); the build no longer downloads Google Fonts, which is what failed on Vercel.
+
+**Keeper:**
+- **Vercel Hobby:** the cron runs only once a day.
+- **GitHub Actions:** for payouts within minutes of a week starting, add the repository secrets `RELAYER_SECRET_KEY` (and optionally `DEVNET_RPC`) so `.github/workflows/keeper.yml` runs every 5 minutes. Or run `make keeper` on any machine.
 
 **Deploy:** run `scripts/deploy/web.sh --prod`. It deploys a clean export and refuses if any secret appears in it.
 

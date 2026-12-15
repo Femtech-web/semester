@@ -87,7 +87,7 @@ export default function Proof() {
           <ul className="mt-4 divide-y divide-line rounded-3xl border border-line bg-card px-5">
             {rows.map((r) => (
               <li key={r.token} className="flex items-center justify-between gap-3 py-3.5">
-                <div className="min-w-0"><p className="text-[15px] font-semibold">{r.token} <span className="text-[12px] font-normal text-muted">{r.coinGeckoCoinId ? "" : "no coin page"}</span></p><p className="truncate text-[12.5px] text-muted">{r.reasons[0]}</p></div>
+                <div className="min-w-0"><p className="text-[15px] font-semibold">{r.token} <span className="text-[12px] font-normal text-muted">{r.coinGeckoCoinId || r.token === "USDC" ? "" : "no coin page"}</span></p><p className="truncate text-[12.5px] text-muted">{r.reasons[0]}</p></div>
                 {r.verdict === "refuse" ? <Pill tone="red">Refused</Pill> : r.verdict === "reduce" ? <Pill tone="amber">Reduced</Pill> : <Pill tone="green">{Math.max(0, r.marketCostPct).toFixed(2)}%</Pill>}
               </li>
             ))}

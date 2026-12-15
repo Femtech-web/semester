@@ -2,168 +2,198 @@
 
 > "My family doesn't have to send me money every week anymore. They funded my semester together."
 
-**Semester turns occasional help from family and friends into a reliable weekly allowance.** A student creates one plan and shares one link. Different people prepay different weeks, using crypto they already hold. Each funded week arrives on its own, and nobody can take a prepaid week back.
+**Semester turns occasional help from family and friends into a reliable weekly allowance.** A student creates one plan and shares one link. Different people prepay different weeks with the crypto they already hold. A keeper pays each week when it starts, with no app open, and nobody can take a prepaid week back.
 
-Built for the CoinGecko × Superteam **Long Tail** hackathon (Consumer Apps), from 1 Dec 2026. It runs on Solana devnet with test dollars. Market data comes live from CoinGecko and Jupiter on mainnet.
+Built for the CoinGecko × Superteam **Long Tail** hackathon (Consumer Apps), from 1 Dec 2026. It runs on Solana devnet with test USDC; market data comes live from CoinGecko and Jupiter on mainnet. Underneath is **Semester Escrow**, a standalone program and [SDK](packages/escrow-sdk) any app can use.
 
 - **Live app:** _added at deploy_ · **Demo video:** _added at upload_
-- **Proof, no wallet needed:** `/proof` in the app, or [`docs/results/`](docs/results/)
-- **Escrow program:** `CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v` on devnet ([explorer](https://explorer.solana.com/address/CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v?cluster=devnet)). Its on-chain bytes match this source's SBPF v3 build: run `scripts/evidence/verify-program.sh`.
-- **A living demo semester** (14 real weeks, partly prepaid): `/s/EgAMaVR4HVoL3Xitht8j4dNpgFuc1Po34EuF3vPH94Ht` in the app
+- **Verify everything, no wallet:** `/proof` re-checks 21 claims against devnet live (program bytes, balances, payouts, refusals, closure).
+- **Living demo semester:** `/s/EgAMaVR4HVoL3Xitht8j4dNpgFuc1Po34EuF3vPH94Ht` (14 real weeks; prepay an open one with a test wallet)
+- **Escrow program:** [`CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v`](https://explorer.solana.com/address/CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v?cluster=devnet). Its on-chain bytes match this repository's SBPF v3 build (`scripts/evidence/verify-program.sh`).
 
-| Plan | Live check: accepted | Live check: refused | Home |
+| Home | A semester | Live check | Tampered link |
 |---|---|---|---|
-| ![Tolu's semester, 9 of 14 weeks prepaid](docs/media/screen-plan.png) | ![BONK covers two full weeks](docs/media/screen-check-accepted.png) | ![COIN would lose 8.06% selling one week](docs/media/screen-check-refused.png) | ![Home](docs/media/screen-home.png) |
+| ![Home](docs/media/screen-home.png) | ![Tolu's semester](docs/media/screen-plan.png) | ![A live contribution check](docs/media/screen-check.png) | ![A tampered link is blocked](docs/media/screen-tampered.png) |
 
 Data by [CoinGecko](https://www.coingecko.com/en/api).
 
 ## Judges: two minutes, no wallet
 
-1. Open `/proof`. It shows a whole semester run on devnet, with every transaction linked: three sponsors, one student and five refusals made on chain. It also shows the live market checks behind each contribution.
-2. Open the funded demo semester from the home page and expand **Check it yourself on Solana**. The vault balance equals the prepaid weeks not yet paid, and the link's details match the hash stored on chain.
-3. Tap **Prepay a week**, choose a token and check it. Pick **Use a test wallet** to sponsor a week yourself. Semester pays the fees, so you need no SOL.
+1. **Open `/proof`.** It reads the program, a finished semester and the live demo plan from devnet and checks 21 claims itself. Each claim is marked verified, failed or couldn't check, with explorer links.
+2. **Open the demo semester and tap an open week.** Pick a token: USDC, SOL, BONK, JUP, ANT (no CoinGecko coin page), or paste any mint. The check shows CoinGecko's value, what Jupiter says selling it returns, the guaranteed minimum and the weeks it covers.
+3. **Choose "Use a test wallet" and prepay.** Semester's relayer pays the fees. The receipt shows exactly what settled, in test USDC.
 
 ## Why this exists
 
-Students who depend on family run short mid-semester because support arrives in lumps, from several people, at unpredictable times:
+Students who depend on family run short mid-semester, because support arrives in lumps, from several people, at unpredictable times:
 - "Nigerian students in tertiary institutions face intense financial pressure as their allowances no longer last through the semester" ([Gazette, Jul 2026](https://gazettengr.com/coping-strategies-how-nigerian-students-bet-skip-classes-work-side-jobs-to-survive-in-school/)).
-- Undergraduates live on "allowances and grants from parents, relatives and friends" ([BusinessDay survey](https://businessday.ng/?p=106800)).
-- Nigeria's student loan fund pays upkeep the same way, as a fixed monthly allowance ([Blueprint](https://blueprint.ng/nelfund-between-relief-and-delays/)).
+- Undergraduates live on "allowances and grants from parents, relatives and friends" ([BusinessDay](https://businessday.ng/?p=106800)).
+- Nigeria's student loan fund pays upkeep as a fixed monthly allowance ([Blueprint](https://blueprint.ng/nelfund-between-relief-and-delays/)).
 
-## What it does
-
-1. **Create a semester.** Set the weekly need in your currency and the number of weeks. Semester converts it to USDC at CoinGecko's live rate. The plan is fixed in USDC; local-currency amounts are always shown as estimates.
-2. **Share one link.** It carries the plan's details, and their hash is stored on chain, so the page can prove nobody edited them.
-3. **Anyone prepays weeks** with the crypto they hold. Before anything is accepted, Semester checks what the tokens are worth (CoinGecko) against what selling them really returns (Jupiter), and counts the full weeks that covers.
-4. **The allowance arrives weekly.** Each funded week is released when it starts. The student needs no SOL and does nothing.
+## How it works
 
 ![How Semester works](docs/media/how-it-works.png)
 
+1. **Plan the semester.** Set the weekly need in your currency and the number of weeks. It's converted at CoinGecko's live USDC rate and stored on chain in USDC. Local-currency amounts are always shown as estimates.
+2. **Share one link.** It carries the plan's name and amounts, and their SHA-256 is stored on chain. If anyone edits the link, the page blocks sponsorship and the API refuses to build a transaction.
+3. **Anyone prepays weeks.** Each contribution is checked live first (below). A week that's already funded can't be bought again; the whole transaction fails, and nothing moves.
+4. **Paid every week, automatically.** A keeper finds every due week on chain and releases it to the student's own token account. Anyone can release too, but the program pays nobody else. The student needs no SOL and doesn't need the app open.
+
 ## Why not just send USDC?
 
-| | Each relative sends USDC | Remittance apps | GoFundMe-style pots | Payment streams (Streamflow) | **Semester** |
+| | Each relative sends USDC | Remittance apps | Pooled fundraisers | Streamflow streams | **Semester** |
 |---|---|---|---|---|---|
 | Who pays | Each one, every time | One sender per transfer | Many, once | One sender per stream | **Many, each for the weeks they choose** |
-| Arrives | In lumps, spent early | In lumps | One lump | Continuously | **One week at a time, on schedule** |
+| Arrives | In lumps, spent early | In lumps | One lump | Continuously | **One week at a time** |
 | Can it be taken back? | n/a | n/a | Platform rules | Optional | **No: there is no cancel instruction** |
-| Who covers which week | Nobody knows | Nobody knows | n/a | n/a | **One calendar; a week can't be paid twice** |
-| Pays with any token | Must swap first | No | No | Token of the stream | **Yes, checked live before it's accepted** |
-| Cost of a $10 week | Fee per transfer | FX spread + fee | 2.9% + 30¢ | **≈ $12.26 creation fee, measured** | **≈ $0.02, measured** |
-
-Neighbouring entries in this hackathon solve parts of this:
-- **Kinrill** gives one family admin spending limits.
-- **SchoolFees** checks whether savings will cover a fee.
-- **Keepsake** gifts a lump sum that's opened later.
-
-Semester is the one where many people fill **one weekly income** that nobody can pull back.
+| Who covers which week | Nobody knows | Nobody knows | n/a | n/a | **One shared calendar; no double cover** |
+| Pays with any token | Must swap first | No | No | The stream's token | **Yes, checked live first** |
+| Cost of a $10 week | Fee per transfer | FX spread + fee | 2.9% + 30¢ | ≈ $12.26 creation fee (measured) | **≈ $0.02 (measured)** |
 
 ## How CoinGecko API is used
 
-CoinGecko decides whether a contribution is accepted, cut down to fewer weeks, or refused. All calls are server-side, through `packages/semester-engine/src/coingecko.ts`.
+CoinGecko decides whether a contribution is accepted, cut to fewer weeks, or refused. Calls are server-side only (`packages/semester-engine/src/coingecko.ts`), with retries and timeouts.
 
 | Endpoint | What it decides |
 |---|---|
-| `/simple/price?ids=usd-coin&vs_currencies=<local>` | The weekly need in USDC when a plan is created, and the local-currency estimate shown next to every USDC amount |
-| `/onchain/simple/networks/solana/token_price/{mint}` with `include_total_reserve_in_usd`, `include_24hr_vol`, `include_inactive_source` | The reference value of a sponsor's tokens. Also its **last trade time**: no trade in 24 hours means no live price, so the contribution is refused |
-| `/onchain/networks/solana/tokens/{mint}` | Decimals, symbol, and whether the token has a CoinGecko coin page (many long-tail tokens don't) |
-| `/onchain/networks/solana/tokens/{mint}/pools` | The deepest pool, its reserves and 24h trades, shown with the check |
-| `/onchain/pools/megafilter` | Finds thin but active long-tail pools for the live evidence run |
+| `/simple/price?ids=usd-coin&vs_currencies=<local>` | The weekly need in USDC, and every local-currency estimate |
+| `/onchain/simple/networks/solana/token_price/{mint}` with `include_total_reserve_in_usd`, `include_24hr_vol` and `include_inactive_source` | The token's reference value and its **last trade time**. No trade in 24 hours means no live price, so the contribution is refused. |
+| `/onchain/networks/solana/tokens/{mint}` | Decimals and symbol, plus whether the token has a CoinGecko coin page (long-tail tokens often don't; they're priced from on-chain pools) |
+| `/onchain/networks/solana/tokens/{mint}/pools` | The deepest pool and its activity, shown with the check |
+| `/onchain/pools/megafilter` | Finding real thin markets for the evidence runs |
 
-**The rule, and why each limit exists** (each is tested in `packages/semester-engine/test/check.test.ts`):
-- **Market cost limit, 2%.** Market cost = 1 − (what selling returns, Jupiter) ÷ (what the tokens are worth, CoinGecko). Above 2%, a sponsor would lose a real share of their gift to a thin market. Liquid tokens measured 0.0–0.7%, so the limit only triggers on genuinely thin markets.
-- **If the full amount is over the limit:** Semester finds the most weeks that stay under it and offers those. The rest can be paid with another asset. If not even one week fits, the contribution is refused, with the real loss stated.
-- **Weeks are counted from the guaranteed minimum** of the quote (0.5% slippage), never the expected amount. A week either is fully covered or isn't offered.
-- **Pool TVL is not depth.** A token can show tens of thousands of dollars in reserves and still lose 8% selling $18. The check uses an executable quote at the exact size.
+**The rule:**
+- **Market cost** = 1 − (what selling returns, from a live Jupiter quote) ÷ (what the tokens are worth on CoinGecko).
+- **Accept** if it's 2% or less. Liquid tokens measured 0–0.7%, so the limit only triggers on thin markets.
+- **Reduce** above 2%: offer the most weeks that stay under the limit.
+- **Refuse** if not even one week fits, stating the real loss.
+- **Weeks are counted from the quote's guaranteed minimum** (0.5% slippage), never the expected amount.
+- **If the market moves between preview and confirmation,** the server returns the new numbers and the sponsor must approve them again. Tested in `api-adversarial.json`.
 
-**Live results** (₦25,000 a week, two weeks wanted; [`docs/results/contribution-checks.json`](docs/results/contribution-checks.json)):
+**Real outcomes, all live:**
 
-| Token | CoinGecko coin page | Market cost | Verdict |
-|---|---|---|---|
-| USDC | – | 0% | Accepted, goes straight in |
-| SOL | yes | 0.26% | Accepted, 2 weeks |
-| BONK | yes | 0.25% | Accepted, 2 weeks |
-| JUP | yes | 0.62% | Accepted, 2 weeks |
-| ANT | **no** | 0.18% | Accepted, 2 weeks |
-| COIN (8-bit-coin) | yes | **8.1% for one week**, despite $67k of reported reserves | **Refused** |
-| Three thin pump tokens (≈$1.2–1.6k reserves) | no | no route for one week | **Refused** |
+| Token | CoinGecko coin page | Result |
+|---|---|---|
+| ANT | **no**: priced from on-chain pools | **Accepted:** 2 weeks at 0.0% market cost. Settled in the lifecycle run. |
+| SOL, BONK, JUP | yes | Accepted, 0.0–0.6% |
+| PEARL (`ZEZr9G…pump`, ≈ $16k reserves) | **no** | **Reduced:** asked for 5 weeks, approved 2 at 1.94%. Selling enough for 5 would have lost 2.4%. [Settled](https://explorer.solana.com/tx/2fufySSBr9a62bwqQFyQPvpVntXFeaRwZD2X7nCxx39N8WidoQWbxhhdwr5QXaG2q3i1EFc5gqBrn6kBEB8TN7Xb?cluster=devnet) on the demo plan ([`reduce-settle.json`](docs/results/reduce-settle.json)). Markets move: a later live check gave 3 weeks at 1.99%. |
+| COIN (8-bit-coin) | yes | **Refused:** one $18 week would lose 8.0%, despite $67k of reported reserves. Pool TVL is not depth. |
 
 ## How Solana is used
 
 ![Semester system design](docs/media/system-design.png)
 
-**Allot** is a small, standalone Anchor program for prepaid, collectively funded payout schedules (`contracts/solana/programs/allot`). Semester is its first app; the [SDK](packages/allot-sdk) is usable on its own.
+**Semester Escrow** (Anchor, `contracts/solana/programs/allot`; the crate keeps its original name so the program ID doesn't change):
 
 | Instruction | What it does |
 |---|---|
-| `create_schedule` | The student signs; any payer covers rent. It records the recipient, mint, weekly amount, start, week length and a hash of the plan's details. |
+| `create_schedule` | The student signs; any payer covers rent. It records the recipient, mint, weekly amount, start, week length and the plan-details hash. |
 | `fund(first, count)` | Anyone prepays a run of open weeks. A week already funded fails the whole transaction. |
-| `release` | Anyone triggers it; it pays every started, funded, unpaid week to the student's token account and nowhere else. |
-| `close_schedule` | After the end, once everything is paid, returns the rent to whoever paid it. |
+| `release` | Anyone triggers it. It pays every started, funded, unpaid week to the student's token account and nowhere else. |
+| `close_schedule` | After the end, once everything is paid, it returns the rent to whoever paid it. |
 
-There is no cancel and no refund. That's the product promise, enforced on chain.
+There is no cancel and no refund.
 
-- **One transaction for any token.** On mainnet, a Jupiter swap and `fund` compose into one atomic transaction (`composeFundTransaction`). If the swap's guaranteed minimum doesn't cover the weeks, or someone took the week a moment earlier, everything reverts. Unsigned mainnet simulations: SOL, BONK, JUP and ANT at $10 and $100 fit in 601–906 bytes.
-- **The student never needs SOL.** A relayer pays fees and rent, and the program pays only the student.
-- **Tests:** 10 adversarial program tests in LiteSVM with real 7-day weeks (clock warp), plus 7 decision tests. Run `make test`. LiteSVM 0.8 can't load SBPF v3, so the suite runs the SBPF v0 build of the same source. The deployed v3 binary is exercised by the devnet run below.
-- **Deployed and verified.** Devnet (Agave 4.5) rejects SBPF v0 deployments, and CLI 3.1 can't parse v3, so `scripts/deploy/deploy-program.ts` writes the v3 binary through the upgradeable loader. It checks every chunk on chain before deploying. The on-chain bytes hash to `8ecdc9e6…526dc8`, the same as the local build.
+**The keeper** (`scripts/keeper/keeper.ts`, built on the SDK's `dueSchedules`) scans every plan on chain and releases what's due. It retries on the next pass, and duplicates are harmless because the program refuses a paid week. It runs from three places:
+- a standalone process (used for the evidence, with 60-second weeks);
+- a GitHub Actions workflow every 5 minutes (`.github/workflows/keeper.yml`, best effort);
+- a Vercel cron at `/api/keeper` (daily on the Hobby plan; protected by `CRON_SECRET`).
+
+Students can also press "Release due weeks now". That's the permissionless fallback, not the mechanism.
+
+**One transaction for any token (mainnet design, simulated only).** A Jupiter swap and `fund` compose into one atomic transaction (`composeFundTransaction`). Unsigned mainnet simulations for SOL, BONK, JUP and ANT at $10 and $100 fit in 601–906 bytes ([`docs/gates`](docs/gates/README.md)). No mainnet transaction was sent.
+
+**Supported tokens.** The demo settles only in its devnet test-USDC mint (SPL Token, no extensions); the server rejects plans for any other mint. The program accepts SPL Token and Token-2022 mints through `token_interface`. Its accounting assumes plain transfers, so Token-2022 mints with transfer fees, transfer hooks, permanent delegates or freezing would break the "vault = funded − paid" invariant. Integrators should use plain USDC-like mints.
 
 ## Evidence
 
-Everything below is a real devnet transaction, produced by `make evidence` ([`docs/results/devnet-run.json`](docs/results/devnet-run.json)). The market checks use live mainnet data from CoinGecko and Jupiter; no mainnet funds moved.
+**A complete semester, start to finish** (`make lifecycle`; [`docs/results/lifecycle.json`](docs/results/lifecycle.json); keeper output in [`keeper.log`](docs/results/keeper.log)). Plan `GCDn7D5N…`: 4 weeks of 60 seconds. Every on-chain step below is re-verified live by `/proof`.
 
-**Rows marked "refused":**
-- **On chain:** the transaction was sent anyway, failed inside the program, and the failure is recorded on chain.
-- **The live check row** (the thin token): no transaction was built.
-
-Run on 2026-12-15 18:49 UTC. Plan [CrdKaSid…](https://explorer.solana.com/address/CrdKaSid1tSXycLSvVghE8ggC9pYaaQRnq87WGCjjBou?cluster=devnet), weeks of 120 s.
-
-| # | Step | Result | Transaction |
+| # | Step | What happened | Transaction |
 |---|---|---|---|
-| 1 | Tolu creates a 6-week semester | done: ₦25,000 a week = 18.133945 USDC at ₦1378.63 per USDC (CoinGecko). Tolu signs; the relayer pays rent and fees. Tolu holds 0 SOL. | [5LvrSwm1…](https://explorer.solana.com/tx/5LvrSwm129agQbhyBmFiwY3cP8Qu1He3p7eYDe38eb11BFtXRaUDEMXaPjq5PuMasmU3fxheEcRX6eKLjDX3Z21B?cluster=devnet) |
-| 2 | Aunt Ngozi checks 2 week(s) in USDC | live check: USDC: USDC goes straight in. No swap, no market cost. Covers 2 week(s). | – |
-| 3 | Aunt Ngozi prepays weeks 1–2 | done: Settled on devnet in test dollars: exactly 36.26789 USDC, the amount the live USDC quote guarantees. Aunt Ngozi holds 0 SOL. | [2i996vg9…](https://explorer.solana.com/tx/2i996vg9Yxd1PywXEFMuohnGjB394VSQqeD7UYz571U2m5WD3q8uZb13Cgc5nCxRsm42A8YZRBNXgog2TGWZtELH?cluster=devnet) |
-| 4 | Cousin Dayo checks 2 week(s) in ANT (no CoinGecko coin page) | live check: ANT (no CoinGecko coin page): Selling it returns $36.64 against a CoinGecko value of $36.52: a -0.33% market cost. Covers 2 week(s). | – |
-| 5 | Cousin Dayo prepays weeks 3–4 | done: Settled on devnet in test dollars: exactly 36.26789 USDC, the amount the live ANT (no CoinGecko coin page) quote guarantees. Cousin Dayo holds 0 SOL. | [2kg8jsSb…](https://explorer.solana.com/tx/2kg8jsSbX6K4mLW9HCopKZS9pELVGaBhi5SvRfREjwotkjWNsRGSZuPLTpkkXFGxjw26DihzFr5sqk61sW5pFg5?cluster=devnet) |
-| 6 | Uncle Femi checks 1 week(s) in 3xvLSH… | refused: Even one week ($18.13) would sell at a 8.0% loss against CoinGecko's price. The market is too thin to turn this token into a reliable allowance. | – |
-| 7 | Uncle Femi checks 1 week(s) in SOL | live check: SOL: Selling it returns $18.24 against a CoinGecko value of $18.32: a 0.41% market cost. Covers 1 week(s). | – |
-| 8 | Uncle Femi prepays week 5 | done: Settled on devnet in test dollars: exactly 18.133945 USDC, the amount the live SOL quote guarantees. Uncle Femi holds 0 SOL. | [5Xih8tAe…](https://explorer.solana.com/tx/5Xih8tAeGt7pjnipmzLwD6BL8nFUycdie8P3BqnQkQ9gwtFMrqGRR74UfGMnJcFYMhEu7icxNq62kwX7sMY8yaSo?cluster=devnet) |
-| 9 | A second sponsor tries to buy week 3 again | refused: Refused by the program (AlreadyFunded). Nothing moved. | [31kxFyAj…](https://explorer.solana.com/tx/31kxFyAjJMQEEBgMA7CSXN7RBvVauBFDJzXTnurnfboknJ8MsRuHroXCfLVKvJAhc4mp2vqpAVJ3ijUzcDvChzoC?cluster=devnet) |
-| 10 | A payout is attempted before the semester starts | refused: Refused (NothingDue). | [2vyy4TpY…](https://explorer.solana.com/tx/2vyy4TpYiM3YfY3L7bgTHxkoiC8xgHwJDxw2skgcVhxxmcCxxX9dP85FmyqYkdJdP3j9L5J3cFZAorYrrAYkC4mV?cluster=devnet) |
-| 11 | Someone tries to pay week 1 to a sponsor's account | refused: Refused (WrongRecipientAccount). Payouts only go to Tolu. Target was BnoJjs3C…. | [tiUQgQwF…](https://explorer.solana.com/tx/tiUQgQwFiLojSb4RSseq2MGFMR7npXbj8e8sUcCWzJGi6iLmgmQSZQ1NXdxJpcQzU7A4zNFX5XCvn8ENcWDbcfM?cluster=devnet) |
-| 12 | Week 1 starts and pays out | done: Anyone can trigger this; the relayer did. Tolu now holds 18.133945 USDC and still 0 SOL. | [2keBLxfz…](https://explorer.solana.com/tx/2keBLxfzE9kkGyGNPjteHtACNxhM6sy8Dm7fR3wvgnRubwCSFjsuRfJR4fvPSW2kqiCQCnwmrYUyiJYSemLmecdL?cluster=devnet) |
-| 13 | Week 1 is requested again | refused: Refused (NothingDue). No week pays twice. | [MkNS5AZa…](https://explorer.solana.com/tx/MkNS5AZahyCcKbDoDvrxJWUNqbxpvRNG85QSwwvvLGhjj8sSKsnhgUsQ31TDUDEALNdkZAdXHU5yVysdaP1mYyW?cluster=devnet) |
-| 14 | Nobody claimed week 2; week 3 starts | done: One release pays both. Tolu now holds 54.401835 USDC. | [2R54X3vN…](https://explorer.solana.com/tx/2R54X3vNFbQbWD4EeDML5g6RMwd43VLycAtqgGSpaDSeGyKsaoJmEGAXEaaEgtRhS9vHTQhXJeThpbRkttR7Di4M?cluster=devnet) |
-| 15 | Where the semester stands | live check: 5 of 6 weeks prepaid by 3 people. Paid 54.401835 USDC; 36.26789 USDC waiting in the vault (vault holds 36.26789); week 6 still open. | – |
+| 1 | Ada creates a 4-week semester | **done.** ₦25,000 a week = 18.268978 USDC at ₦1368.44 (CoinGecko). Ada signs; the relayer pays. Ada holds 0 SOL. | [21XDR3LQ…](https://explorer.solana.com/tx/21XDR3LQzBof3V12cNF5MDErY7s6xwzuyEyeuzNYuLcj3xcswjR5US56vpQW9yYmu13WVuuUfDpGfJJjjnrnU1hJ?cluster=devnet) |
+| 2 | Mum: live check of 1 week(s) in USDC | **live check.** USDC goes straight in. No swap, no market cost. | – |
+| 3 | Mum prepays week 1 | **done.** Settled in test USDC: exactly 18.268978, what the live USDC check approved. Mum holds 0 SOL. | [wySCr9j3…](https://explorer.solana.com/tx/wySCr9j3zHuT34grZ2ZJzhaEQguDxLX46q8HiPJ9t1rNKep2smFecUSxVLrkNiRsEKLTuXN6ByMjWqRhKqMaCey?cluster=devnet) |
+| 4 | Cousin: live check of 2 week(s) in ANT (no CoinGecko coin page) | **live check.** Selling it returns $36.84 against a CoinGecko value of $36.79: a -0.12% market cost. | – |
+| 5 | Cousin prepays weeks 2–3 | **done.** Settled in test USDC: exactly 36.537956, what the live ANT (no CoinGecko coin page) check approved. Cousin holds 0 SOL. | [3vswgYWD…](https://explorer.solana.com/tx/3vswgYWDwCxyn8YkPoGEBfst7CowYAaR5tbfkDWnoe8TTE5Ezybu4rbAvYBpZWddHSwmEwxudigZjNuBLvZi44NQ?cluster=devnet) |
+| 6 | Uncle: live check of 1 week(s) in COIN (8-bit-coin) | **live check.** Even one week ($18.27) would sell at a 8.0% loss against CoinGecko's price. The market is too thin to turn this token into a reliable allowance. | – |
+| 7 | Uncle: live check of 1 week(s) in SOL | **live check.** Selling it returns $18.55 against a CoinGecko value of $18.40: a -0.84% market cost. | – |
+| 8 | Uncle prepays week 4 | **done.** Settled in test USDC: exactly 18.268978, what the live SOL check approved. Uncle holds 0 SOL. | [5YS4wQym…](https://explorer.solana.com/tx/5YS4wQym2tiP39MgweURfV5d6oUE2A7qLgzUJDmk9vvUqnzGLPqY2zHQrDYRKHqcCDCADurW4PE34YNCLbuq8MWA?cluster=devnet) |
+| 9 | A sponsor opens a link edited to show ₦250,000 a week | **refused by the API.** The API refused to build a transaction: HTTP 409, "This link's details don't match the plan stored on Solana. Sponsorship is blocked." | – |
+| 10 | Week 3 is bought a second time | **refused on chain.** Refused by the program: AlreadyFunded. Nothing moved. | [4Kgdxqvn…](https://explorer.solana.com/tx/4KgdxqvnwKqDxjWS3txHbjdG2ziP6AGttAF9e1ZWzMmQsMpritQRvm3VMyrUcgmsFeRUHApagFB8Vp5gZn9Qtyx6?cluster=devnet) |
+| 11 | A payout before the semester starts | **refused on chain.** Refused: NothingDue. | [3eo3r6aC…](https://explorer.solana.com/tx/3eo3r6aCPAMuBeWX4m2WZXQpCxpJnNL3xBGLkdxW96MtJeVTFc4vNsStws4Q5XEXiyyrVNH8mKftzDTay6KqGD7c?cluster=devnet) |
+| 12 | A payout sent to a sponsor's account instead | **refused on chain.** Refused: WrongRecipientAccount. Target BnoJjs3C…. | [35fAW1Sb…](https://explorer.solana.com/tx/35fAW1SbZGnDd5i4AF48gNpRAfYR8jZmiwWYucMDZHd1LiJcds4NV3vpydLHujExU9j6AoLGDBZGsB8so3hbMtAN?cluster=devnet) |
+| 13 | Weeks 1 and 2 have started; nothing has been paid | **state.** Ada holds 345.610542 USDC. Now a separate keeper process starts; this script never releases anything. | – |
+| 14 | The keeper pays weeks 1 and 2 in one release (catch-up) | **paid by the keeper.** Released at 19:49:17 UTC by the keeper process. No browser was open. | [3a3fkPKm…](https://explorer.solana.com/tx/3a3fkPKmsr9xDLdSUTYHwx5pHPeatciSMySq2Wqjj4teDvGHMHPQPZ9S1Gg6QkbHDXkvyms6S9KAQhytXJLXXUer?cluster=devnet) |
+| 15 | The keeper pays the next week on its own | **paid by the keeper.** Released at 19:50:10 UTC by the keeper process. No browser was open. | [62KwQNGn…](https://explorer.solana.com/tx/62KwQNGnpLUBdreYvdAhD7pKGWj9k4pCKCzMpGbqCTwZRFQL9KT9b2NYR6qhY6WUmDQyR311dDmC59To3Z22GMmr?cluster=devnet) |
+| 16 | The keeper pays the next week on its own | **paid by the keeper.** Released at 19:51:11 UTC by the keeper process. No browser was open. | [2qHiZQXA…](https://explorer.solana.com/tx/2qHiZQXAXhzQq8c4YHAgt1g5fEhaWC91qXj8j9AWeh3gYkqRmpFgZVjzVAs48NewWyxVKDGczSAM1hMm47G2gPnp?cluster=devnet) |
+| 17 | Every funded week reached Ada | **state.** Ada holds 418.686454 USDC = 4 × 18.268978. Ada never held SOL. | – |
+| 18 | The semester ends and closes; rent goes back | **done.** Anyone can close a finished plan; the relayer did. 0.003811 SOL of rent went back to the relayer that paid it (+0.003806 after the fee). | [5qN6oKGb…](https://explorer.solana.com/tx/5qN6oKGbQ4j44vERuMyJ91R8xASh1fFqfJxgXF2QPPeEVKeHvZ7YREgGWShMW8igY4akxEua8FT17LEgfHmTzczf?cluster=devnet) |
+
+**What the run establishes:**
+- 3 independent sponsors with 0 SOL.
+- 4 live market checks, one of them refused.
+- 1 tampered link refused by the API.
+- 3 refusals enforced on chain.
+- The student received nothing until the keeper, started as a separate process, paid weeks 1–2 in one catch-up release, then weeks 3 and 4 on its own. No browser was open, and this script never released anything.
+- The plan closed and its rent was recovered.
+
+**The public demo API, attacked** ([`api-adversarial.json`](docs/results/api-adversarial.json)). All 17 attacks failed:
+- relayer-paid transactions that move SOL, foreign transactions, garbage and oversized payloads;
+- malformed inputs and a fake plan account;
+- links missing or editing the plan's details;
+- a 1,000,000-USDC plan;
+- a stale preview;
+- request flooding, stopped by rate limits.
+
+No secret appears in 59 pages and scripts, and the relayer's balance didn't move.
+
+**Earlier evidence:** a 6-week run with three sponsors ([`devnet-run.json`](docs/results/devnet-run.json), weeks 1–3 paid, not closed) and the Streamflow and Jupiter gates ([`docs/gates`](docs/gates/README.md)).
+
+**Tests:** 10 adversarial program tests in LiteSVM with real 7-day weeks, plus 7 decision-engine tests. Run `make test`. LiteSVM 0.8 can't load SBPF v3, so the suite runs the SBPF v0 build of the same source; the deployed v3 binary is what the devnet runs exercise.
 
 ## Cost of a sponsorship
 
-The first design used Streamflow payment streams. Measured against the real mainnet Streamflow program on a local validator ([`docs/gates`](docs/gates/README.md)), each stream costs 0.2206 SOL that isn't refunded, plus 0.19% of tokens:
-
-| Sponsorship | Streamflow, one stream each | Allot |
+| Sponsorship | Streamflow, one stream each (measured) | Semester Escrow |
 |---|---|---|
 | $10 | ≈ $12.26 (123%) | ≈ $0.02 |
 | $25 | ≈ $12.29 (49%) | ≈ $0.04 |
 | $100 | ≈ $12.43 (12%) | ≈ $0.15 |
 
-Allot adds no account per sponsorship. A plan costs 0.0083 + 0.0020 SOL in rent, returned when it closes. A `fund` uses about 11k compute units.
+A sponsorship adds no account. A plan's rent (schedule plus vault) is returned when it closes.
+
+## Public demo safety
+
+- **Rate limits:** per IP and globally. They're per serverless instance, so the relayer balance floor is the backstop.
+- **A relayer floor of 0.3 SOL,** below which nothing that costs the relayer is built.
+- **Strict validation:** canonical program-owned plans only, the demo mint only, at most 8 weeks per sponsorship and 500 USDC per week.
+- **`/api/submit` sends only transactions the server built and signed,** with every instruction limited to the escrow, token and associated-token programs.
 
 ## Run it
 
 ```bash
 make install
 make test            # program (LiteSVM) + decision engine
-make checks          # live CoinGecko + Jupiter checks (needs COINGECKO_API_KEY in .env)
-make evidence        # a whole semester on devnet with 2-minute weeks
+make checks          # live CoinGecko + Jupiter checks (COINGECKO_API_KEY in .env)
+make lifecycle       # a complete semester on devnet (needs the app running for the tampered-link step)
+make keeper          # run the background keeper
 make dev             # the app on http://localhost:3210
 ```
 
-Keys live in git-ignored `.secrets/` (devnet only). `make web-env` writes `apps/web/.env.local` without printing values.
+**Integrate the protocol without this app:**
+
+```bash
+PAYER_KEYPAIR=~/devnet.json node --import tsx packages/escrow-sdk/examples/lifecycle.ts
+```
+
+It creates a schedule, has two wallets fund it, inspects it, releases it and closes it.
 
 ## Limits, said plainly
 
-- **Devnet only.** Sponsorships settle in test dollars equal to what the live mainnet quote guarantees, because Jupiter has no devnet liquidity. Swap-and-fund in one transaction is proven by mainnet simulation, not by a mainnet transaction.
-- **Not audited.** The devnet upgrade authority is one key (see [SECURITY.md](SECURITY.md)).
-- **Lost wallet, lost unpaid weeks.** Payouts are bound to the student's wallet, and there is no recovery yet.
-- **Off-ramp not included.** Students receive USDC. Turning it into naira needs an exchange or off-ramp app, and the rate they get can differ from CoinGecko's.
-- **Estimates, not promises.** Local-currency amounts move with the exchange rate. Only the USDC amount is fixed.
-- **Sponsors need a Solana wallet** holding a supported asset. Card on-ramps are not built in.
+- **Devnet and test USDC.** Contributions settle in test USDC equal to what the live mainnet check approved. The one-transaction swap-and-prepay is proven by mainnet simulation, not a mainnet transaction.
+- **Not audited, and one upgrade key.** The devnet upgrade authority is a single key; see [SECURITY.md](SECURITY.md).
+- **Lost wallet, lost unpaid weeks.** Payouts are bound to the student's wallet, and there is no recovery path yet.
+- **Cash-out is a hand-off.** Students receive USDC; the app points to naira off-ramps (PAJ Cash, Busha, Yellow Card, Quidax) but doesn't integrate one. The rate a student gets can differ from CoinGecko's.
+- **Estimates, not promises.** Local-currency amounts move with the exchange rate. Only USDC amounts are fixed.
+- **Keeper timing.** The demo's minute-level payouts come from the standalone keeper. The hosted options are best effort: GitHub Actions every ~5 minutes, Vercel Hobby daily.
+- **Not yet tested with users.** A usability kit for a real student and a real sponsor is in [`docs/usability-test.md`](docs/usability-test.md); there are no results yet.

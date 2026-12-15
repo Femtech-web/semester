@@ -1,0 +1,108 @@
+{
+  "at": "2026-12-15T19:57:39.617Z",
+  "app": "http://localhost:3210",
+  "results": [
+    {
+      "attack": "Submit a transaction that moves the relayer's SOL",
+      "expected": "403",
+      "got": "403 Not a Semester transaction",
+      "pass": true
+    },
+    {
+      "attack": "Submit someone else's transaction through the relayer",
+      "expected": "403",
+      "got": "403 Not a Semester transaction",
+      "pass": true
+    },
+    {
+      "attack": "Submit garbage",
+      "expected": "400",
+      "got": "400 Not a transaction",
+      "pass": true
+    },
+    {
+      "attack": "Submit an oversized payload",
+      "expected": "400",
+      "got": "400 Not a transaction",
+      "pass": true
+    },
+    {
+      "attack": "Submit malformed JSON",
+      "expected": "400",
+      "got": "400 Not a transaction",
+      "pass": true
+    },
+    {
+      "attack": "Sponsor with a malformed wallet address",
+      "expected": "400",
+      "got": "400 wallet is not a Solana address",
+      "pass": true
+    },
+    {
+      "attack": "Sponsor 99 weeks at once",
+      "expected": "400",
+      "got": "400 weeks must be a whole number from 1 to 8",
+      "pass": true
+    },
+    {
+      "attack": "Sponsor a negative week",
+      "expected": "400",
+      "got": "400 first week must be a whole number from 0 to 25",
+      "pass": true
+    },
+    {
+      "attack": "Sponsor a 'plan' that's really the relayer's wallet",
+      "expected": "404",
+      "got": "404 That isn't a Semester plan on devnet.",
+      "pass": true
+    },
+    {
+      "attack": "Sponsor without the link's plan details",
+      "expected": "409",
+      "got": "409 This link is missing the plan's details. Ask the student for their original link.",
+      "pass": true
+    },
+    {
+      "attack": "Sponsor through a link renamed to someone else",
+      "expected": "409",
+      "got": "409 This link's details don't match the plan stored on Solana. Sponsorship is blocked.",
+      "pass": true
+    },
+    {
+      "attack": "Create a plan paying 1,000,000 USDC a week",
+      "expected": "400 or 429",
+      "got": "400 The public demo allows up to 500 USDC a week.",
+      "pass": true
+    },
+    {
+      "attack": "Release a plan with nothing due",
+      "expected": "409",
+      "got": "409 Nothing is due yet.",
+      "pass": true
+    },
+    {
+      "attack": "Confirm with a stale preview (approved 3 weeks, market now gives 1)",
+      "expected": "409",
+      "got": "409 The market moved: this now covers 1 week(s), not 3.",
+      "pass": true
+    },
+    {
+      "attack": "Hammer plan creation from one address",
+      "expected": "429",
+      "got": "429 Too many requests from here. Try again in a little while.",
+      "pass": true
+    },
+    {
+      "attack": "Look for the CoinGecko key or any keypair in 59 pages and scripts",
+      "expected": "0 found",
+      "got": "0 found",
+      "pass": true
+    },
+    {
+      "attack": "Relayer balance after every attack",
+      "expected": "unchanged",
+      "got": "0 SOL",
+      "pass": true
+    }
+  ]
+}

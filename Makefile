@@ -1,4 +1,4 @@
-.PHONY: install build-program test test-program test-engine deploy-devnet bootstrap evidence checks web-env dev build-web
+.PHONY: install build-program test test-program test-engine deploy-devnet bootstrap evidence checks web-env dev build-web lifecycle keeper adversarial
 
 install:
 	npm install
@@ -34,3 +34,12 @@ dev: web-env
 
 build-web: web-env
 	npm run build -w semester-web
+
+lifecycle:
+	node --env-file=.env --import tsx scripts/evidence/lifecycle.ts
+
+keeper:
+	node --import tsx scripts/keeper/keeper.ts
+
+adversarial:
+	APP_URL=http://localhost:3210 node --env-file=.env --import tsx scripts/evidence/api-adversarial.ts

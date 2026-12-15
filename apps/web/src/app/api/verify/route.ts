@@ -5,6 +5,7 @@ import { ALLOT_PROGRAM_ID, decodeSchedule } from "semester-escrow";
 import { connection, json } from "@/lib/server";
 import { canonical } from "@/lib/plan";
 import lifecycle from "@/data/lifecycle.json";
+import reduced from "@/data/reduce-settle.json";
 
 export const maxDuration = 60;
 
@@ -98,6 +99,16 @@ async function lifecycleChecks(): Promise<Result[]> {
   return out;
 }
 
+async function reduction(): Promise<Result[]> {
+  const R = reduced as any;
+  if (!R.sig) return [];
+  const t = await getTx(R.sig);
+  if (!t) return [{ group: "A real reduced contribution", label: `${R.symbol}: asked for ${R.wanted} weeks, approved ${R.weeks}`, status: "unverified", detail: "Couldn't fetch the transaction", link: tx(R.sig) }];
+  const d = tokenDelta(t, R.schedule, (lifecycle as any).mint);
+  const ok = !t.meta?.err && Number(d) / 1e6 === R.settledUsdc;
+  return [{ group: "A real reduced contribution", label: `${R.symbol} (no CoinGecko coin page): asked for ${R.wanted} weeks, approved ${R.weeks}`, status: ok ? "verified" : "failed", detail: `Live check: ${R.reasons.join(" ")} Vault received ${Number(d) / 1e6} USDC for exactly ${R.weeks} weeks.`, link: tx(R.sig) }];
+}
+
 async function livePlan(address: string, p: string | null): Promise<Result[]> {
   const g = "The live demo semester";
   const info = await connection.getAccountInfo(new PublicKey(address)).catch(() => null);
@@ -128,7 +139,7 @@ export async function GET(req: Request) {
   const key = plan;
   if (cache && cache.key === key && Date.now() - cache.at < 60_000) return json({ results: cache.results, cached: true });
   const results: Result[] = [];
-  for (const run of [program, lifecycleChecks, () => (plan ? livePlan(plan, p) : Promise.resolve([]))]) {
+  for (const run of [program, lifecycleChecks, reduction, () => (plan ? livePlan(plan, p) : Promise.resolve([]))]) {
     try { results.push(...(await run())); } catch (e) { results.push({ group: "Checks", label: "A group of checks couldn't run", status: "unverified", detail: String(e).slice(0, 120) }); }
   }
   cache = { at: Date.now(), key, results };
