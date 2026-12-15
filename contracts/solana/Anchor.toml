@@ -1,0 +1,16 @@
+[toolchain]
+package_manager = "npm"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+allot = "CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v"
+
+[programs.devnet]
+allot = "CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v"
+
+[provider]
+cluster = "devnet"
+wallet = "../../.secrets/deployer.json"

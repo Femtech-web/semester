@@ -1,0 +1,160 @@
+<!doctype html>
+<!--
+  Source of the hand-drawn diagrams in docs/media/. Open with ?d=<name> to show one, then
+  capture it at its width and height with a device scale of 2 in any headless browser.
+  rough.js adds the sketched look, so every render differs slightly.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Semester diagrams</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #ffffff;
+      }
+      svg {
+        display: block;
+        font-family: 'Kalam', cursive;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const INK = '#1b1b1b';
+      const MUTED = '#5c5c5c';
+      const AMBER = '#f6b24e';
+      const NS = 'http://www.w3.org/2000/svg';
+
+      const diagrams = {
+        'how-it-works': { width: 1400, height: 720, draw: howItWorks },
+        'system-design': { width: 1400, height: 1000, draw: systemDesign },
+      };
+
+      function canvas(width, height) {
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        const background = document.createElementNS(NS, 'rect');
+        Object.entries({ width, height, fill: '#ffffff' }).forEach(([k, v]) => background.setAttribute(k, v));
+        svg.appendChild(background);
+        document.body.appendChild(svg);
+        return { svg, rc: rough.svg(svg) };
+      }
+
+      function text(svg, x, y, value, { size = 22, weight = 400, color = INK, anchor = 'middle' } = {}) {
+        const node = document.createElementNS(NS, 'text');
+        Object.entries({ x, y, 'font-size': size, 'font-weight': weight, fill: color, 'text-anchor': anchor }).forEach(
+          ([k, v]) => node.setAttribute(k, v),
+        );
+        node.textContent = value;
+        svg.appendChild(node);
+      }
+
+      /** A sketched box with a bold title and lighter lines, centred. */
+      function box({ svg, rc }, x, y, w, h, title, lines = [], { fill, dashed = false, titleSize = 28 } = {}) {
+        svg.appendChild(
+          rc.rectangle(x, y, w, h, {
+            stroke: INK,
+            strokeWidth: dashed ? 1.6 : 2.2,
+            roughness: 1.3,
+            fill,
+            fillStyle: 'hachure',
+            hachureGap: 7,
+            fillWeight: 1.6,
+            strokeLineDash: dashed ? [10, 8] : undefined,
+          }),
+        );
+        if (!title) return;
+        const total = titleSize + lines.length * 30;
+        let line = y + h / 2 - total / 2 + titleSize * 0.85;
+        text(svg, x + w / 2, line, title, { size: titleSize, weight: 700 });
+        for (const value of lines) {
+          line += 30;
+          text(svg, x + w / 2, line, value, { size: 20 });
+        }
+      }
+
+      /** A sketched arrow from (x1, y1) to (x2, y2) with an optional label at its middle. */
+      function arrow({ svg, rc }, x1, y1, x2, y2, label, { dx = 0, dy = -12, dashed = false, anchor = 'middle' } = {}) {
+        const options = { stroke: INK, strokeWidth: 2, roughness: 1.1, strokeLineDash: dashed ? [8, 7] : undefined };
+        svg.appendChild(rc.line(x1, y1, x2, y2, options));
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        for (const turn of [-0.45, 0.45]) {
+          svg.appendChild(
+            rc.line(x2, y2, x2 - 18 * Math.cos(angle + turn), y2 - 18 * Math.sin(angle + turn), {
+              ...options,
+              strokeLineDash: undefined,
+            }),
+          );
+        }
+        if (label) text(svg, (x1 + x2) / 2 + dx, (y1 + y2) / 2 + dy, label, { size: 21, color: INK, anchor });
+      }
+
+      function title(svg, value, subtitle) {
+        text(svg, 50, 62, value, { size: 38, weight: 700, anchor: 'start' });
+        if (subtitle) text(svg, 50, 98, subtitle, { size: 22, color: MUTED, anchor: 'start' });
+      }
+
+      function howItWorks(c) {
+        title(c.svg, 'How Semester works', 'Different people prepay different weeks; each week reaches the student on its own.');
+        box(c, 40, 150, 290, 160, 'Aunt · cousin · uncle', ['each holds a different', 'token: USDC, ANT, SOL'], { titleSize: 26 });
+        box(c, 560, 150, 290, 160, 'Contribution check', ['CoinGecko value vs', 'Jupiter sell quote', 'accept · reduce · refuse'], { fill: AMBER, titleSize: 26 });
+        box(c, 1080, 150, 290, 160, 'Allot schedule', ['a week can be bought once', 'no cancel, no refund'], { fill: AMBER, titleSize: 27 });
+        box(c, 1080, 440, 290, 150, 'Tolu, the student', ['holds 0 SOL', 'paid every week'], { fill: AMBER });
+        box(c, 560, 440, 290, 150, 'Anyone, a keeper', ['triggers the release', 'can only pay Tolu']);
+        arrow(c, 334, 230, 554, 230, '1  any token');
+        arrow(c, 854, 230, 1074, 230, '2  swap + prepay');
+        text(c.svg, 964, 268, 'one transaction', { size: 19, color: MUTED });
+        arrow(c, 854, 515, 1074, 515, '3  release');
+        arrow(c, 1225, 314, 1225, 434, 'week starts', { dx: 14, dy: 6, anchor: 'start' });
+        text(c.svg, 40, 650, 'If the market is too thin (more than 2% lost selling it), the check offers fewer weeks or refuses. If two people buy', { size: 21, color: MUTED, anchor: 'start' });
+        text(c.svg, 40, 682, 'the same week, the second transaction fails whole, swap included. Nothing reaches anyone but the student.', { size: 21, color: MUTED, anchor: 'start' });
+      }
+
+      function systemDesign(c) {
+        title(c.svg, 'Semester system design', 'Keys and market checks stay on the server; the money rules live on chain where anyone can check them.');
+        box(c, 40, 130, 560, 780, null, [], { dashed: true });
+        text(c.svg, 60, 168, 'Off-chain', { size: 24, weight: 700, anchor: 'start', color: MUTED });
+        box(c, 760, 130, 600, 780, null, [], { dashed: true });
+        text(c.svg, 780, 168, 'On-chain · Solana', { size: 24, weight: 700, anchor: 'start', color: MUTED });
+        box(c, 70, 190, 500, 130, 'Phone browser', ['student and sponsors sign', 'with a wallet or a test wallet'], { fill: AMBER });
+        box(c, 70, 380, 500, 170, 'Semester server (Next.js)', ['contribution check: CoinGecko + Jupiter', 'builds transactions, relayer pays fees', 'CoinGecko key never leaves it'], { titleSize: 26 });
+        box(c, 70, 610, 230, 140, 'CoinGecko API', ['price, reserves,', 'last trade, NGN'], { titleSize: 24 });
+        box(c, 340, 610, 230, 140, 'Jupiter', ['executable quote', 'guaranteed minimum'], { titleSize: 24 });
+        box(c, 70, 790, 500, 100, 'Anyone', ['/proof · read-schedule example · explorer'], { dashed: true });
+        box(c, 790, 190, 540, 200, 'Allot program', ['create_schedule · fund · release · close', 'no cancel, no refund', 'pays only the recipient'], { fill: AMBER, titleSize: 28 });
+        box(c, 790, 470, 250, 160, 'Schedule PDA', ['weeks funded / paid', 'who funded each', 'plan hash'], { titleSize: 24 });
+        box(c, 1080, 470, 250, 160, 'Vault', ['USDC, owned by', 'the schedule'], { fill: AMBER, titleSize: 26 });
+        box(c, 1080, 710, 250, 150, "Student's account", ['the only place', 'a payout can go'], { fill: AMBER, titleSize: 24 });
+        box(c, 790, 710, 250, 150, 'Jupiter swap', ['same transaction', 'as fund (mainnet)'], { titleSize: 24 });
+        arrow(c, 320, 322, 320, 376, 'plan · check · sign', { dx: 12, dy: 6, anchor: 'start' });
+        arrow(c, 185, 552, 185, 606, null);
+        arrow(c, 455, 552, 455, 606, null);
+        arrow(c, 572, 460, 786, 300, null);
+        text(c.svg, 690, 360, 'signed tx', { size: 21 });
+        arrow(c, 915, 392, 915, 466, null);
+        arrow(c, 1205, 392, 1205, 466, 'holds', { dx: 12, dy: 6, anchor: 'start' });
+        arrow(c, 1205, 632, 1205, 706, 'release', { dx: 12, dy: 6, anchor: 'start' });
+        arrow(c, 1042, 785, 1076, 600, null, { dashed: true });
+        arrow(c, 572, 840, 786, 560, null, { dashed: true });
+        text(c.svg, 640, 735, 're-checks', { size: 21 });
+        text(c.svg, 50, 950, 'The relayer pays fees and rent but can never move a vault: only the program can, and only to the student. Devnet settles in test dollars.', { size: 20, color: MUTED, anchor: 'start' });
+      }
+
+      const wanted = new URLSearchParams(location.search).get('d');
+      document.fonts.load('700 28px Kalam').then(() => {
+        for (const [name, diagram] of Object.entries(diagrams)) {
+          if (wanted && wanted !== name) continue;
+          diagram.draw(canvas(diagram.width, diagram.height));
+        }
+        document.body.dataset.ready = 'true';
+      });
+    </script>
+  </body>
+</html>

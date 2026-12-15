@@ -1,0 +1,211 @@
+{
+  "net": "local",
+  "rpc": "local validator (mainnet program cloned)",
+  "program": "strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m",
+  "weekSeconds": 15,
+  "log": [
+    {
+      "step": "balances_start",
+      "t": 1797290529,
+      "student_sol": 0,
+      "relayer_sol": 5
+    },
+    {
+      "step": "mint",
+      "t": 1797290533,
+      "mint": "6PSjRdrfizXtQphi5JLK2MJZd8nopnT7K5q9CuacQTaF",
+      "weekSeconds": 15
+    },
+    {
+      "step": "create_A_weeks_1_2",
+      "t": 1797290533,
+      "sig": "4mzW2gTX4WNxkE6LRR4zTX3fTfB8rUQwzW3vAoRjsjzC3fXzeWVMmF3TsWa1q9HKM3EKfDVX6uMXa6VDZfmCAHHJ",
+      "stream": "88h9xDhdbnwwNCkRRvPBvdDg3cRbqkUbuTypX9zVkhcR",
+      "sponsor_sol_spent": 0.22470256,
+      "sponsor_tokens_spent": 20.038,
+      "deposited": 20,
+      "streamflowFeePercent": 0.1899999976158142,
+      "streamflowFeeTotal": 0.038,
+      "start": 1797290558,
+      "end": 1797290573,
+      "cancelableBySender": false,
+      "transferableBySender": false,
+      "transferableByRecipient": false
+    },
+    {
+      "step": "create_B_weeks_3_4",
+      "t": 1797290534,
+      "sig": "4m12Yi489CtfLDvjhTU8kDwJVc2irxES35pKm91tDW6qoH83GPGYyeV8XpAidvFGkhmsMsXUYHk7rL1WTmYg5dRX",
+      "stream": "GAHiQq3NCvakxGVgtRwuvMWFj1QQXXLbw7f6dycH7ciT",
+      "sponsor_sol_spent": 0.220624,
+      "sponsor_tokens_spent": 20.038,
+      "deposited": 20,
+      "streamflowFeePercent": 0.1899999976158142,
+      "streamflowFeeTotal": 0.038,
+      "start": 1797290588,
+      "end": 1797290603,
+      "cancelableBySender": false,
+      "transferableBySender": false,
+      "transferableByRecipient": false
+    },
+    {
+      "step": "create_C_week_5",
+      "t": 1797290534,
+      "sig": "GgGqMCMd7iDVxysRb2AyD7o7NLG1RjKuEgJp9XqTuYWXucJHQP4VbkfJCZNy9DhbpVmvNsa9eArqxs6Zvc8wCLr",
+      "stream": "DHw9MJgDDKETvxC6epdCoKT4dDsYPPMxzPpTmoyDcAdb",
+      "sponsor_sol_spent": 0.220624,
+      "sponsor_tokens_spent": 10.05,
+      "deposited": 10,
+      "streamflowFeePercent": 0.5,
+      "streamflowFeeTotal": 0.05,
+      "start": 1797290618,
+      "end": 1797290618,
+      "cancelableBySender": false,
+      "transferableBySender": false,
+      "transferableByRecipient": false
+    },
+    {
+      "step": "rent",
+      "t": 1797290534,
+      "metadata_bytes": 1104,
+      "metadata_rent_sol": 0.21857472,
+      "escrow_bytes": 165,
+      "escrow_rent_sol": 0.00203928,
+      "student_ata_exists": true
+    },
+    {
+      "step": "withdraw_before_semester_start",
+      "t": 1797290534,
+      "outcome": "refused",
+      "msg": "Transaction simulation failed: Error processing Instruction 0: custom program error: 0x74",
+      "logs": [
+        "Program log: ProgramError occurred. Error Code: Custom(116). Error Number: 116. Error Message: Custom program error: 0x74.",
+        "Program strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m failed: custom program error: 0x74"
+      ]
+    },
+    {
+      "step": "sponsor_cancel_noncancelable",
+      "t": 1797290534,
+      "outcome": "refused",
+      "msg": "Transaction simulation failed: Error processing Instruction 0: custom program error: 0x83",
+      "logs": [
+        "Program log: ProgramError occurred. Error Code: Custom(131). Error Number: 131. Error Message: Custom program error: 0x83.",
+        "Program strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m failed: custom program error: 0x83"
+      ]
+    },
+    {
+      "step": "sponsor_reassign_recipient",
+      "t": 1797290534,
+      "outcome": "refused",
+      "msg": "Transaction simulation failed: Error processing Instruction 1: custom program error: 0x67",
+      "logs": [
+        "Program log: ProgramError occurred. Error Code: Custom(103). Error Number: 103. Error Message: Custom program error: 0x67.",
+        "Program strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m failed: custom program error: 0x67"
+      ]
+    },
+    {
+      "step": "student_transfer_stream",
+      "t": 1797290534,
+      "outcome": "refused",
+      "msg": "Transaction simulation failed: Error processing Instruction 1: custom program error: 0x67",
+      "logs": [
+        "Program log: ProgramError occurred. Error Code: Custom(103). Error Number: 103. Error Message: Custom program error: 0x67.",
+        "Program strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m failed: custom program error: 0x67"
+      ]
+    },
+    {
+      "step": "withdraw_week1_student_signs_relayer_pays",
+      "t": 1797290560,
+      "sig": "2pzbAydUbA6DbgMjPZEAC4SG2coCbsFDGoZZWxRCBAp1KUWRX758GHYCvuBDDcYxtskq1irC4Zc4kwVDJkQqkav9",
+      "student_tokens": 10,
+      "student_sol": 0
+    },
+    {
+      "step": "duplicate_withdraw_same_week",
+      "t": 1797290560,
+      "outcome": "refused",
+      "msg": "Transaction simulation failed: Error processing Instruction 0: custom program error: 0x74",
+      "logs": [
+        "Program log: ProgramError occurred. Error Code: Custom(116). Error Number: 116. Error Message: Custom program error: 0x74.",
+        "Program strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m failed: custom program error: 0x74"
+      ]
+    },
+    {
+      "step": "withdraw_future_block_B",
+      "t": 1797290560,
+      "outcome": "refused",
+      "msg": "Transaction simulation failed: Error processing Instruction 0: custom program error: 0x74",
+      "logs": [
+        "Program log: ProgramError occurred. Error Code: Custom(116). Error Number: 116. Error Message: Custom program error: 0x74.",
+        "Program strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m failed: custom program error: 0x74"
+      ]
+    },
+    {
+      "step": "third_party_withdraw_A",
+      "t": 1797290560,
+      "outcome": "refused",
+      "msg": "Simulation failed. \nMessage: Transaction simulation failed: Error processing Instruction 0: invalid account data for instruction. \nLogs: \n[\n  \"Program strmRqUCo"
+    },
+    {
+      "step": "catch_up_after_missed_weeks",
+      "t": 1797290605,
+      "sigA": "5ShKxJtDJUfesWKp2Gqh6GQvFqASwqLycVzuc9RH7eS9GMAdC2pGfcEGnonuzB8BG3bXomk5VA8J1YkkC3DjHfqj",
+      "sigB": "4TUvXaTSUPJLsLeibbTG5SfohN64dockLeZNPGCSNTtqYw3Em7kwBxN9CPU1QRigbno6W4ijGpQXffTFm2225ud3",
+      "student_tokens": 40,
+      "expected": 40
+    },
+    {
+      "step": "withdraw_week5",
+      "t": 1797290620,
+      "sig": "5wKn2kKaeJ9899cVZ2iigxJNg5FjBBsQGJmt3BSVx1pJTUNLN5Jij37DnK8CgvkDuyxBBBCNSNDq4VejLG5xE5nD",
+      "student_tokens": 50,
+      "expected": 50
+    },
+    {
+      "step": "final_A_weeks_1_2",
+      "t": 1797290620,
+      "metadata_exists": true,
+      "metadata_lamports": 218574720,
+      "withdrawn": 20,
+      "closed": true
+    },
+    {
+      "step": "final_B_weeks_3_4",
+      "t": 1797290620,
+      "metadata_exists": true,
+      "metadata_lamports": 218574720,
+      "withdrawn": 20,
+      "closed": true
+    },
+    {
+      "step": "final_C_week_5",
+      "t": 1797290620,
+      "metadata_exists": true,
+      "metadata_lamports": 218574720,
+      "withdrawn": 10,
+      "closed": true
+    },
+    {
+      "step": "sponsor_sol_end_A",
+      "t": 1797290620,
+      "sol": 4.77529744
+    },
+    {
+      "step": "sponsor_sol_end_B",
+      "t": 1797290620,
+      "sol": 4.779376
+    },
+    {
+      "step": "sponsor_sol_end_C",
+      "t": 1797290620,
+      "sol": 4.779376
+    },
+    {
+      "step": "cancel_probe_cancelable_stream",
+      "t": 1797290642,
+      "sig": "23PBtR1oRwv91rViRHA7Aa88NcMERTtDMQKjDhT17bMQMeF5WkbjmJr4Y2LJJCCuUKEeA1dRVQDAtzPhcDrD4tso",
+      "student_received_on_cancel": 20,
+      "note": "vested part goes to student, unvested back to sponsor"
+    }
+  ]
+}

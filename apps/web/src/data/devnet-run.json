@@ -1,0 +1,116 @@
+{
+  "at": "2026-12-15T18:49:50.068Z",
+  "schedule": "CrdKaSid1tSXycLSvVghE8ggC9pYaaQRnq87WGCjjBou",
+  "plan": {
+    "v": 1,
+    "name": "Tolu",
+    "currency": "ngn",
+    "weeklyLocal": 25000,
+    "rate": 1378.63,
+    "weeks": 6,
+    "start": 1797360344,
+    "weekSecs": 120
+  },
+  "steps": [
+    {
+      "title": "Tolu creates a 6-week semester",
+      "detail": "₦25,000 a week = 18.133945 USDC at ₦1378.63 per USDC (CoinGecko). Tolu signs; the relayer pays rent and fees. Tolu holds 0 SOL.",
+      "sig": "5LvrSwm129agQbhyBmFiwY3cP8Qu1He3p7eYDe38eb11BFtXRaUDEMXaPjq5PuMasmU3fxheEcRX6eKLjDX3Z21B",
+      "ok": true,
+      "kind": "real"
+    },
+    {
+      "title": "Aunt Ngozi checks 2 week(s) in USDC",
+      "detail": "USDC: USDC goes straight in. No swap, no market cost. Covers 2 week(s).",
+      "ok": true,
+      "kind": "check"
+    },
+    {
+      "title": "Aunt Ngozi prepays weeks 1–2",
+      "detail": "Settled on devnet in test dollars: exactly 36.26789 USDC, the amount the live USDC quote guarantees. Aunt Ngozi holds 0 SOL.",
+      "sig": "2i996vg9Yxd1PywXEFMuohnGjB394VSQqeD7UYz571U2m5WD3q8uZb13Cgc5nCxRsm42A8YZRBNXgog2TGWZtELH",
+      "ok": true,
+      "kind": "real"
+    },
+    {
+      "title": "Cousin Dayo checks 2 week(s) in ANT (no CoinGecko coin page)",
+      "detail": "ANT (no CoinGecko coin page): Selling it returns $36.64 against a CoinGecko value of $36.52: a -0.33% market cost. Covers 2 week(s).",
+      "ok": true,
+      "kind": "check"
+    },
+    {
+      "title": "Cousin Dayo prepays weeks 3–4",
+      "detail": "Settled on devnet in test dollars: exactly 36.26789 USDC, the amount the live ANT (no CoinGecko coin page) quote guarantees. Cousin Dayo holds 0 SOL.",
+      "sig": "2kg8jsSbX6K4mLW9HCopKZS9pELVGaBhi5SvRfREjwotkjWNsRGSZuPLTpkkXFGxjw26DihzFr5sqk61sW5pFg5",
+      "ok": true,
+      "kind": "real"
+    },
+    {
+      "title": "Uncle Femi checks 1 week(s) in 3xvLSH…",
+      "detail": "Even one week ($18.13) would sell at a 8.0% loss against CoinGecko's price. The market is too thin to turn this token into a reliable allowance.",
+      "ok": false,
+      "kind": "refusal"
+    },
+    {
+      "title": "Uncle Femi checks 1 week(s) in SOL",
+      "detail": "SOL: Selling it returns $18.24 against a CoinGecko value of $18.32: a 0.41% market cost. Covers 1 week(s).",
+      "ok": true,
+      "kind": "check"
+    },
+    {
+      "title": "Uncle Femi prepays week 5",
+      "detail": "Settled on devnet in test dollars: exactly 18.133945 USDC, the amount the live SOL quote guarantees. Uncle Femi holds 0 SOL.",
+      "sig": "5Xih8tAeGt7pjnipmzLwD6BL8nFUycdie8P3BqnQkQ9gwtFMrqGRR74UfGMnJcFYMhEu7icxNq62kwX7sMY8yaSo",
+      "ok": true,
+      "kind": "real"
+    },
+    {
+      "title": "A second sponsor tries to buy week 3 again",
+      "detail": "Refused by the program (AlreadyFunded). Nothing moved.",
+      "sig": "31kxFyAjJMQEEBgMA7CSXN7RBvVauBFDJzXTnurnfboknJ8MsRuHroXCfLVKvJAhc4mp2vqpAVJ3ijUzcDvChzoC",
+      "ok": true,
+      "kind": "refusal"
+    },
+    {
+      "title": "A payout is attempted before the semester starts",
+      "detail": "Refused (NothingDue).",
+      "sig": "2vyy4TpYiM3YfY3L7bgTHxkoiC8xgHwJDxw2skgcVhxxmcCxxX9dP85FmyqYkdJdP3j9L5J3cFZAorYrrAYkC4mV",
+      "ok": true,
+      "kind": "refusal"
+    },
+    {
+      "title": "Someone tries to pay week 1 to a sponsor's account",
+      "detail": "Refused (WrongRecipientAccount). Payouts only go to Tolu. Target was BnoJjs3C….",
+      "sig": "tiUQgQwFiLojSb4RSseq2MGFMR7npXbj8e8sUcCWzJGi6iLmgmQSZQ1NXdxJpcQzU7A4zNFX5XCvn8ENcWDbcfM",
+      "ok": true,
+      "kind": "refusal"
+    },
+    {
+      "title": "Week 1 starts and pays out",
+      "detail": "Anyone can trigger this; the relayer did. Tolu now holds 18.133945 USDC and still 0 SOL.",
+      "sig": "2keBLxfzE9kkGyGNPjteHtACNxhM6sy8Dm7fR3wvgnRubwCSFjsuRfJR4fvPSW2kqiCQCnwmrYUyiJYSemLmecdL",
+      "ok": true,
+      "kind": "real"
+    },
+    {
+      "title": "Week 1 is requested again",
+      "detail": "Refused (NothingDue). No week pays twice.",
+      "sig": "MkNS5AZahyCcKbDoDvrxJWUNqbxpvRNG85QSwwvvLGhjj8sSKsnhgUsQ31TDUDEALNdkZAdXHU5yVysdaP1mYyW",
+      "ok": true,
+      "kind": "refusal"
+    },
+    {
+      "title": "Nobody claimed week 2; week 3 starts",
+      "detail": "One release pays both. Tolu now holds 54.401835 USDC.",
+      "sig": "2R54X3vNFbQbWD4EeDML5g6RMwd43VLycAtqgGSpaDSeGyKsaoJmEGAXEaaEgtRhS9vHTQhXJeThpbRkttR7Di4M",
+      "ok": true,
+      "kind": "real"
+    },
+    {
+      "title": "Where the semester stands",
+      "detail": "5 of 6 weeks prepaid by 3 people. Paid 54.401835 USDC; 36.26789 USDC waiting in the vault (vault holds 36.26789); week 6 still open.",
+      "ok": true,
+      "kind": "check"
+    }
+  ]
+}

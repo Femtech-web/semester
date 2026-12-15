@@ -1,0 +1,809 @@
+{
+  "at": "2026-12-15T00:21:44.469Z",
+  "plan": {
+    "weeklyNgn": 25000,
+    "usdcInNgn": 1368.62,
+    "rateUpdatedAt": 1797294073,
+    "weeklyUsdc": 18.266576,
+    "weeklyNgnEstimate": 25000.00124512
+  },
+  "rule": {
+    "maxMarketCostPct": 2,
+    "maxTradeAgeHours": 24,
+    "slippageBps": 50
+  },
+  "rows": [
+    {
+      "token": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "coinGeckoCoinId": null,
+      "verdict": "accept",
+      "weeksFunded": 2,
+      "wanted": 2,
+      "marketCostPct": 0,
+      "referenceUsd": 36.53,
+      "expectedUsdc": 36.533152,
+      "guaranteedUsdc": 36.533152,
+      "reserveUsd": null,
+      "volume24hUsd": null,
+      "lastTradeMinutesAgo": null,
+      "route": null,
+      "quoteSlot": null,
+      "reasons": [
+        "USDC goes straight in. No swap, no market cost."
+      ],
+      "market": null,
+      "quote": null
+    },
+    {
+      "token": "SOL",
+      "mint": "So11111111111111111111111111111111111111112",
+      "coinGeckoCoinId": "wrapped-solana",
+      "verdict": "accept",
+      "weeksFunded": 2,
+      "wanted": 2,
+      "marketCostPct": 0.264,
+      "referenceUsd": 36.85,
+      "expectedUsdc": 36.7535,
+      "guaranteedUsdc": 36.569733,
+      "reserveUsd": 15645045712,
+      "volume24hUsd": 1698122534,
+      "lastTradeMinutesAgo": 15,
+      "route": "Scorch",
+      "quoteSlot": 481606560,
+      "reasons": [
+        "Selling it returns $36.75 against a CoinGecko value of $36.85: a 0.26% market cost."
+      ],
+      "market": {
+        "priceUsd": 55.829125018407744,
+        "reserveUsd": 15645045711.75314,
+        "volume24hUsd": 1698122534.13905,
+        "lastTradeAt": 1797293170,
+        "coinId": "wrapped-solana",
+        "symbol": "SOL",
+        "decimals": 9,
+        "topPool": {
+          "address": "7Bqxw8DRkHJc1iGcxbXJFqH9NPtJABetRSFQJsPEYaJp",
+          "dex": "raydium-clmm",
+          "reserveUsd": 1629288715.5733,
+          "trades24h": 267
+        },
+        "fetchedAt": 1797294091
+      },
+      "quote": {
+        "inAmount": "660064759",
+        "outAmount": "36753500",
+        "minOut": "36569733",
+        "priceImpactPct": 0.010434008801450049,
+        "route": "Scorch",
+        "raw": {
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "660064759",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outAmount": "36753500",
+          "otherAmountThreshold": "36569733",
+          "swapMode": "ExactIn",
+          "slippageBps": 50,
+          "platformFee": null,
+          "priceImpactPct": "0.0001043400880145004747927972",
+          "routePlan": [
+            {
+              "swapInfo": {
+                "ammKey": "FnhxUP3dcQbypCUmGWw55ijxPBxifPT558UQSCYDfcCU",
+                "label": "Scorch",
+                "inputMint": "So11111111111111111111111111111111111111112",
+                "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "inAmount": "660064759",
+                "outAmount": "36753500",
+                "updateContextSlot": "481606560"
+              },
+              "percent": 100,
+              "bps": null
+            }
+          ],
+          "contextSlot": 481606560,
+          "timeTaken": 0.001108704,
+          "swapUsdValue": "36.7471256847473349514563",
+          "mostReliableAmmsQuoteReport": {
+            "info": {
+              "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "36751422",
+              "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "36747748"
+            }
+          },
+          "longtailMarketQuoteReport": null,
+          "useIncurredSlippageForQuoting": null,
+          "useRewards": null,
+          "loadedLongtailToken": false,
+          "instructionVersion": null,
+          "transactionVersion": 0
+        }
+      }
+    },
+    {
+      "token": "BONK",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "coinGeckoCoinId": "bonk",
+      "verdict": "accept",
+      "weeksFunded": 2,
+      "wanted": 2,
+      "marketCostPct": 0.254,
+      "referenceUsd": 36.85,
+      "expectedUsdc": 36.7535,
+      "guaranteedUsdc": 36.569733,
+      "reserveUsd": 1253058,
+      "volume24hUsd": 257993,
+      "lastTradeMinutesAgo": 3,
+      "route": "Scorch",
+      "quoteSlot": 481606564,
+      "reasons": [
+        "Selling it returns $36.75 against a CoinGecko value of $36.85: a 0.25% market cost."
+      ],
+      "market": {
+        "priceUsd": 0.0000017919316889014554,
+        "reserveUsd": 1253058.233731941,
+        "volume24hUsd": 257993.265541093,
+        "lastTradeAt": 1797293932,
+        "coinId": "bonk",
+        "symbol": "Bonk",
+        "decimals": 5,
+        "topPool": {
+          "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+          "dex": "orca",
+          "reserveUsd": 173439.8859,
+          "trades24h": 7675
+        },
+        "fetchedAt": 1797294093
+      },
+      "quote": {
+        "inAmount": "2056282865461",
+        "outAmount": "36753500",
+        "minOut": "36569733",
+        "priceImpactPct": 0.04786736023192963,
+        "route": "Scorch",
+        "raw": {
+          "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "inAmount": "2056282865461",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outAmount": "36753500",
+          "otherAmountThreshold": "36569733",
+          "swapMode": "ExactIn",
+          "slippageBps": 50,
+          "platformFee": null,
+          "priceImpactPct": "0.0004786736023192963227945142",
+          "routePlan": [
+            {
+              "swapInfo": {
+                "ammKey": "5ZWCKP2E8LqTUmo98xhq1YELjcqvxpNsv4xfzVbKGswc",
+                "label": "Scorch",
+                "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+                "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "inAmount": "2056282865461",
+                "outAmount": "36753500",
+                "updateContextSlot": "481606564"
+              },
+              "percent": 100,
+              "bps": null
+            }
+          ],
+          "contextSlot": 481606564,
+          "timeTaken": 0.004256087,
+          "swapUsdValue": "36.7432914864191085035",
+          "mostReliableAmmsQuoteReport": {
+            "info": {
+              "8B8KYcFPMjZyDtJ1BENsqhW3fEmMrB4ekoEQJiM6z3SC": "TesseraV has been paused...",
+              "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "36750046"
+            }
+          },
+          "longtailMarketQuoteReport": null,
+          "useIncurredSlippageForQuoting": null,
+          "useRewards": null,
+          "loadedLongtailToken": false,
+          "instructionVersion": null,
+          "transactionVersion": 0
+        }
+      }
+    },
+    {
+      "token": "JUP",
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "coinGeckoCoinId": "jupiter-exchange-solana",
+      "verdict": "accept",
+      "weeksFunded": 2,
+      "wanted": 2,
+      "marketCostPct": 0.624,
+      "referenceUsd": 36.98,
+      "expectedUsdc": 36.75342,
+      "guaranteedUsdc": 36.569653,
+      "reserveUsd": 3048834,
+      "volume24hUsd": 2117844,
+      "lastTradeMinutesAgo": 4,
+      "route": "Whirlpool > Meteora DLMM > BisonFi",
+      "quoteSlot": 481606569,
+      "reasons": [
+        "Selling it returns $36.75 against a CoinGecko value of $36.98: a 0.62% market cost."
+      ],
+      "market": {
+        "priceUsd": 0.18405337598332913,
+        "reserveUsd": 3048834.096572422,
+        "volume24hUsd": 2117844.18555433,
+        "lastTradeAt": 1797293863,
+        "coinId": "jupiter-exchange-solana",
+        "symbol": "JUP",
+        "decimals": 6,
+        "topPool": {
+          "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+          "dex": "meteora",
+          "reserveUsd": 1284402.3204,
+          "trades24h": 863
+        },
+        "fetchedAt": 1797294094
+      },
+      "quote": {
+        "inAmount": "200942356",
+        "outAmount": "36753420",
+        "minOut": "36569653",
+        "priceImpactPct": 0.016240509076281207,
+        "route": "Whirlpool > Meteora DLMM > BisonFi",
+        "raw": {
+          "inputMint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "inAmount": "200942356",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outAmount": "36753420",
+          "otherAmountThreshold": "36569653",
+          "swapMode": "ExactIn",
+          "slippageBps": 50,
+          "platformFee": null,
+          "priceImpactPct": "0.0001624050907628120749625357",
+          "routePlan": [
+            {
+              "swapInfo": {
+                "ammKey": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+                "label": "Whirlpool",
+                "inputMint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+                "outputMint": "So11111111111111111111111111111111111111112",
+                "inAmount": "200942356",
+                "outAmount": "660025405",
+                "updateContextSlot": "481606562"
+              },
+              "percent": 100,
+              "bps": null
+            },
+            {
+              "swapInfo": {
+                "ammKey": "Hz1EtXTGaFEtAWRgRNpDMFV6vnSZtQUY9UqmdM6vfKSS",
+                "label": "Meteora DLMM",
+                "inputMint": "So11111111111111111111111111111111111111112",
+                "outputMint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+                "inAmount": "660025405",
+                "outAmount": "80569",
+                "updateContextSlot": "481606562"
+              },
+              "percent": 100,
+              "bps": null
+            },
+            {
+              "swapInfo": {
+                "ammKey": "2vPjbPRnz7V1SLGr56CmLLc7JspzfSfccWp3Th5KbrMJ",
+                "label": "BisonFi",
+                "inputMint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+                "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "inAmount": "80569",
+                "outAmount": "36753420",
+                "updateContextSlot": "481606569"
+              },
+              "percent": 100,
+              "bps": null
+            }
+          ],
+          "contextSlot": 481606569,
+          "timeTaken": 0.00518045,
+          "swapUsdValue": "36.74321150863960686342",
+          "mostReliableAmmsQuoteReport": {
+            "info": {
+              "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "36748943",
+              "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg": "657432099",
+              "HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM": "36738013",
+              "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "36747991"
+            }
+          },
+          "longtailMarketQuoteReport": null,
+          "useIncurredSlippageForQuoting": null,
+          "useRewards": null,
+          "loadedLongtailToken": false,
+          "instructionVersion": null,
+          "transactionVersion": 0
+        }
+      }
+    },
+    {
+      "token": "ANT",
+      "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+      "coinGeckoCoinId": null,
+      "verdict": "accept",
+      "weeksFunded": 2,
+      "wanted": 2,
+      "marketCostPct": 0.185,
+      "referenceUsd": 36.79,
+      "expectedUsdc": 36.72098,
+      "guaranteedUsdc": 36.537376,
+      "reserveUsd": 2504432,
+      "volume24hUsd": 28598572,
+      "lastTradeMinutesAgo": 3,
+      "route": "Meteora DLMM",
+      "quoteSlot": 481606572,
+      "reasons": [
+        "Selling it returns $36.72 against a CoinGecko value of $36.79: a 0.18% market cost."
+      ],
+      "market": {
+        "priceUsd": 125.27498224398356,
+        "reserveUsd": 2504431.8043985576,
+        "volume24hUsd": 28598572.4927406,
+        "lastTradeAt": 1797293908,
+        "coinId": null,
+        "symbol": "ANT",
+        "decimals": 6,
+        "topPool": {
+          "address": "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+          "dex": "raydium-clmm",
+          "reserveUsd": 3155584.2195,
+          "trades24h": 17364
+        },
+        "fetchedAt": 1797294095
+      },
+      "quote": {
+        "inAmount": "293666",
+        "outAmount": "36720980",
+        "minOut": "36537376",
+        "priceImpactPct": 0,
+        "route": "Meteora DLMM",
+        "raw": {
+          "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+          "inAmount": "293666",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outAmount": "36720980",
+          "otherAmountThreshold": "36537376",
+          "swapMode": "ExactIn",
+          "slippageBps": 50,
+          "platformFee": null,
+          "priceImpactPct": "0",
+          "routePlan": [
+            {
+              "swapInfo": {
+                "ammKey": "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+                "label": "Meteora DLMM",
+                "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+                "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "inAmount": "293666",
+                "outAmount": "36720980",
+                "updateContextSlot": "481606505"
+              },
+              "percent": 100,
+              "bps": null
+            }
+          ],
+          "contextSlot": 481606572,
+          "timeTaken": 0.004803021,
+          "swapUsdValue": "36.71078051905169181098",
+          "mostReliableAmmsQuoteReport": {
+            "info": {
+              "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "35994714",
+              "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1": "36686530"
+            }
+          },
+          "longtailMarketQuoteReport": null,
+          "useIncurredSlippageForQuoting": null,
+          "useRewards": null,
+          "loadedLongtailToken": false,
+          "instructionVersion": null,
+          "transactionVersion": 0,
+          "additionalIntermediateTokens": [
+            "CvLi8Z9Wy3GjRU68CfFEiDSoYWBj37S3WzHK1ECav8gT",
+            "9XGAm6A9nSpmmdioDzMBtjffRDEMFYEpM3DF4i4Zpump",
+            "BSuoPpEExS8zdKuHMgdyRLX2XnnEGPfbYXPy4bQSpump"
+          ]
+        }
+      }
+    },
+    {
+      "token": "Thingy-Bob",
+      "mint": "6mXN3YhqfUsAjTzTxz1zfgF7CRE1U1aDMrpRoSuppump",
+      "coinGeckoCoinId": null,
+      "verdict": "refuse",
+      "weeksFunded": 0,
+      "wanted": 2,
+      "marketCostPct": 0,
+      "referenceUsd": 0,
+      "expectedUsdc": 0,
+      "guaranteedUsdc": 0,
+      "reserveUsd": 1624,
+      "volume24hUsd": 55047,
+      "lastTradeMinutesAgo": 16,
+      "route": null,
+      "quoteSlot": null,
+      "reasons": [
+        "No route can sell enough of this token to fund a single week."
+      ],
+      "market": {
+        "priceUsd": 0.0000018658623222556707,
+        "reserveUsd": 1624.2046388989027,
+        "volume24hUsd": 55046.5885010056,
+        "lastTradeAt": 1797293121,
+        "coinId": null,
+        "symbol": "Thingy-Bob",
+        "decimals": 6,
+        "topPool": {
+          "address": "fcFuDbQbwhutoHh9s7Vo4qwV7g75eGpbzBDswXzuYKs",
+          "dex": "pumpswap",
+          "reserveUsd": 2932.443,
+          "trades24h": 2378
+        },
+        "fetchedAt": 1797294095
+      },
+      "quote": null
+    },
+    {
+      "token": "LEAVING",
+      "mint": "7pkgiJUXNiekEu3TVrjWfTWaPPkrxf7KVMysYWqQpump",
+      "coinGeckoCoinId": null,
+      "verdict": "refuse",
+      "weeksFunded": 0,
+      "wanted": 2,
+      "marketCostPct": 0,
+      "referenceUsd": 0,
+      "expectedUsdc": 0,
+      "guaranteedUsdc": 0,
+      "reserveUsd": 1245,
+      "volume24hUsd": 54499,
+      "lastTradeMinutesAgo": 7,
+      "route": null,
+      "quoteSlot": null,
+      "reasons": [
+        "No route can sell enough of this token to fund a single week."
+      ],
+      "market": {
+        "priceUsd": 0.0000015284121962151117,
+        "reserveUsd": 1245.2554021858912,
+        "volume24hUsd": 54499.4312919421,
+        "lastTradeAt": 1797293651,
+        "coinId": null,
+        "symbol": "LEAVING",
+        "decimals": 6,
+        "topPool": {
+          "address": "AFnSoF2RFDJqwnVYWqAyFr7QVykbYtfiUtygNwWxn1qs",
+          "dex": "pumpswap",
+          "reserveUsd": 1587.0167,
+          "trades24h": 1728
+        },
+        "fetchedAt": 1797294097
+      },
+      "quote": null
+    },
+    {
+      "token": "CHILL",
+      "mint": "4u93k9znEoh3fwwwfXCLXPnZ1urUyBx8AfWmsECTpump",
+      "coinGeckoCoinId": null,
+      "verdict": "refuse",
+      "weeksFunded": 0,
+      "wanted": 2,
+      "marketCostPct": 0,
+      "referenceUsd": 0,
+      "expectedUsdc": 0,
+      "guaranteedUsdc": 0,
+      "reserveUsd": 1394,
+      "volume24hUsd": 46594,
+      "lastTradeMinutesAgo": 557,
+      "route": null,
+      "quoteSlot": null,
+      "reasons": [
+        "No route can sell enough of this token to fund a single week."
+      ],
+      "market": {
+        "priceUsd": 0.000001484454788012658,
+        "reserveUsd": 1393.9820853899398,
+        "volume24hUsd": 46594.3906618471,
+        "lastTradeAt": 1797260685,
+        "coinId": null,
+        "symbol": "CHILL",
+        "decimals": 6,
+        "topPool": {
+          "address": "H9Hnb2Ay7aGizoJTdFZJbYTvuVmMnyvAzHh6jRDAWJ33",
+          "dex": "raydium",
+          "reserveUsd": 2636.5143,
+          "trades24h": 770
+        },
+        "fetchedAt": 1797294098
+      },
+      "quote": null
+    },
+    {
+      "token": "ANTHRP",
+      "mint": "Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw",
+      "coinGeckoCoinId": "anthropic-prestocks-2",
+      "verdict": "accept",
+      "weeksFunded": 2,
+      "wanted": 2,
+      "marketCostPct": 1.423,
+      "referenceUsd": 37.28,
+      "expectedUsdc": 36.754082,
+      "guaranteedUsdc": 36.570312,
+      "reserveUsd": 2364678,
+      "volume24hUsd": 1819752,
+      "lastTradeMinutesAgo": 3,
+      "route": "Raydium CLMM > Meteora DLMM",
+      "quoteSlot": 481606600,
+      "reasons": [
+        "Selling it returns $36.75 against a CoinGecko value of $37.28: a 1.42% market cost."
+      ],
+      "market": {
+        "priceUsd": 909.6723145871773,
+        "reserveUsd": 2364677.6587486467,
+        "volume24hUsd": 1819751.54100428,
+        "lastTradeAt": 1797293928,
+        "coinId": "anthropic-prestocks-2",
+        "symbol": "ANTHRP",
+        "decimals": 9,
+        "topPool": {
+          "address": "FVGTd1d9B14Pru6siQvPaHtAp1qmDKjthZgK6aBoU5r9",
+          "dex": "raydium",
+          "reserveUsd": 125933.6348,
+          "trades24h": 11041
+        },
+        "fetchedAt": 1797294100
+      },
+      "quote": {
+        "inAmount": "40987019",
+        "outAmount": "36754082",
+        "minOut": "36570312",
+        "priceImpactPct": 1.6932663965483916,
+        "route": "Raydium CLMM > Meteora DLMM",
+        "raw": {
+          "inputMint": "Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw",
+          "inAmount": "40987019",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outAmount": "36754082",
+          "otherAmountThreshold": "36570312",
+          "swapMode": "ExactIn",
+          "slippageBps": 50,
+          "platformFee": null,
+          "priceImpactPct": "0.0169326639654839146220159956",
+          "routePlan": [
+            {
+              "swapInfo": {
+                "ammKey": "2HmUEB8WXgoC797RPh97the6tnJcpp7kHxpQjZRFTdkv",
+                "label": "Raydium CLMM",
+                "inputMint": "Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw",
+                "outputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+                "inAmount": "40987019",
+                "outAmount": "293909",
+                "updateContextSlot": "481606600"
+              },
+              "percent": 100,
+              "bps": null
+            },
+            {
+              "swapInfo": {
+                "ammKey": "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+                "label": "Meteora DLMM",
+                "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+                "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "inAmount": "293909",
+                "outAmount": "36754082",
+                "updateContextSlot": "481606600"
+              },
+              "percent": 100,
+              "bps": null
+            }
+          ],
+          "contextSlot": 481606600,
+          "timeTaken": 0.00240377,
+          "swapUsdValue": "36.743873324764982935082",
+          "mostReliableAmmsQuoteReport": {
+            "info": {
+              "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1": "36716963",
+              "EZyszDEx1LZDt7TsSFV8xdPi49sDKC3mdfv2MVMEQLtU": "648046485",
+              "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "36311194"
+            }
+          },
+          "longtailMarketQuoteReport": null,
+          "useIncurredSlippageForQuoting": null,
+          "useRewards": null,
+          "loadedLongtailToken": false,
+          "instructionVersion": null,
+          "transactionVersion": 0,
+          "additionalIntermediateTokens": [
+            "4B8CdHPZ8ng1CtMP2Jk2W8wGAwJ5nJnap1deVsz2pump",
+            "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+            "2s9ycNwMgVCB4SWtXmTu14w1ospd88MVYZdHLVEHLdVC"
+          ]
+        }
+      }
+    },
+    {
+      "token": "RBLX",
+      "mint": "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE",
+      "coinGeckoCoinId": "roblox-backpack-securities",
+      "verdict": "accept",
+      "weeksFunded": 2,
+      "wanted": 2,
+      "marketCostPct": 0.661,
+      "referenceUsd": 37,
+      "expectedUsdc": 36.753319,
+      "guaranteedUsdc": 36.569553,
+      "reserveUsd": 146941,
+      "volume24hUsd": 910842,
+      "lastTradeMinutesAgo": 5,
+      "route": "Raydium CLMM > Meteora DLMM Pro",
+      "quoteSlot": 481606605,
+      "reasons": [
+        "Selling it returns $36.75 against a CoinGecko value of $37.00: a 0.66% market cost."
+      ],
+      "market": {
+        "priceUsd": 69.4871539288846,
+        "reserveUsd": 146940.8596330547,
+        "volume24hUsd": 910841.845244167,
+        "lastTradeAt": 1797293784,
+        "coinId": "roblox-backpack-securities",
+        "symbol": "RBLX",
+        "decimals": 6,
+        "topPool": {
+          "address": "9uSc8XrFbKJBcFpcsNXaWJ4vu6YYDUVf8cQTsJJ8u5Wd",
+          "dex": "orca",
+          "reserveUsd": 98579.6628,
+          "trades24h": 3763
+        },
+        "fetchedAt": 1797294101
+      },
+      "quote": {
+        "inAmount": "532444",
+        "outAmount": "36753319",
+        "minOut": "36569553",
+        "priceImpactPct": 0.4145740117450256,
+        "route": "Raydium CLMM > Meteora DLMM Pro",
+        "raw": {
+          "inputMint": "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE",
+          "inAmount": "532444",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outAmount": "36753319",
+          "otherAmountThreshold": "36569553",
+          "swapMode": "ExactIn",
+          "slippageBps": 50,
+          "platformFee": null,
+          "priceImpactPct": "0.0041457401174502558991498223",
+          "routePlan": [
+            {
+              "swapInfo": {
+                "ammKey": "7DF8soLq55dX77YJEbr2tAzHqNZ745Fo94zCtqfeYoRJ",
+                "label": "Raydium CLMM",
+                "inputMint": "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE",
+                "outputMint": "So11111111111111111111111111111111111111112",
+                "inAmount": "532444",
+                "outAmount": "660095338",
+                "updateContextSlot": "481606566"
+              },
+              "percent": 100,
+              "bps": null
+            },
+            {
+              "swapInfo": {
+                "ammKey": "FxEEDEhEJ6cjgJ6Qz32FhSWRnfXYkXTUnkA1KHjH3DtA",
+                "label": "Meteora DLMM Pro",
+                "inputMint": "So11111111111111111111111111111111111111112",
+                "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "inAmount": "660095338",
+                "outAmount": "36753319",
+                "updateContextSlot": "481606605"
+              },
+              "percent": 100,
+              "bps": null
+            }
+          ],
+          "contextSlot": 481606605,
+          "timeTaken": 0.002300911,
+          "swapUsdValue": "36.743110536692986042819",
+          "mostReliableAmmsQuoteReport": {
+            "info": {
+              "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "36713258",
+              "9uSc8XrFbKJBcFpcsNXaWJ4vu6YYDUVf8cQTsJJ8u5Wd": "36658866",
+              "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "36748565"
+            }
+          },
+          "longtailMarketQuoteReport": null,
+          "useIncurredSlippageForQuoting": null,
+          "useRewards": null,
+          "loadedLongtailToken": false,
+          "instructionVersion": null,
+          "transactionVersion": 0,
+          "additionalIntermediateTokens": [
+            "8EwtM6ZnWGjauSR5FNQvf5w9MNKaT6F46xYQWaSAVL55",
+            "FvSXk6omSpQ6F5Ma4g7uvLDQMyPQ9zrMGAxiqEFbpump",
+            "DVzFwjZxFJaPia7WCbXZ3boivAqrHwURECsfXwzWpump"
+          ]
+        }
+      }
+    },
+    {
+      "token": "COIN",
+      "mint": "3xvLSHrLcM7246X1vu34cM9gNX741kQrzqj6T2HhLvXp",
+      "coinGeckoCoinId": "8-bit-coin",
+      "verdict": "refuse",
+      "weeksFunded": 0,
+      "wanted": 2,
+      "marketCostPct": 8.076,
+      "referenceUsd": 19.99,
+      "expectedUsdc": 18.37293,
+      "guaranteedUsdc": 18.281066,
+      "reserveUsd": 67072,
+      "volume24hUsd": 37172,
+      "lastTradeMinutesAgo": 4,
+      "route": "Meteora",
+      "quoteSlot": 481606615,
+      "reasons": [
+        "Even one week ($18.27) would sell at a 8.1% loss against CoinGecko's price. The market is too thin to turn this token into a reliable allowance."
+      ],
+      "market": {
+        "priceUsd": 0.000024346306769983816,
+        "reserveUsd": 67072.2390670333,
+        "volume24hUsd": 37171.8080662838,
+        "lastTradeAt": 1797293866,
+        "coinId": "8-bit-coin",
+        "symbol": "COIN",
+        "decimals": 5,
+        "topPool": {
+          "address": "EFFyyBKPnUoqNGYXxn4ynwXzRx3cLPPz6GuKgp7VzKbC",
+          "dex": "raydium-clmm",
+          "reserveUsd": 7572.0003,
+          "trades24h": 6104
+        },
+        "fetchedAt": 1797294102
+      },
+      "quote": {
+        "inAmount": "82095123590",
+        "outAmount": "18372930",
+        "minOut": "18281066",
+        "priceImpactPct": 7.928616180876754,
+        "route": "Meteora",
+        "raw": {
+          "inputMint": "3xvLSHrLcM7246X1vu34cM9gNX741kQrzqj6T2HhLvXp",
+          "inAmount": "82095123590",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outAmount": "18372930",
+          "otherAmountThreshold": "18281066",
+          "swapMode": "ExactIn",
+          "slippageBps": 50,
+          "platformFee": null,
+          "priceImpactPct": "0.0792861618087675522942229955",
+          "routePlan": [
+            {
+              "swapInfo": {
+                "ammKey": "FSCVpp5fgMHXa3to8WvWWREDVvM8NcgKJuSRdQmouXQP",
+                "label": "Meteora",
+                "inputMint": "3xvLSHrLcM7246X1vu34cM9gNX741kQrzqj6T2HhLvXp",
+                "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "inAmount": "82095123590",
+                "outAmount": "18372930",
+                "updateContextSlot": "481606603"
+              },
+              "percent": 100,
+              "bps": null
+            }
+          ],
+          "contextSlot": 481606615,
+          "timeTaken": 0.000050741,
+          "swapUsdValue": "18.36782680423835093793",
+          "mostReliableAmmsQuoteReport": {
+            "info": {
+              "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "Not used RG: FullLiquidIntermediate, contains ALT: true",
+              "EFFyyBKPnUoqNGYXxn4ynwXzRx3cLPPz6GuKgp7VzKbC": "Not found"
+            }
+          },
+          "longtailMarketQuoteReport": null,
+          "useIncurredSlippageForQuoting": null,
+          "useRewards": null,
+          "loadedLongtailToken": false,
+          "instructionVersion": null,
+          "transactionVersion": 0
+        }
+      }
+    }
+  ]
+}
