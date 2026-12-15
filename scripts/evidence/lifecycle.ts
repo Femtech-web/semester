@@ -4,7 +4,8 @@
 import fs from "node:fs";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { createAssociatedTokenAccountIdempotentInstruction, createMintToInstruction, getAccount, getAssociatedTokenAddressSync } from "@solana/spl-token";
+import { Keypair, SystemProgram } from "@solana/web3.js";
+import { MINT_SIZE, TOKEN_2022_PROGRAM_ID, createAssociatedTokenAccountIdempotentInstruction, createInitializeMint2Instruction, createMintToInstruction, getAccount, getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { closeScheduleIx, createScheduleIx, decodeSchedule, findSchedulePda, fundIx, releaseIx } from "../../packages/escrow-sdk/src/index.ts";
 import { CoinGecko, checkContribution, jupiterQuoter, weeklyUsdcFor, USDC_MINT, SOL_MINT, type Check } from "../../packages/semester-engine/src/index.ts";
 import { ROOT, conn, deployments, explorer, key, send, sleepUntil, pk } from "../lib.ts";
@@ -70,6 +71,12 @@ add({ id: "early-release", title: "A payout before the semester starts", detail:
 const thiefAta = getAssociatedTokenAddressSync(usdc, A.publicKey);
 r = await send([releaseIx({ schedule, mint: usdc, recipient: A.publicKey })], relayer, [], true);
 add({ id: "wrong-recipient", title: "A payout sent to a sponsor's account instead", detail: `Refused: ${code(r.error) === 6012 ? "WrongRecipientAccount" : r.error}. Target ${thiefAta.toBase58().slice(0, 8)}….`, kind: "refusal", sig: r.sig, expect: { ok: false, code: 6012, name: "WrongRecipientAccount" } });
+
+// a plan in a Token-2022 mint is refused by the program itself
+const m22 = Keypair.generate();
+await send([SystemProgram.createAccount({ fromPubkey: relayer.publicKey, newAccountPubkey: m22.publicKey, lamports: await conn.getMinimumBalanceForRentExemption(MINT_SIZE), space: MINT_SIZE, programId: TOKEN_2022_PROGRAM_ID }), createInitializeMint2Instruction(m22.publicKey, 6, relayer.publicKey, null, TOKEN_2022_PROGRAM_ID)], relayer, [m22]);
+r = await send([createScheduleIx({ payer: relayer.publicKey, recipient: student.publicKey, mint: m22.publicKey, scheduleId: scheduleId + 1n, amountPerPeriod: weekly, startTs: start, periodSecs: WEEK, periods: WEEKS, tokenProgram: TOKEN_2022_PROGRAM_ID })], relayer, [student], true);
+add({ id: "token2022", title: "A plan in a Token-2022 mint", detail: `Refused by the program: ${code(r.error) === 6014 ? "UnsupportedMint" : r.error}. Only classic SPL Token mints, whose transfers can't be altered by extensions, are accepted.`, kind: "refusal", sig: r.sig, expect: { ok: false, code: 6014, name: "UnsupportedMint" } });
 
 // nobody releases week 1; the keeper is started only once week 2 has begun, as its own process
 await sleepUntil(start + WEEK + 5);

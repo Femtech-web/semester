@@ -71,10 +71,10 @@ if (!existing) {
   const pd = (await conn.getAccountInfo(programData))!;
   const room = pd.data.length - PROGRAMDATA_META;
   if (room < bin.length) {
-    // ExtendProgramChecked: programdata, program, authority, system program, payer
-    const sig = await sendTx([ix([[programData, false, true], [program.publicKey, false, true], [payer.publicKey, true, false], [SystemProgram.programId, false, false], [payer.publicKey, true, true]], Buffer.concat([u32(9), u32(bin.length - room)]))], [payer], false);
+    // ExtendProgram: programdata, program, system program, payer
+    const sig = await sendTx([ix([[programData, false, true], [program.publicKey, false, true], [SystemProgram.programId, false, false], [payer.publicKey, true, true]], Buffer.concat([u32(6), u32(Math.max(10_240, bin.length - room))]))], [payer], false);
     await conn.confirmTransaction(sig, "confirmed");
-    console.log(`extended program data by ${bin.length - room} bytes`, explorer(sig));
+    console.log(`extended program data by ${Math.max(10_240, bin.length - room)} bytes`, explorer(sig));
   }
   const sig = await sendTx([
     ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }),
