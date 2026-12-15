@@ -1,5 +1,6 @@
-# Background keeper: every 5 minutes, release every due week of every Semester plan on devnet.
-# GitHub may delay scheduled runs; the program refuses duplicates, so overlapping keepers are harmless.
+# Hosted keeper: every 5 minutes, ask the deployed app to release every due week of every plan.
+# The relayer key stays on Vercel; this workflow only needs CRON_SECRET. Run logs list each release signature.
+# GitHub may delay scheduled runs; the program refuses a week that was already paid, so overlaps are harmless.
 name: keeper
 on:
   schedule:
@@ -8,19 +9,16 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm ci --no-audit --no-fund --ignore-scripts
-      - name: Keeper pass
+      - name: Release due weeks
         env:
-          RELAYER_SECRET_KEY: ${{ secrets.RELAYER_SECRET_KEY }}
-          DEVNET_RPC: ${{ secrets.DEVNET_RPC }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          APP_URL: ${{ vars.APP_URL || 'https://semester-eta.vercel.app' }}
         run: |
-          mkdir -p .secrets
-          printf '%s' "$RELAYER_SECRET_KEY" > .secrets/relayer.json
-          node --import tsx scripts/keeper/keeper.ts --once
-          rm -f .secrets/relayer.json
+          for attempt in 1 2 3; do
+            code=$(curl -s -o out.json -w "%{http_code}" -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/keeper") && [ "$code" = "200" ] && break
+            echo "attempt $attempt got $code; retrying"; sleep 10
+          done
+          cat out.json
+          [ "$code" = "200" ]

@@ -1,9 +1,10 @@
 import { Connection, Keypair, PublicKey, Transaction, VersionedTransaction } from "@solana/web3.js";
 import { CoinGecko } from "semester-engine";
 
+export class ConfigError extends Error {}
 const need = (k: string) => {
   const v = process.env[k];
-  if (!v) throw new Error(`${k} is not set`);
+  if (!v) throw new ConfigError(`${k} is not set`);
   return v;
 };
 

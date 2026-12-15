@@ -35,7 +35,7 @@ export default function PlanPage({ params }: { params: Promise<{ schedule: strin
     planHash(meta).then((h) => setVerified(Buffer.from(h).toString("hex") === plan.schedule.planHash));
   }, [meta, plan]);
 
-  if (error && !plan) return (<><Header /><main className="mx-auto w-full max-w-6xl px-4 sm:px-6"><Card className="mt-6"><p className="text-[16px]">{error}</p></Card></main><Footer /></>);
+  if (error && !plan) return (<><Header /><main className="mx-auto w-full max-w-6xl px-4 sm:px-6"><Card className="mt-6"><p className="text-[16px] font-semibold">This plan couldn&apos;t be loaded.</p><p className="mt-1 text-[14px] text-muted">{error}</p><button onClick={load} className="mt-4 rounded-full bg-forest px-5 py-2.5 text-[14px] font-semibold text-white">Try again</button></Card></main><Footer /></>);
   if (!plan) return (<><Header /><p className="mt-24 text-center text-muted">Reading the plan from Solana…</p></>);
 
   const me = signer.publicKey?.toBase58();

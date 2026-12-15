@@ -48,7 +48,13 @@ export default async function Home() {
             </dl>
           </div>
           <div className="rise [animation-delay:120ms]">
-            {plan && meta ? <PlanCard plan={plan} meta={meta} href={demo} /> : null}
+            {plan && meta ? <PlanCard plan={plan} meta={meta} href={demo} /> : (
+              <div className="flex min-h-[420px] flex-col items-center justify-center rounded-[32px] border border-dashed border-line bg-card p-8 text-center">
+                <p className="text-[16px] font-semibold">The live demo semester didn&apos;t load from Solana devnet.</p>
+                <p className="mt-2 max-w-sm text-[14px] text-muted">Devnet or the demo server may be busy. Nothing here is simulated, so it shows nothing instead.</p>
+                <a href="/" className="mt-5 rounded-full bg-forest px-5 py-2.5 text-[14px] font-semibold text-white">Try again</a>
+              </div>
+            )}
           </div>
         </section>
 

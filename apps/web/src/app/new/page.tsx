@@ -15,6 +15,8 @@ export default function NewSemester() {
   const [weeks, setWeeks] = useState(14);
   const [weekSecs, setWeekSecs] = useState(DEMO_WEEK_SECS);
   const [rate, setRate] = useState<number | null>(null);
+  const [rateError, setRateError] = useState("");
+  const [rateTry, setRateTry] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [link, setLink] = useState<string | null>(null);
@@ -22,9 +24,9 @@ export default function NewSemester() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    setRate(null);
-    api<{ rate: number }>(`/api/rate?vs=${currency}`).then((r) => setRate(r.rate)).catch(() => setRate(null));
-  }, [currency]);
+    setRate(null); setRateError("");
+    api<{ rate: number }>(`/api/rate?vs=${currency}`).then((r) => setRate(r.rate)).catch((e) => setRateError((e as Error).message));
+  }, [currency, rateTry]);
 
   const usdcWeek = rate ? weekly / rate : null;
   const preview = useMemo(() => {
@@ -93,7 +95,7 @@ export default function NewSemester() {
                 <input aria-label="Weekly amount" type="number" inputMode="decimal" value={weekly} onChange={(e) => setWeekly(Number(e.target.value))} className="w-full rounded-2xl border border-line bg-card px-4 py-3.5 text-[18px] font-semibold tabular outline-none focus:border-forest" />
               </div>
               <p className="mt-2 text-[13.5px] leading-relaxed text-muted">
-                {usdcWeek ? <>≈ <b className="text-ink">{usdcWeek.toFixed(2)} USDC</b> a week at {money(rate!, currency)} per USDC. </> : "Fetching today's rate… "}
+                {usdcWeek ? <>≈ <b className="text-ink">{usdcWeek.toFixed(2)} USDC</b> a week at {money(rate!, currency)} per USDC. </> : rateError ? <span className="text-red">{rateError} Semester never guesses a rate. <button className="font-semibold underline" onClick={() => setRateTry(rateTry + 1)}>Try again</button> </span> : "Fetching today's live rate… "}
                 Your allowance is held in USDC; local amounts are estimates that move with the exchange rate.
               </p>
               <div className="mt-2"><Source kind="coingecko" /></div>

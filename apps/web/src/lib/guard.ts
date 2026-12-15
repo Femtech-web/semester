@@ -1,5 +1,5 @@
 import { PublicKey } from "@solana/web3.js";
-import { connection, relayer } from "@/lib/server";
+import { ConfigError, connection, relayer } from "@/lib/server";
 import { canonical, type PlanMeta } from "@/lib/plan";
 import { createHash } from "node:crypto";
 
@@ -67,6 +67,7 @@ export function checkMeta(meta: PlanMeta | null, onchainHashHex: string) {
 
 export function fail(e: unknown) {
   if (e instanceof Refusal) return { status: e.status, body: { error: e.message } };
+  if (e instanceof ConfigError) { console.error(e.message); return { status: 503, body: { error: "The demo server isn't fully configured right now. Nothing was sent." } }; }
   console.error(e);
   return { status: 500, body: { error: "Something went wrong on our side. Nothing was sent." } };
 }
