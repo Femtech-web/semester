@@ -1,0 +1,76 @@
+# 2026-12-15T21:39:21Z ACCOUNT=1111111111
+balance { usdc: 564.84629, min: 10 }
+other wallet: 403 Only the student on this plan can cash out.
+real-looking account: 400 This is Pulse's test environment. Use one of its test account numbers, such as 1111111111.
+quote 1363.15 24904.75 
+Semester cash-out (Pulse test environment)
+Wallet: FJucKx11Um57GvnSmWnBK99oxJU5gUMbdCMHEviGHKYx
+Send: 18.27 USDC on Solana
+Receive: NGN 24904.75 at 1363.15 per USDC
+Bank: Pulse Sandbox Bank, account ending 1111 (Sandbox Test Account)
+Quote: 01a27ba5-5db4-7886-ba29-c8c885e7a2bc
+tampered quote: 400 This quote wasn't issued here. Get a new quote.
+bad signature: 403 The student's signature doesn't match this cash-out.
+order 01a27ba5-6340-7cc6-ba9b-2052245c7d91 awaiting_payment
+same authorization again: same order (idempotent)
+21:39:32 processing
+21:39:38 processing
+21:39:43 processing
+21:39:50 processing
+21:39:55 processing
+21:40:01 processing
+21:40:06 processing
+21:40:12 completed
+{
+ "id": "01a27ba5-6340-7cc6-ba9b-2052245c7d91",
+ "reference": "semester-ec26c2cbe2c04660511d8bec246663ec",
+ "status": "completed",
+ "rate": "1363.15",
+ "source": {
+  "currency": "USDC",
+  "network": "SOLANA",
+  "amount": "18.27"
+ },
+ "destination": {
+  "currency": "NGN",
+  "amount": "24904.75"
+ },
+ "credit": {
+  "address": "BwViWKtQKkBNxudbRS3ETtw8fL9hhU3edp3tD3JKJ3Zu",
+  "network": "SOLANA",
+  "transaction_hash": "3ppwAafjs5K8wAjM6syg43AagjtvaFnQceBh82kaEHcP31dTr2HFb8Y8CuJ7cM5p1Rum8F2eqELLUD6xVyromPC1",
+  "confirmed_at": "2026-12-15T21:39:28Z"
+ }
+}
+
+# 2026-12-15T21:40:12Z ACCOUNT=2222222222
+balance { usdc: 564.84629, min: 10 }
+other wallet: 403 Only the student on this plan can cash out.
+real-looking account: 400 This is Pulse's test environment. Use one of its test account numbers, such as 1111111111.
+quote 1363.15 24904.75 
+Semester cash-out (Pulse test environment)
+Wallet: FJucKx11Um57GvnSmWnBK99oxJU5gUMbdCMHEviGHKYx
+Send: 18.27 USDC on Solana
+Receive: NGN 24904.75 at 1363.15 per USDC
+Bank: Pulse Sandbox Bank, account ending 2222 (Sandbox Test Account)
+Quote: 01a27ba6-2276-7e7c-b418-d84021ce2b3e
+tampered quote: 400 This quote wasn't issued here. Get a new quote.
+bad signature: 403 The student's signature doesn't match this cash-out.
+order 01a27ba6-28e5-7682-821e-3ac6e588ffbf awaiting_payment
+same authorization again: same order (idempotent)
+21:40:23 failed
+{
+ "id": "01a27ba6-28e5-7682-821e-3ac6e588ffbf",
+ "reference": "semester-70dcf2067f17680f9e9f26a1bacaae0f",
+ "status": "failed",
+ "rate": "1363.15",
+ "source": {
+  "currency": "USDC",
+  "network": "SOLANA",
+  "amount": "18.27"
+ },
+ "destination": {
+  "currency": "NGN",
+  "amount": "24904.75"
+ }
+}
